@@ -85,11 +85,29 @@
     });
   });
 
+  /* ---------- Work page: industry filter (without JS every sample shows and the chips stay hidden) ---------- */
+  var filters = $("#work-filters"), grid = $("#work-grid"), count = $("#work-count");
+  if (filters && grid) {
+    var chips = $$(".filter-chip", filters), cards = $$(".work-item", grid);
+    filters.hidden = false;
+    var applyFilter = function (key, announce) {
+      var shown = 0;
+      cards.forEach(function (c) { var on = key === "all" || c.getAttribute("data-cat") === key; c.hidden = !on; if (on) shown++; });
+      chips.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-filter") === key ? "true" : "false"); });
+      if (count && announce) count.textContent = "Showing " + shown + (shown === 1 ? " sample" : " samples") + ".";
+    };
+    chips.forEach(function (b) { b.addEventListener("click", function () { applyFilter(b.getAttribute("data-filter"), true); }); });
+  }
+
   /* ---------- Quote form: Formspree when data-endpoint is set, otherwise mailto ---------- */
   /* Set the Formspree URL on #quote-form[data-endpoint], e.g. https://formspree.io/f/xxxxxxxx */
   var form = $("#quote-form");
   if (!form) return;
   var pkg = $("#f-pkg"), status = $("#form-status"), submitBtn = $("#f-submit");
+  var wanted = (window.URLSearchParams && new URLSearchParams(window.location.search).get("package")) || "";
+  if (wanted) {
+    for (var w = 0; w < pkg.options.length; w++) if (pkg.options[w].text.indexOf(wanted) === 0) pkg.selectedIndex = w;
+  }
   $$("[data-package]").forEach(function (a) {
     a.addEventListener("click", function () {
       var name = a.getAttribute("data-package");

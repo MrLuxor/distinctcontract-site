@@ -1,12 +1,5 @@
 /* Distinct Contracting — Services page additions to styles.css ("Clear Studio"). */
 
-.page-hero { padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2.5rem, 5vw, 4rem); border-bottom: 1px solid var(--line); }
-.page-hero h1 { font-size: clamp(2.75rem, 6.4vw, 5.5rem); line-height: 1; letter-spacing: -0.045em; max-width: 16ch; }
-.page-hero .lead { max-width: 46rem; }
-.chip i { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--blue); }
-.jump { margin-top: 2.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.jump a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border-radius: 999px; border: 1px solid var(--line-2); background: var(--white); color: var(--ink); font-weight: 550; font-size: 0.9375rem; text-decoration: none; transition: border-color 0.2s, color 0.2s; }
-.jump a:hover { border-color: var(--blue); color: var(--blue); }
 
 /* Five services */
 .svc-list { display: grid; gap: 1.25rem; }
@@ -55,16 +48,10 @@
 .foundation-price b { font-size: 2rem; font-weight: 650; letter-spacing: -0.03em; }
 .foundation-price small { font-size: 0.875rem; color: var(--muted); }
 
-/* Next step */
-.cta-section { padding-top: 0; }
-.cta-band { background: var(--night); color: var(--night-ink); border-radius: clamp(20px, 3vw, 32px); padding: clamp(1.75rem, 5vw, 4.5rem); display: grid; grid-template-columns: minmax(0, 1.2fr) auto; gap: 2rem; align-items: center; }
-.cta-band h2 { color: #fff; }
-.cta-band .actions { margin-top: 0; }
 
 @media (max-width: 56rem) {
   .svc { grid-template-columns: 1fr; }
   .plan-prices, .plan-prices.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cta-band { grid-template-columns: 1fr; }
   .foundation { flex-direction: column; align-items: flex-start; }
   .foundation-price { justify-items: start; }
 }

@@ -31,6 +31,7 @@
   <link rel="preload" href="/fonts/inter-tight-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="/styles.css">
+  <script>(function(){var m={"#package":"/packages.html#package","#process":"/how-it-works.html","#faq":"/packages.html#faq","#founder":"/about.html","#who":"/about.html#who","#quote":"/contact.html"},t=m[location.hash];if(t)location.replace(t);})();</script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -47,7 +48,7 @@
         "@type": "Offer",
         "name": "Starter",
         "description": "A focused introduction to considered, studio-grade marketing: five branded advertisements, one promotional video, a marketing audit and basic campaign recommendations.",
-        "url": "https://www.distinctcontract.com/#packages",
+        "url": "https://www.distinctcontract.com/packages.html",
         "price": "497",
         "priceCurrency": "USD"
       },
@@ -55,7 +56,7 @@
         "@type": "Offer",
         "name": "Growth",
         "description": "The complete campaign suite: a cinematic commercial advertisement, 10 branded social media advertisements, a 30-day social media content calendar, a professional landing page, five promotional graphics, and competitor and audience analysis.",
-        "url": "https://www.distinctcontract.com/#packages",
+        "url": "https://www.distinctcontract.com/packages.html",
         "price": "1250",
         "priceCurrency": "USD"
       },
@@ -63,7 +64,7 @@
         "@type": "Offer",
         "name": "Premium",
         "description": "A full brand and campaign build, scoped to your business: comprehensive branding strategy, website development within an agreed scope, commercial advertising production, a multi-channel marketing campaign, advanced content strategy, and conversion optimization recommendations.",
-        "url": "https://www.distinctcontract.com/#packages",
+        "url": "https://www.distinctcontract.com/packages.html",
         "priceCurrency": "USD",
         "priceSpecification": {
           "@type": "PriceSpecification",
@@ -80,14 +81,15 @@
 
   <header class="site-header" id="header">
     <div class="header-inner">
-      <a class="logo" href="#top" aria-label="Distinct Contracting — home"><span class="logo-chip"><img class="logo-mark" src="/logo-mark-transparent.svg" width="28" height="28" alt="Distinct Contracting"></span><span class="logo-text" aria-hidden="true">Distinct Contracting</span></a>
+      <a class="logo" href="/" aria-label="Distinct Contracting — home"><span class="logo-chip"><img class="logo-mark" src="/logo-mark-transparent.svg" width="28" height="28" alt="Distinct Contracting"></span><span class="logo-text" aria-hidden="true">Distinct Contracting</span></a>
       <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
       <nav class="site-nav" id="site-nav" aria-label="Primary">
-        <a href="#packages">Packages</a>
-        <a href="#process">How it works</a>
-        <a href="#samples">Samples</a>
+        <a href="/packages.html">Packages</a>
         <a href="/services.html">Services</a>
-        <a class="btn btn-solid" href="#quote">Get a quote</a>
+        <a href="/work.html">Work</a>
+        <a href="/how-it-works.html">How it works</a>
+        <a href="/about.html">About</a>
+        <a class="btn btn-solid" href="/contact.html">Get a quote</a>
       </nav>
     </div>
   </header>
@@ -101,8 +103,8 @@
             <h1 id="hero-title">Your brand, <em>considered</em> down to the final frame.</h1>
             <p class="lead">Marketing crafted as one cohesive whole: cinematic commercials, branded advertising, content, landing pages and the strategy behind them. From a focused starter engagement to a full brand and campaign build, each package is a single flat fee.</p>
             <div class="actions">
-              <a class="btn btn-solid" href="#quote">Get a quote <span class="arrow" aria-hidden="true">&rarr;</span></a>
-              <a class="btn" href="#packages">See the packages</a>
+              <a class="btn btn-solid" href="/contact.html">Get a quote <span class="arrow" aria-hidden="true">&rarr;</span></a>
+              <a class="btn" href="/packages.html">See the packages</a>
             </div>
           </div>
           <figure class="hero-art">
@@ -127,276 +129,76 @@
           <p class="lead">Each package is a one-time flat fee with a defined scope. Ongoing monthly plans are listed separately on the <a href="/services.html">Services</a> page. Choose the depth that suits your business.</p>
         </div>
         <div class="tiers">
-        <article class="tier">
+        <article class="tier tier-teaser">
           <div class="tier-in">
             <div class="tier-top"><h3 class="tier-name">Starter</h3></div>
             <p class="tier-price"><sup>$</sup><span>497</span></p>
             <p class="tier-desc">A focused introduction to considered, studio-grade marketing.</p>
-            <ul class="tier-list" aria-label="Included in Starter">
-              <li>Five branded advertisements</li>
-              <li>One promotional video</li>
-              <li>Marketing audit</li>
-              <li>Basic campaign recommendations</li>
-            </ul>
-            <dl class="tier-meta">
-              <div><dt>Timeline</dt><dd>Estimated 7 business days</dd></div>
-              <div><dt>Revisions</dt><dd>Two rounds</dd></div>
-              <div><dt>Payment</dt><dd>Paid in full before production begins</dd></div>
-            </dl>
-            <a class="btn" href="#quote" data-package="Starter"><span class="btn-text">Choose Starter</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
+            <a class="btn" href="/packages.html#starter"><span class="btn-text">See what’s included<span class="sr-only"> in Starter</span></span><span class="arrow" aria-hidden="true">&rarr;</span></a>
           </div>
         </article>
-        <article class="tier tier-featured on-dark">
+        <article class="tier tier-teaser tier-featured on-dark">
           <div class="tier-in">
             <div class="tier-top"><h3 class="tier-name">Growth</h3><span class="chip chip-solid">Recommended</span></div>
             <p class="tier-price"><sup>$</sup><span>1,250</span></p>
             <p class="tier-desc">The complete campaign suite, crafted as one cohesive whole.</p>
-            <ul class="tier-list" aria-label="Included in Growth">
-              <li>Cinematic commercial advertisement</li>
-              <li>10 branded social media advertisements</li>
-              <li>30-day social media content calendar</li>
-              <li>Professional landing page</li>
-              <li>Five promotional graphics</li>
-              <li>Competitor and audience analysis</li>
-            </ul>
-            <dl class="tier-meta">
-              <div><dt>Timeline</dt><dd>Estimated 10 business days</dd></div>
-              <div><dt>Revisions</dt><dd>Two rounds</dd></div>
-              <div><dt>Payment</dt><dd>Paid in full before production begins</dd></div>
-            </dl>
-            <a class="btn btn-solid" href="#quote" data-package="Growth"><span class="btn-text">Choose Growth</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn-solid" href="/packages.html#growth"><span class="btn-text">See what’s included<span class="sr-only"> in Growth</span></span><span class="arrow" aria-hidden="true">&rarr;</span></a>
           </div>
         </article>
-        <article class="tier">
+        <article class="tier tier-teaser">
           <div class="tier-in">
             <div class="tier-top"><h3 class="tier-name">Premium</h3></div>
             <p class="tier-price is-from"><span class="from">From</span><sup>$</sup><span>2,500</span></p>
             <p class="tier-desc">A full brand and campaign build, scoped to your business.</p>
-            <ul class="tier-list" aria-label="Included in Premium">
-              <li>Comprehensive branding strategy</li>
-              <li>Website development within an agreed scope</li>
-              <li>Commercial advertising production</li>
-              <li>Multi-channel marketing campaign</li>
-              <li>Advanced content strategy</li>
-              <li>Conversion optimization recommendations</li>
-            </ul>
-            <dl class="tier-meta">
-              <div><dt>Timeline</dt><dd>About 4 weeks, agreed in writing</dd></div>
-              <div><dt>Revisions</dt><dd>Two rounds</dd></div>
-              <div><dt>Payment</dt><dd>Paid in full before production begins</dd></div>
-            </dl>
-            <a class="btn" href="#quote" data-package="Premium"><span class="btn-text">Choose Premium</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
+            <a class="btn" href="/packages.html#premium"><span class="btn-text">See what’s included<span class="sr-only"> in Premium</span></span><span class="arrow" aria-hidden="true">&rarr;</span></a>
           </div>
         </article>
         </div>
-        <p class="tiers-note">Work is AI-assisted and human-directed. Outcomes depend on your business and market, and we do not guarantee sales or any specific result. If your needs extend beyond a package, we will say so before any additional work begins.</p>
-        <p class="compare-link"><a href="/services.html#compare">Compare the packages side by side</a></p>
+        <p class="compare-link"><a href="/packages.html">Compare the packages and see everything included</a></p>
       </div>
     </section>
 
-    <section class="section" id="package" aria-labelledby="package-title">
+    <section class="section tinted" id="samples" aria-labelledby="samples-title">
       <div class="wrap">
         <div class="section-head">
-          <p class="idx"><b>02</b><span>The Growth package</span></p>
-          <h2 id="package-title">Six pieces. <em>One</em> cohesive vision.</h2>
-          <p class="lead">Each deliverable is conceived from the same brief and the same point of view, so everything your audience encounters feels unmistakably yours.</p>
-        </div>
-        <ul class="pieces">
-          <li class="piece">
-            <div class="piece-top"><span class="piece-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 7h18v10H3z"/><path d="m10 9.5 4.5 2.5-4.5 2.5z"/><path d="M7 4v3M12 4v3M17 4v3"/></svg></span><span class="piece-num">01</span></div>
-            <h3>Cinematic Commercial</h3>
-            <p>A film-style commercial, written, art-directed and cut around your offer, composed for social, web and paid placements.</p>
-            <span class="piece-tag">Moving image</span>
-          </li>
-          <li class="piece">
-            <div class="piece-top"><span class="piece-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg></span><span class="piece-num">02</span></div>
-            <h3>Branded Social Advertisements</h3>
-            <p>Ten advertisements composed for the platforms you use, with considered typography, color and a single clear call to action.</p>
-            <span class="piece-tag">10 advertisements</span>
-          </li>
-          <li class="piece">
-            <div class="piece-top"><span class="piece-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h3M13 14h3M8 17.5h3"/></svg></span><span class="piece-num">03</span></div>
-            <h3>30-Day Content Calendar</h3>
-            <p>A month of posts, planned: captions, visual direction and cadence, sequenced to build momentum from the first day.</p>
-            <span class="piece-tag">Thirty days</span>
-          </li>
-          <li class="piece">
-            <div class="piece-top"><span class="piece-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8.5h18"/><path d="M6 6.2h.01M8.5 6.2h.01"/><path d="M7 12.5h6M7 16h4"/></svg></span><span class="piece-num">04</span></div>
-            <h3>Professional Landing Page</h3>
-            <p>A refined single page for your offer, structured to lead a visitor calmly toward one decision.</p>
-            <span class="piece-tag">Single page</span>
-          </li>
-          <li class="piece">
-            <div class="piece-top"><span class="piece-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></span><span class="piece-num">05</span></div>
-            <h3>Five Promotional Graphics</h3>
-            <p>Five finished graphics for announcements, offers and stories, drawn from the same visual language as the rest of the suite.</p>
-            <span class="piece-tag">Five graphics</span>
-          </li>
-          <li class="piece">
-            <div class="piece-top"><span class="piece-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/><path d="M7.5 11.5 9.5 9l2 2 2-3"/></svg></span><span class="piece-num">06</span></div>
-            <h3>Competitor &amp; Audience Analysis</h3>
-            <p>A considered read of your audience and your competitors, with the positioning we recommend. It informs everything above.</p>
-            <span class="piece-tag">Strategy</span>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section tinted" id="process" aria-labelledby="process-title">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="idx"><b>03</b><span>How it works</span></p>
-          <h2 id="process-title">Four steps, from brief to <em>delivery.</em></h2>
-        </div>
-        <div class="steps">
-          <article class="step"><span class="step-n" aria-hidden="true"></span><h3>Brief</h3><p>Tell us about your business, your audience and the brand materials you have: logo, palette, photography, website and social accounts.</p></article>
-          <article class="step"><span class="step-n" aria-hidden="true"></span><h3>Strategy</h3><p>We review your brief and set the direction: positioning, audience and the creative approach for your package.</p></article>
-          <article class="step"><span class="step-n" aria-hidden="true"></span><h3>Production</h3><p>We craft your package as one body of work. Estimated 7 business days for Starter and 10 for Growth, counted from receipt of your brief, payment and materials. Premium is about 4 weeks, agreed in writing. Estimates, not guarantees.</p></article>
-          <article class="step"><span class="step-n" aria-hidden="true"></span><h3>Delivery</h3><p>You review, refine through two rounds of revisions, and receive the final files, ready to publish.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="samples" aria-labelledby="samples-title">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="idx"><b>04</b><span>Studio samples</span></p>
+          <p class="idx"><b>02</b><span>Studio samples</span></p>
           <h2 id="samples-title">Samples of <em>our style.</em></h2>
           <p class="lead">These pieces were made by Distinct Contracting to show our style. None of them is client work.</p>
         </div>
-        <div class="samples">
-          <figure class="sample">
-            <picture><source type="image/avif" srcset="/img/sample-moodboard-4x3-700.avif 700w, /img/sample-moodboard-4x3-1152.avif 1152w" sizes="(max-width: 56rem) 92vw, 40vw"><img src="/img/sample-moodboard-4x3-1152.webp" srcset="/img/sample-moodboard-4x3-700.webp 700w, /img/sample-moodboard-4x3-1152.webp 1152w" sizes="(max-width: 56rem) 92vw, 40vw" width="1152" height="864" alt="Moodboard of brushed metal, a cyan light line, a glowing sphere, a dark grid and a five-color palette" loading="lazy" decoding="async"></picture>
-            <figcaption><span class="sample-label">Studio sample, not client work</span><span class="sample-kind">Moodboard, 4:3</span></figcaption>
+        <div class="work-teaser">
+          <figure class="work-item" data-cat="food">
+            <picture><source type="image/avif" srcset="/img/work/bakehouse-640.avif 640w, /img/work/bakehouse-1080.avif 1080w" sizes="(max-width: 36rem) 92vw, (max-width: 68rem) 46vw, 24vw"><img src="/img/work/bakehouse-1080.webp" srcset="/img/work/bakehouse-640.webp 640w, /img/work/bakehouse-1080.webp 1080w" sizes="(max-width: 36rem) 92vw, (max-width: 68rem) 46vw, 24vw" width="1080" height="1080" alt="Warm social post for a bakery: a sourdough loaf on a board with the headline Sourdough, slow risen, and an Order for pickup button" loading="lazy" decoding="async"></picture>
+            <figcaption><span class="sample-label">Studio sample, not client work</span><span class="work-name">Marrowbrook Bakehouse</span><span class="sample-kind">Fictional brand · Café and bakery · Social post, 1:1</span></figcaption>
           </figure>
-          <figure class="sample">
-            <picture><source type="image/avif" srcset="/img/sample-story-9x16-420.avif 420w, /img/sample-story-9x16-720.avif 720w" sizes="(max-width: 56rem) 45vw, 20vw"><img src="/img/sample-story-9x16-720.webp" srcset="/img/sample-story-9x16-420.webp 420w, /img/sample-story-9x16-720.webp 720w" sizes="(max-width: 56rem) 45vw, 20vw" width="720" height="1280" alt="Vertical story frame of a dark sphere crossed by a thin cyan line of light" loading="lazy" decoding="async"></picture>
-            <figcaption><span class="sample-label">Studio sample, not client work</span><span class="sample-kind">Story, 9:16</span></figcaption>
+          <figure class="work-item" data-cat="health">
+            <picture><source type="image/avif" srcset="/img/work/dental-800.avif 800w, /img/work/dental-1600.avif 1600w" sizes="(max-width: 36rem) 92vw, (max-width: 68rem) 46vw, 24vw"><img src="/img/work/dental-1600.webp" srcset="/img/work/dental-800.webp 800w, /img/work/dental-1600.webp 1600w" sizes="(max-width: 36rem) 92vw, (max-width: 68rem) 46vw, 24vw" width="1600" height="1000" alt="Landing page hero for a dental clinic with the headline Calm, careful dentistry by the bay, a Book a visit button and a card of appointment times" loading="lazy" decoding="async"></picture>
+            <figcaption><span class="sample-label">Studio sample, not client work</span><span class="work-name">Orrin Bay Dental</span><span class="sample-kind">Fictional brand · Dental clinic · Landing page hero, 16:10</span></figcaption>
           </figure>
-          <figure class="sample">
-            <picture><source type="image/avif" srcset="/img/sample-social-ad-1x1-600.avif 600w, /img/sample-social-ad-1x1-1024.avif 1024w" sizes="(max-width: 56rem) 45vw, 34vw"><img src="/img/sample-social-ad-1x1-1024.webp" srcset="/img/sample-social-ad-1x1-600.webp 600w, /img/sample-social-ad-1x1-1024.webp 1024w" sizes="(max-width: 56rem) 45vw, 34vw" width="1024" height="1024" alt="Square social ad reading Considered down to the final frame, with a Start a brief button" loading="lazy" decoding="async"></picture>
-            <figcaption><span class="sample-label">Studio sample, not client work</span><span class="sample-kind">Social ad, 1:1</span></figcaption>
+          <figure class="work-item" data-cat="health">
+            <picture><source type="image/avif" srcset="/img/work/fitness-640.avif 640w, /img/work/fitness-1080.avif 1080w" sizes="(max-width: 36rem) 92vw, (max-width: 68rem) 46vw, 24vw"><img src="/img/work/fitness-1080.webp" srcset="/img/work/fitness-640.webp 640w, /img/work/fitness-1080.webp 1080w" sizes="(max-width: 36rem) 92vw, (max-width: 68rem) 46vw, 24vw" width="1080" height="1920" alt="Vertical story for a strength gym: the words Lift with us in bold type, a kettlebell, and a card announcing a morning class" loading="lazy" decoding="async"></picture>
+            <figcaption><span class="sample-label">Studio sample, not client work</span><span class="work-name">Brakewater Strength Club</span><span class="sample-kind">Fictional brand · Fitness studio · Story, 9:16</span></figcaption>
+          </figure>
+          <figure class="work-item" data-cat="auto">
+            <picture><source type="image/avif" srcset="/img/work/auto-800.avif 800w, /img/work/auto-1600.avif 1600w" sizes="(max-width: 36rem) 92vw, (max-width: 68rem) 46vw, 24vw"><img src="/img/work/auto-1600.webp" srcset="/img/work/auto-800.webp 800w, /img/work/auto-1600.webp 1600w" sizes="(max-width: 36rem) 92vw, (max-width: 68rem) 46vw, 24vw" width="1600" height="900" alt="Letterboxed commercial still of a car under a single garage light, with a subtitle reading We walk you through every repair before we start" loading="lazy" decoding="async"></picture>
+            <figcaption><span class="sample-label">Studio sample, not client work</span><span class="work-name">Torquestead Auto Care</span><span class="sample-kind">Fictional brand · Auto repair · Commercial still, 16:9</span></figcaption>
           </figure>
         </div>
+        <p class="compare-link"><a href="/work.html">See all studio samples</a></p>
       </div>
     </section>
 
-    <section class="section" id="founder" aria-labelledby="founder-title" style="padding-top:0">
+    <section class="section cta-section" id="quote" aria-labelledby="quote-title">
       <div class="wrap">
-        <h2 id="founder-title" class="sr-only">A note from the founder</h2>
-        <!-- Founder note approved by Sage Lewis on Dec 6, 2026 at 3:20 PM (Compliance wording). -->
-        <div class="founder">
-          <figure class="founder-photo"><picture><source type="image/avif" srcset="/img/sage-lewis-320.avif 320w, /img/sage-lewis-640.avif 640w" sizes="(max-width: 56rem) 12rem, 18rem"><img src="/img/sage-lewis-640.webp" srcset="/img/sage-lewis-320.webp 320w, /img/sage-lewis-640.webp 640w" sizes="(max-width: 56rem) 12rem, 18rem" width="640" height="640" alt="Sage Lewis" loading="lazy" decoding="async"></picture></figure>
+        <div class="cta-band on-dark">
           <div>
-            <p class="idx"><span>A note from the founder</span></p>
-            <blockquote>
-              <p>I’m Sage Lewis, and I founded Distinct Contracting as an AI-assisted marketing studio. We publish flat-fee package prices and a clear scope, so you can see what’s included before you get in touch.</p>
-            </blockquote>
-            <p class="sig"><b>Sage Lewis</b><span>Founder, Distinct Contracting</span></p>
-            <p class="founder-contact"><span>Personal contact</span> <a href="mailto:sage@distinctcontract.com">sage@distinctcontract.com</a></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="who" aria-labelledby="who-title" style="padding-top:0">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="idx"><b>05</b><span>Who it is for</span></p>
-          <h2 id="who-title">For businesses that care how they are <em>seen.</em></h2>
-        </div>
-        <ul class="audience-list">
-          <li class="aud"><h3>Independent &amp; local businesses</h3><p>Boutiques, studios and neighborhood services that want a presence as considered as their work.</p></li>
-          <li class="aud"><h3>Service professionals</h3><p>Practices, consultancies and trades whose reputation rests on the first impression.</p></li>
-          <li class="aud"><h3>Launches &amp; refreshes</h3><p>Owners introducing a new brand, offer or season who want a campaign suite that arrives fully formed.</p></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section tinted" id="faq" aria-labelledby="faq-title">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="idx"><b>06</b><span>Questions</span></p>
-          <h2 id="faq-title">Good to <em>know.</em></h2>
-        </div>
-        <div class="faq-list">
-          <div class="faq-item open">
-            <h3><button class="faq-q" type="button" id="q0" aria-expanded="true" aria-controls="a0">How long does production take?<span class="pm" aria-hidden="true"></span></button></h3>
-            <div class="faq-a" id="a0" role="region" aria-labelledby="q0"><div><p>Estimated 7 business days for Starter and 10 for Growth, counted from receipt of your brief, payment and materials. Premium is about 4 weeks, agreed in writing. Estimates, not guarantees.</p></div></div>
-          </div>
-          <div class="faq-item">
-            <h3><button class="faq-q" type="button" id="q1" aria-expanded="false" aria-controls="a1">How many revisions are included?<span class="pm" aria-hidden="true"></span></button></h3>
-            <div class="faq-a" id="a1" role="region" aria-labelledby="q1"><div><p>Every package includes two rounds of revisions. Should you want further refinement, we are glad to scope additional rounds separately.</p></div></div>
-          </div>
-          <div class="faq-item">
-            <h3><button class="faq-q" type="button" id="q2" aria-expanded="false" aria-controls="a2">How does payment work?<span class="pm" aria-hidden="true"></span></button></h3>
-            <div class="faq-a" id="a2" role="region" aria-labelledby="q2"><div><p>Each package is paid in full before production begins. We confirm scope and payment details in writing before any work starts.</p></div></div>
-          </div>
-          <div class="faq-item">
-            <h3><button class="faq-q" type="button" id="q3" aria-expanded="false" aria-controls="a3">Who owns the finished work?<span class="pm" aria-hidden="true"></span></button></h3>
-            <div class="faq-a" id="a3" role="region" aria-labelledby="q3"><div><p>You do. The final deliverables are yours to use across your marketing. We retain our working files, and we will never feature your work in a portfolio without your permission.</p></div></div>
-          </div>
-          <div class="faq-item">
-            <h3><button class="faq-q" type="button" id="q4" aria-expanded="false" aria-controls="a4">What do you need from me?<span class="pm" aria-hidden="true"></span></button></h3>
-            <div class="faq-a" id="a4" role="region" aria-labelledby="q4"><div><p>A brief on what you offer and who you wish to reach, together with any existing brand materials: logo, palette, photography, website or social accounts. If your brand is still taking shape, say so, and we will develop a cohesive look for the package.</p></div></div>
-          </div>
-          <div class="faq-item">
-            <h3><button class="faq-q" type="button" id="q5" aria-expanded="false" aria-controls="a5">How is AI used in the work?<span class="pm" aria-hidden="true"></span></button></h3>
-            <div class="faq-a" id="a5" role="region" aria-labelledby="q5"><div><p>We use advanced AI tools within production. People direct, edit and review every deliverable, so what reaches you is a finished, considered body of work rather than raw output.</p></div></div>
-          </div>
-          <div class="faq-item">
-            <h3><button class="faq-q" type="button" id="q6" aria-expanded="false" aria-controls="a6">Do you guarantee results?<span class="pm" aria-hidden="true"></span></button></h3>
-            <div class="faq-a" id="a6" role="region" aria-labelledby="q6"><div><p>No. We craft every piece to a high standard, but sales, leads and other business outcomes depend on many factors beyond our work, and we do not guarantee any specific result.</p></div></div>
-          </div>
-          <div class="faq-item">
-            <h3><button class="faq-q" type="button" id="q7" aria-expanded="false" aria-controls="a7">How do we begin?<span class="pm" aria-hidden="true"></span></button></h3>
-            <div class="faq-a" id="a7" role="region" aria-labelledby="q7"><div><p>Use the quote form below, write to <a href="mailto:info@distinctcontract.com?subject=Package%20inquiry">info@distinctcontract.com</a> or call <a href="tel:+12693547323">(269) 354-7323</a>. We will confirm scope and next steps before any work begins.</p></div></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="quote" aria-labelledby="quote-title" data-mbar-hide>
-      <div class="wrap">
-        <div class="quote-band on-dark">
-          <div class="quote-side">
-            <p class="idx"><b>07</b><span>Get a quote</span></p>
+            <p class="idx"><b>03</b><span>Next step</span></p>
             <h2 id="quote-title">Begin with a <em>brief.</em></h2>
             <p class="lead">Tell us about your business. We will reply with next steps, timing and how to begin.</p>
-            <div class="direct">
-            <a href="mailto:info@distinctcontract.com"><span class="k">Email</span><span class="v">info@distinctcontract.com</span></a>
-            <a href="tel:+12693547323"><span class="k">Phone</span><span class="v">(269) 354-7323</span></a>
-            <a class="linkedin-link" href="https://www.linkedin.com/in/sage-lewis-436045227" target="_blank" rel="noopener"><span class="k">LinkedIn</span><span class="v"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>Sage Lewis</span></a>
           </div>
+          <div class="actions">
+            <a class="btn btn-solid" href="/contact.html">Get a quote<span class="arrow" aria-hidden="true">&rarr;</span></a>
+            <a class="btn" href="tel:+12693547323">Call (269) 354-7323</a>
           </div>
-          <form class="quote-form" id="quote-form" aria-labelledby="quote-title" data-endpoint="">
-          <!-- Formspree: set data-endpoint to https://formspree.io/f/xxxxxxxx once the form exists. Leave empty to use the mailto fallback. -->
-          <div class="hp" aria-hidden="true">
-            <label for="f-gotcha">Leave this empty</label>
-            <input id="f-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
-          </div>
-          <input type="hidden" name="_subject" id="f-subject" value="Quote request">
-          <div class="f-row two">
-            <div class="field"><label for="f-name">Name <span aria-hidden="true">*</span></label><input id="f-name" name="Name" type="text" autocomplete="name" required placeholder="Your name"></div>
-            <div class="field"><label for="f-biz">Business</label><input id="f-biz" name="Business" type="text" autocomplete="organization" placeholder="Business name"></div>
-          </div>
-          <div class="f-row two">
-            <div class="field"><label for="f-email">Email <span aria-hidden="true">*</span></label><input id="f-email" name="Email" type="email" autocomplete="email" required placeholder="you@business.com"></div>
-            <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="Phone" type="tel" autocomplete="tel" placeholder="(555) 555-5555"></div>
-          </div>
-          <div class="field"><label for="f-pkg">Package</label>
-            <select id="f-pkg" name="Package">
-              <option>Starter ($497)</option>
-              <option selected>Growth ($1,250)</option>
-              <option>Premium (from $2,500)</option>
-              <option>Not sure yet</option>
-            </select>
-          </div>
-          <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="Message" maxlength="900" placeholder="What you offer, who you want to reach, and anything we should know."></textarea></div>
-          <button class="btn btn-solid" type="submit" id="f-submit"><span class="btn-text">Prepare my email</span><span class="arrow" aria-hidden="true">&rarr;</span></button>
-          <p class="form-note">This opens your email app with a prefilled message to info@distinctcontract.com. Nothing is sent until you press send. See our <a href="/privacy.html">privacy policy</a>.</p>
-          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-        </form>
         </div>
       </div>
     </section>
@@ -405,15 +207,15 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <a class="logo logo-footer" href="/" aria-label="Distinct Contracting"><span class="logo-chip"><img class="logo-mark" src="/logo-mark-transparent.svg" width="28" height="28" alt="Distinct Contracting"></span><span class="logo-text" aria-hidden="true">Distinct Contracting</span></a>
-      <p>© 2026 Distinct Contracting LLC</p>
-      <p><a href="/services.html">Services</a><span class="sep" aria-hidden="true"> / </span><a href="/privacy.html">Privacy</a><span class="sep" aria-hidden="true"> / </span><a href="/terms.html">Terms</a><span class="sep" aria-hidden="true"> / </span><a href="mailto:info@distinctcontract.com">info@distinctcontract.com</a></p>
+      <nav class="footer-nav" aria-label="Footer"><p><a href="/">Home</a><span class="sep" aria-hidden="true"> / </span><a href="/packages.html">Packages</a><span class="sep" aria-hidden="true"> / </span><a href="/services.html">Services</a><span class="sep" aria-hidden="true"> / </span><a href="/work.html">Work</a><span class="sep" aria-hidden="true"> / </span><a href="/how-it-works.html">How it works</a><span class="sep" aria-hidden="true"> / </span><a href="/about.html">About</a><span class="sep" aria-hidden="true"> / </span><a href="/contact.html">Contact</a></p><p><a href="/privacy.html">Privacy</a><span class="sep" aria-hidden="true"> / </span><a href="/terms.html">Terms</a><span class="sep" aria-hidden="true"> / </span><a href="mailto:info@distinctcontract.com">info@distinctcontract.com</a></p></nav>
+      <p class="footer-copy">© 2026 Distinct Contracting LLC</p>
       <a class="linkedin-link" href="https://www.linkedin.com/in/sage-lewis-436045227" target="_blank" rel="noopener" aria-label="Sage Lewis on LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
     </div>
   </footer>
 
   <div class="mbar" id="mbar">
     <a class="btn" href="tel:+12693547323">Call</a>
-    <a class="btn btn-solid" href="#quote">Get a quote</a>
+    <a class="btn btn-solid" href="/contact.html">Get a quote</a>
   </div>
 
   <script src="/main.js" defer></script>

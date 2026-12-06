@@ -342,3 +342,58 @@ html:not(.js) .faq-a > div { visibility: visible; }
 .on-dark .quote-form .btn-solid:hover { background: var(--blue-d); border-color: var(--blue-d); color: #fff; }
 .on-dark .quote-form :focus-visible { outline-color: var(--blue); }
 .table-wrap:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+/* ---------- Shared page scaffolding (moved from services.css) ---------- */
+.page-hero { padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2.5rem, 5vw, 4rem); border-bottom: 1px solid var(--line); }
+.page-hero h1 { font-size: clamp(2.75rem, 6.4vw, 5.5rem); line-height: 1; letter-spacing: -0.045em; max-width: 16ch; }
+.page-hero .lead { max-width: 46rem; }
+.chip i { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--blue); }
+.jump { margin-top: 2.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.jump a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border-radius: 999px; border: 1px solid var(--line-2); background: var(--white); color: var(--ink); font-weight: 550; font-size: 0.9375rem; text-decoration: none; transition: border-color 0.2s, color 0.2s; }
+.jump a:hover { border-color: var(--blue); color: var(--blue); }
+.cta-section { padding-top: 0; }
+.cta-band { background: var(--night); color: var(--night-ink); border-radius: clamp(20px, 3vw, 32px); padding: clamp(1.75rem, 5vw, 4.5rem); display: grid; grid-template-columns: minmax(0, 1.2fr) auto; gap: 2rem; align-items: center; }
+.cta-band h2 { color: #fff; }
+.cta-band .actions { margin-top: 0; }
+@media (max-width: 56rem) { .cta-band { grid-template-columns: 1fr; } }
+.page-hero .idx { margin-bottom: 1.25rem; }
+
+/* ---------- Multi-page additions ---------- */
+.quote-side h1 { font-size: clamp(2.125rem, 4.6vw, 3.75rem); line-height: 1.04; letter-spacing: -0.035em; color: #fff; }
+.quote-side h1 em { color: var(--cyan); }
+.contact-section { padding-top: clamp(2rem, 5vw, 4rem); }
+.tier-teaser .tier-desc { margin-bottom: 1.75rem; }
+.tier-teaser .btn { margin-top: auto; }
+.work-teaser { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.work-item { margin: 0; break-inside: avoid; }
+.work-item img { width: 100%; border-radius: var(--r); background: var(--night); box-shadow: 0 24px 48px -36px rgba(11, 18, 32, 0.55); }
+.work-item figcaption { margin-top: 0.85rem; display: grid; gap: 0.2rem; }
+.work-name { font-size: 1.0625rem; font-weight: 650; color: var(--ink); letter-spacing: -0.01em; }
+.work-section { padding-top: clamp(2rem, 4vw, 3rem); }
+.filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: clamp(1.75rem, 4vw, 2.75rem); }
+.filters[hidden] { display: none; }
+.filter-chip { min-height: 2.75rem; padding: 0 1.1rem; border-radius: 999px; border: 1px solid var(--line-2); background: var(--white); color: var(--ink); font-weight: 550; font-size: 0.9375rem; cursor: pointer; transition: border-color 0.2s, color 0.2s, background-color 0.2s; }
+.filter-chip:hover { border-color: var(--blue); color: var(--blue); }
+.filter-chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.work-grid { columns: 3; column-gap: 1.25rem; }
+.work-grid .work-item { display: inline-block; width: 100%; margin-bottom: 2rem; }
+.work-grid .work-item[hidden] { display: none; }
+.footer-nav { display: grid; gap: 0.35rem; }
+.footer-nav p { color: var(--muted); }
+.footer-copy { color: var(--muted); }
+.founder-contact a { display: inline-flex; align-items: center; min-height: 1.5rem; padding-block: 0.125rem; }
+@media (max-width: 68rem) {
+  .work-teaser { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .work-grid { columns: 2; }
+}
+@media (max-width: 36rem) {
+  .work-teaser { grid-template-columns: 1fr; }
+  .work-grid { columns: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .work-teaser .work-item { animation: lift linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+  }
+}
+.section.tinted + .cta-section { padding-top: clamp(4.5rem, 9vw, 7.5rem); }
+@media (max-width: 36rem) { .work-teaser .work-item:nth-child(n+3) { display: none; } }
