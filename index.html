@@ -17,22 +17,69 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Distinct Contract — Marketing packages from $497">
+  <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Distinct Contract — Studio-Grade Marketing Packages">
   <meta name="twitter:description" content="Studio-grade marketing packages: Starter $497, Growth $1,250, Premium $2,500. Each a single flat fee.">
   <meta name="twitter:image" content="https://www.distinctcontract.com/og-image.png">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="favicon.svg">
+  <meta name="twitter:image:alt" content="Distinct Contract — Marketing packages from $497">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/space-grotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
   <script>
     (function (d) {
-      d.classList.add("js");
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("rm");
+      /* Content stays visible until main.js adds `anim` after reveal setup. */
+      window.__revealFallback = setTimeout(function () {
+        if (!d.classList.contains("anim")) {
+          d.classList.add("reveal-fallback");
+          var els = d.querySelectorAll(".reveal, .split, .step");
+          for (var i = 0; i < els.length; i++) els[i].classList.add("in");
+        }
+      }, 2000);
     })(document.documentElement);
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Distinct Contract",
+    "legalName": "Distinct Contracting LLC",
+    "url": "https://www.distinctcontract.com/",
+    "image": "https://www.distinctcontract.com/og-image.png",
+    "email": "info@distinctcontract.com",
+    "telephone": "+12693547323",
+    "description": "Distinct Contract creates studio-grade marketing packages for businesses: Starter $497, Growth $1,250 and Premium $2,500, each a single flat fee.",
+    "makesOffer": [
+      {
+        "@type": "Offer",
+        "name": "Starter",
+        "description": "A focused introduction to considered, studio-grade marketing: five branded advertisements, one promotional video, a marketing audit and basic campaign recommendations.",
+        "url": "https://www.distinctcontract.com/#packages",
+        "price": "497",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "Growth",
+        "description": "The complete campaign suite: a cinematic commercial advertisement, 10 branded social media advertisements, a 30-day social media content calendar, a professional landing page, five promotional graphics, and competitor and audience analysis.",
+        "url": "https://www.distinctcontract.com/#packages",
+        "price": "1250",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "Premium",
+        "description": "A full brand and campaign build, scoped to your business: comprehensive branding strategy, website development within an agreed scope, commercial advertising production, a multi-channel marketing campaign, advanced content strategy, and conversion optimization recommendations.",
+        "url": "https://www.distinctcontract.com/#packages",
+        "price": "2500",
+        "priceCurrency": "USD"
+      }
+    ]
+  }
+  </script>
   <noscript><style>.faq-a{grid-template-rows:1fr}.faq-a>div{visibility:visible}.faq-a p{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
@@ -51,6 +98,7 @@
         <a href="#packages"><em>02</em>Packages</a>
         <a href="#compare"><em>03</em>Compare</a>
         <a href="#process"><em>04</em>Process</a>
+        <a href="#who"><em>05</em>Who</a>
         <a href="#faq"><em>06</em>FAQ</a>
         <a class="btn magnetic" href="#quote"><span class="btn-text">Get a quote</span></a>
       </nav>
@@ -201,7 +249,7 @@
         <article class="tier hud reveal" style="--d:0ms">
           <div class="tier-in">
             <div class="tier-top"><h3 class="tier-name">Starter</h3></div>
-            <p class="tier-price" aria-label="497 dollars"><sup aria-hidden="true">$</sup><span aria-hidden="true">497</span></p>
+            <p class="tier-price"><sup>$</sup><span>497</span></p>
             <p class="tier-desc">A focused introduction to considered, studio-grade marketing.</p>
             <ul class="tier-list" aria-label="Included in Starter">
               <li>Five branded advertisements</li>
@@ -220,7 +268,7 @@
         <article class="tier tier-featured hud reveal" style="--d:100ms">
           <div class="tier-in">
             <div class="tier-top"><h3 class="tier-name">Growth</h3><span class="chip chip-solid">Recommended</span></div>
-            <p class="tier-price" aria-label="1,250 dollars"><sup aria-hidden="true">$</sup><span id="count" aria-hidden="true" data-to="1250">1,250</span></p>
+            <p class="tier-price"><sup>$</sup><span>1,250</span></p>
             <p class="tier-desc">The complete campaign suite, crafted as one cohesive whole.</p>
             <ul class="tier-list" aria-label="Included in Growth">
               <li>Cinematic commercial advertisement</li>
@@ -241,7 +289,7 @@
         <article class="tier hud reveal" style="--d:200ms">
           <div class="tier-in">
             <div class="tier-top"><h3 class="tier-name">Premium</h3></div>
-            <p class="tier-price" aria-label="2,500 dollars"><sup aria-hidden="true">$</sup><span aria-hidden="true">2,500</span></p>
+            <p class="tier-price"><sup>$</sup><span>2,500</span></p>
             <p class="tier-desc">A full brand and campaign build, scoped to your business.</p>
             <ul class="tier-list" aria-label="Included in Premium">
               <li>Comprehensive branding strategy</li>
@@ -290,8 +338,8 @@
             <tbody>
             <tr><th scope="row">Advertising &amp; video</th><td data-col="starter"><ul><li>Five branded advertisements</li><li>One promotional video</li></ul></td><td data-col="growth"><ul><li>Cinematic commercial advertisement</li><li>10 branded social media advertisements</li><li>Five promotional graphics</li></ul></td><td data-col="premium"><ul><li>Commercial advertising production</li></ul></td></tr>
             <tr><th scope="row">Strategy &amp; research</th><td data-col="starter"><ul><li>Marketing audit</li><li>Basic campaign recommendations</li></ul></td><td data-col="growth"><ul><li>Competitor and audience analysis</li></ul></td><td data-col="premium"><ul><li>Comprehensive branding strategy</li><li>Advanced content strategy</li><li>Conversion optimization recommendations</li></ul></td></tr>
-            <tr><th scope="row">Content &amp; campaign</th><td data-col="starter"><span class="none" aria-label="Not part of this package">—</span></td><td data-col="growth"><ul><li>30-day social media content calendar</li></ul></td><td data-col="premium"><ul><li>Multi-channel marketing campaign</li></ul></td></tr>
-            <tr><th scope="row">Web</th><td data-col="starter"><span class="none" aria-label="Not part of this package">—</span></td><td data-col="growth"><ul><li>Professional landing page</li></ul></td><td data-col="premium"><ul><li>Website development within an agreed scope</li></ul></td></tr>
+            <tr><th scope="row">Content &amp; campaign</th><td data-col="starter"><span class="none"><span class="sr-only">Not part of this package</span><span aria-hidden="true">—</span></span></td><td data-col="growth"><ul><li>30-day social media content calendar</li></ul></td><td data-col="premium"><ul><li>Multi-channel marketing campaign</li></ul></td></tr>
+            <tr><th scope="row">Web</th><td data-col="starter"><span class="none"><span class="sr-only">Not part of this package</span><span aria-hidden="true">—</span></span></td><td data-col="growth"><ul><li>Professional landing page</li></ul></td><td data-col="premium"><ul><li>Website development within an agreed scope</li></ul></td></tr>
             <tr><th scope="row">Timeline</th><td data-col="starter">Typically 5–7 business days</td><td data-col="growth">Typically 7–10 business days</td><td data-col="premium">Agreed in writing at the outset, typically 3–5 weeks</td></tr>
             <tr><th scope="row">Revisions</th><td data-col="starter">Two rounds</td><td data-col="growth">Two rounds</td><td data-col="premium">Two rounds</td></tr>
             <tr><th scope="row">Payment</th><td data-col="starter">Paid in full before production begins</td><td data-col="growth">Paid in full before production begins</td><td data-col="premium">Paid in full before production begins</td></tr>
@@ -385,7 +433,13 @@
             <a href="tel:+12693547323"><span class="k">Phone</span><span class="v">(269) 354-7323</span></a>
           </div>
         </div>
-        <form class="quote-form hud reveal" id="quote-form" action="mailto:info@distinctcontract.com" method="post" enctype="text/plain" aria-labelledby="quote-title">
+        <form class="quote-form hud reveal" id="quote-form" action="mailto:info@distinctcontract.com" method="post" enctype="text/plain" aria-labelledby="quote-title" data-endpoint="">
+          <!-- Formspree: set data-endpoint to https://formspree.io/f/xxxxxxxx once the form exists. Leave empty to use the mailto fallback. -->
+          <div class="hp" aria-hidden="true">
+            <label for="f-gotcha">Leave this empty</label>
+            <input id="f-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <input type="hidden" name="_subject" id="f-subject" value="Quote request">
           <div class="f-row two">
             <div class="field"><label for="f-name">Name <span aria-hidden="true">*</span></label><input id="f-name" name="Name" type="text" autocomplete="name" required placeholder="Your name"></div>
             <div class="field"><label for="f-biz">Business</label><input id="f-biz" name="Business" type="text" autocomplete="organization" placeholder="Business name"></div>
@@ -403,8 +457,8 @@
             </select>
           </div>
           <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="Message" maxlength="900" placeholder="What you offer, who you want to reach, and anything we should know."></textarea></div>
-          <button class="btn btn-solid" type="submit"><span class="btn-text">Prepare my email</span><span class="arrow" aria-hidden="true">&rarr;</span></button>
-          <p class="form-note">This opens your email app with a prefilled message to info@distinctcontract.com. Nothing is sent until you press send in your email app.</p>
+          <button class="btn btn-solid" type="submit" id="f-submit"><span class="btn-text">Prepare my email</span><span class="arrow" aria-hidden="true">&rarr;</span></button>
+          <p class="form-note">Your brief is sent to info@distinctcontract.com. If it cannot be delivered in the browser, we will open your email app with a prefilled message instead. See our <a href="/privacy.html">privacy policy</a>.</p>
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -414,7 +468,7 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <p>© 2026 Distinct Contracting LLC</p>
-      <p><a href="tel:+12693547323">(269) 354-7323</a><span class="sep" aria-hidden="true"> / </span><a href="mailto:info@distinctcontract.com">info@distinctcontract.com</a></p>
+      <p><a href="/privacy.html">Privacy</a><span class="sep" aria-hidden="true"> / </span><a href="/terms.html">Terms</a><span class="sep" aria-hidden="true"> / </span><a href="tel:+12693547323">(269) 354-7323</a><span class="sep" aria-hidden="true"> / </span><a href="mailto:info@distinctcontract.com">info@distinctcontract.com</a></p>
     </div>
   </footer>
 
@@ -423,6 +477,6 @@
     <a class="btn btn-solid" href="#quote"><span class="btn-text">Get a quote</span></a>
   </div>
 
-  <script src="main.js" defer></script>
+  <script src="/main.js" defer></script>
 </body>
 </html>

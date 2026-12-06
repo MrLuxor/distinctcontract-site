@@ -3,6 +3,7 @@
   "use strict";
 
   var root = document.documentElement;
+  root.classList.add("js");
   var RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var FINE = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   var $ = function (s, c) { return (c || document).querySelector(s); };
@@ -31,31 +32,77 @@
   }
   $$(".split").forEach(splitWords);
 
-  /* ---------- Reveals ---------- */
+  /* ---------- Reveals (content visible until we arm animations) ---------- */
+  function isInView(el) {
+    var r = el.getBoundingClientRect();
+    var vh = window.innerHeight || root.clientHeight;
+    return r.top < vh * 0.94 && r.bottom > 0;
+  }
   function startReveals() {
     var targets = $$(".reveal, .split, .step");
-    if (RM || !("IntersectionObserver" in window)) { targets.forEach(function (el) { el.classList.add("in"); }); return; }
+    if (window.__revealFallback) { clearTimeout(window.__revealFallback); window.__revealFallback = null; }
+    if (RM || !("IntersectionObserver" in window)) {
+      targets.forEach(function (el) { el.classList.add("in"); });
+      return;
+    }
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
     }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-    targets.forEach(function (el) { io.observe(el); });
+    targets.forEach(function (el) {
+      if (isInView(el)) el.classList.add("in");
+      else io.observe(el);
+    });
+    root.classList.add("anim");
   }
-  var started = false;
-  function start() { if (started) return; started = true; startReveals(); }
-  var fr = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
-  Promise.race([fr, new Promise(function (r) { setTimeout(r, 700); })]).then(start);
-  setTimeout(start, 1200);
+  startReveals();
 
-  /* ---------- Navigation ---------- */
+  /* ---------- Navigation (mobile overlay with focus trap) ---------- */
   var toggle = $(".nav-toggle"), nav = $("#site-nav");
+  var mainEl = $("#main"), footerEl = $(".site-footer"), mbar = $("#mbar"), skip = $(".skip-link");
+  var lastFocus = null;
+  function navFocusable() {
+    var list = [toggle];
+    $$("a, button", nav).forEach(function (el) {
+      if (!el.disabled && el.getAttribute("aria-hidden") !== "true") list.push(el);
+    });
+    return list;
+  }
+  function setInert(on) {
+    [mainEl, footerEl, mbar, skip].forEach(function (el) {
+      if (!el) return;
+      if ("inert" in el) el.inert = on;
+      else if (on) el.setAttribute("aria-hidden", "true");
+      else el.removeAttribute("aria-hidden");
+    });
+  }
   function setNav(open) {
+    var isOpen = document.body.classList.contains("nav-open");
+    if (!open && !isOpen) return;
     document.body.classList.toggle("nav-open", open);
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
     toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    if (open) {
+      lastFocus = document.activeElement;
+      setInert(true);
+      var first = $$("a", nav)[0] || toggle;
+      requestAnimationFrame(function () { first.focus(); });
+    } else {
+      setInert(false);
+      var back = lastFocus && typeof lastFocus.focus === "function" ? lastFocus : toggle;
+      requestAnimationFrame(function () { back.focus(); });
+    }
   }
   toggle.addEventListener("click", function () { setNav(!document.body.classList.contains("nav-open")); });
   $$("a", nav).forEach(function (a) { a.addEventListener("click", function () { setNav(false); }); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setNav(false); });
+  document.addEventListener("keydown", function (e) {
+    if (!document.body.classList.contains("nav-open")) return;
+    if (e.key === "Escape") { setNav(false); return; }
+    if (e.key !== "Tab") return;
+    var list = navFocusable(), first = list[0], last = list[list.length - 1];
+    if (!first || !last) return;
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
   window.matchMedia("(min-width: 64rem)").addEventListener("change", function (m) { if (m.matches) setNav(false); });
 
   /* ---------- Scroll state ---------- */
@@ -198,23 +245,6 @@
     });
   }
 
-  /* ---------- Price counter ---------- */
-  var count = $("#count");
-  if (count && !RM && "IntersectionObserver" in window) {
-    var to = parseInt(count.getAttribute("data-to"), 10);
-    count.textContent = "0";
-    var cio = new IntersectionObserver(function (e) {
-      if (!e[0].isIntersecting) return;
-      cio.disconnect();
-      var s = performance.now(), d = 1800;
-      (function step(now) {
-        var k = Math.min(1, (now - s) / d), eased = k === 1 ? 1 : 1 - Math.pow(2, -10 * k);
-        count.textContent = Math.round(to * eased).toLocaleString("en-US");
-        if (k < 1) requestAnimationFrame(step);
-      })(s);
-    }, { threshold: 0.5 });
-    cio.observe(count);
-  }
 
   /* ---------- Deliverables showcase ---------- */
   var track = $("#track"), thumb = $("#thumb"), prev = $("#prev"), next = $("#next");
@@ -275,8 +305,9 @@
     });
   });
 
-  /* ---------- Quote form -> prefilled mailto ---------- */
-  var form = $("#quote-form"), pkg = $("#f-pkg"), status = $("#form-status");
+  /* ---------- Quote form: Formspree when data-endpoint is set, otherwise mailto ---------- */
+  /* Set the Formspree URL on #quote-form[data-endpoint], e.g. https://formspree.io/f/xxxxxxxx */
+  var form = $("#quote-form"), pkg = $("#f-pkg"), status = $("#form-status"), submitBtn = $("#f-submit");
   $$("[data-package]").forEach(function (a) {
     a.addEventListener("click", function () {
       var name = a.getAttribute("data-package");
@@ -284,14 +315,66 @@
       pick(name.toLowerCase());
     });
   });
+  function setStatus(kind, text) {
+    status.className = "form-status" + (kind ? " is-" + kind : "");
+    status.textContent = text;
+  }
+  function formValues() {
+    var v = function (id) { return ($("#" + id).value || "").trim(); };
+    return {
+      name: v("f-name"), biz: v("f-biz"), email: v("f-email"),
+      phone: v("f-phone"), msg: v("f-msg"), pkg: pkg.options[pkg.selectedIndex].text
+    };
+  }
+  function mailtoFallback(vals, reason) {
+    var subject = "Quote request: " + vals.pkg + (vals.biz ? " - " + vals.biz : "");
+    var body = "Hello Distinct Contract,\r\n\r\nI'd like a quote.\r\n\r\n" +
+      "Name: " + vals.name + "\r\nBusiness: " + vals.biz + "\r\nEmail: " + vals.email + "\r\nPhone: " + vals.phone + "\r\nPackage: " + vals.pkg + "\r\n\r\nMessage:\r\n" + vals.msg + "\r\n";
+    setStatus("pending", reason || "Opening your email app. If nothing opens, write to info@distinctcontract.com directly.");
+    window.location.href = "mailto:info@distinctcontract.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  }
+  var endpoint = ((form.getAttribute("data-endpoint") || "").trim());
+  var btnText = submitBtn ? $(".btn-text", submitBtn) : null;
+  if (endpoint && btnText) btnText.textContent = "Send my brief";
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    var v = function (id) { return ($("#" + id).value || "").trim(); };
-    var name = v("f-name"), biz = v("f-biz"), email = v("f-email"), phone = v("f-phone"), msg = v("f-msg"), p = pkg.options[pkg.selectedIndex].text;
-    var subject = "Quote request: " + p + (biz ? " - " + biz : "");
-    var body = "Hello Distinct Contract,\r\n\r\nI'd like a quote.\r\n\r\n" +
-      "Name: " + name + "\r\nBusiness: " + biz + "\r\nEmail: " + email + "\r\nPhone: " + phone + "\r\nPackage: " + p + "\r\n\r\nMessage:\r\n" + msg + "\r\n";
-    status.textContent = "Opening your email app. If nothing opens, write to info@distinctcontract.com directly.";
-    window.location.href = "mailto:info@distinctcontract.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    var gotcha = $("#f-gotcha");
+    if (gotcha && gotcha.value) { setStatus("success", "Thank you. We will be in touch."); return; }
+    var vals = formValues();
+    var subject = "Quote request: " + vals.pkg + (vals.biz ? " - " + vals.biz : "");
+    if ($("#f-subject")) $("#f-subject").value = subject;
+    if (!endpoint) { mailtoFallback(vals); return; }
+    if (submitBtn) submitBtn.disabled = true;
+    setStatus("pending", "Sending your brief…");
+    var payload = {
+      Name: vals.name,
+      Business: vals.biz,
+      Email: vals.email,
+      Phone: vals.phone,
+      Package: vals.pkg,
+      Message: vals.msg,
+      _subject: subject,
+      _gotcha: ""
+    };
+    fetch(endpoint, {
+      method: "POST",
+      headers: { "Accept": "application/json", "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      if (res.ok) {
+        setStatus("success", "Thank you. We have received your brief and will reply at the email you provided.");
+        form.reset();
+        pkg.selectedIndex = 1; /* Growth default */
+        if ($("#f-subject")) $("#f-subject").value = "Quote request";
+        return;
+      }
+      return res.json().catch(function () { return {}; }).then(function () {
+        throw new Error("formspree-" + res.status);
+      });
+    }).catch(function () {
+      mailtoFallback(vals, "We could not send the form just now. Opening your email app instead. If nothing opens, write to info@distinctcontract.com.");
+    }).then(function () {
+      if (submitBtn) submitBtn.disabled = false;
+    });
   });
 })();
