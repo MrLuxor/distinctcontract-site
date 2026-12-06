@@ -397,3 +397,5 @@ html:not(.js) .faq-a > div { visibility: visible; }
 }
 .section.tinted + .cta-section { padding-top: clamp(4.5rem, 9vw, 7.5rem); }
 @media (max-width: 36rem) { .work-teaser .work-item:nth-child(n+3) { display: none; } }
+.footer-nav a { display: inline-block; padding-block: 0.5rem; }
+.footer-nav .sep { padding-inline: 0.15rem; }
