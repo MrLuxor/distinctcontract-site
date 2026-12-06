@@ -1,0 +1,121 @@
+/* Distinct Contract — Services page. Loads after styles.css and reuses its tokens. Cyan is the only accent. */
+
+/* ---------- Page hero ---------- */
+
+.page-hero { position: relative; z-index: 2; padding: calc(var(--header-h) + clamp(2.5rem, 7vw, 5rem)) 0 clamp(1rem, 3vw, 2rem); }
+.page-hero h1 { max-width: 16ch; }
+.page-hero .lead { max-width: 40rem; }
+.page-hero .hero-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.8rem; }
+.page-hero + .section { padding-top: clamp(3rem, 7vw, 5rem); }
+
+/* ---------- Launch services ---------- */
+
+.svc-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+.svc {
+  display: grid; gap: 1.8rem; padding: clamp(1.5rem, 4vw, 2.4rem); border: 1px solid var(--line); border-radius: calc(var(--r) + 4px);
+  background: linear-gradient(170deg, rgba(16, 26, 48, 0.9), rgba(6, 10, 19, 0.94) 80%); transition: border-color 0.4s;
+}
+.svc:hover, .svc:focus-within { border-color: var(--line-c); }
+.svc-main .card-num { display: inline-block; margin-bottom: 1.1rem; }
+.svc h3 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); margin-bottom: 0.7rem; }
+.svc-for { color: var(--muted); margin-bottom: 1.3rem; }
+.svc-side { display: flex; flex-direction: column; gap: 1.4rem; }
+.svc-side .tier-meta { margin: 0; }
+.svc-side .tier-meta div { grid-template-columns: 5.6rem 1fr; }
+.svc-note { font-size: 0.88rem; color: var(--muted); padding-top: 1rem; border-top: 1px dashed var(--line-2); }
+.svc-link { align-self: flex-start; font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cyan); text-decoration: none; padding: 0.5rem 0; min-height: 44px; display: inline-flex; align-items: center; gap: 0.5rem; }
+.svc-link:hover, .svc-link:focus-visible { color: var(--ink); }
+@media (min-width: 62rem) {
+  .svc { grid-template-columns: 1.05fr 1fr; gap: 3rem; }
+}
+
+.price-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line-2); border-radius: 0.8rem; background: rgba(4, 8, 16, 0.55); }
+.price-list li { display: flex; align-items: baseline; justify-content: space-between; gap: 1.2rem; padding: 0.85rem 1.1rem; border-bottom: 1px solid var(--line); }
+.price-list li:last-child { border-bottom: 0; }
+.price-list .pl { color: var(--muted); font-size: 0.94rem; line-height: 1.4; }
+.price-list .pv { flex: none; white-space: nowrap; font-size: 1.55rem; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.price-list .pv b { font-weight: 500; }
+.price-list .pv small { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.04em; color: var(--dim); margin-left: 0.2rem; }
+
+/* ---------- À la carte menu ---------- */
+
+.menu-wrap { overflow: visible; }
+.menu-table { table-layout: auto; }
+.table-wrap .menu-table thead th:first-child { width: auto; }
+.menu-table tbody th { width: auto; font-family: var(--sans); font-size: 1rem; letter-spacing: 0; text-transform: none; color: var(--ink); font-weight: 500; }
+.menu-table .m-name { display: block; }
+.menu-table .m-det { display: block; margin-top: 0.25rem; font-size: 0.86rem; font-weight: 400; color: var(--muted); }
+.menu-table .m-price b { font-size: 1.35rem; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.menu-table td { color: var(--muted); }
+.menu-table td.m-price { color: var(--ink); }
+@media (min-width: 48rem) {
+  .menu-table thead th:nth-child(2) { width: 7rem; }
+  .menu-table thead th:nth-child(3) { width: 12rem; }
+  .menu-table thead th:nth-child(4) { width: 12rem; }
+}
+@media (max-width: 47.99rem) {
+  .menu-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .menu-table, .menu-table tbody, .menu-table tr, .menu-table th, .menu-table td { display: block; width: 100%; }
+  .menu-table tr { padding: 1.1rem 0.4rem 1rem; border-bottom: 1px solid var(--line); }
+  .menu-table tr:last-child { border-bottom: 0; }
+  .menu-table tbody th, .menu-table td { border: 0; padding: 0.15rem 0.8rem; }
+  .menu-table tbody th { padding-bottom: 0.35rem; }
+  .menu-table td[data-label] { display: grid; grid-template-columns: 6rem 1fr; gap: 0.8rem; align-items: baseline; font-size: 0.9rem; }
+  .menu-table td[data-label]::before { content: attr(data-label); font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim); }
+}
+
+/* ---------- One-time tiers ---------- */
+
+.tiers-4 { grid-template-columns: 1fr; }
+@media (min-width: 40rem) { .tiers-4 { grid-template-columns: repeat(2, 1fr); } }
+.tier-alias { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); margin-top: -0.6rem; min-height: 1.2em; }
+.tiers-4 .tier-price { font-size: clamp(3rem, 8vw, 4.2rem); align-items: baseline; }
+.tiers-4 .tier-price sup { align-self: flex-start; }
+.tier-price .from { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan); font-weight: 400; margin-right: 0.5rem; align-self: flex-start; padding-top: 0.2rem; }
+.tiers-4 .tier-desc { min-height: 0; }
+.tiers-4 .tier-meta div { grid-template-columns: 4.6rem 1fr; }
+
+/* ---------- Monthly plans ---------- */
+
+.plans { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(3rem, 7vw, 5rem); }
+.plan h3 { font-size: clamp(1.7rem, 3.6vw, 2.4rem); margin-bottom: 0.6rem; }
+.plan-blurb { color: var(--muted); max-width: 42rem; margin-bottom: 1.6rem; }
+.plan-prices { list-style: none; margin: 0 0 1.4rem; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
+@media (min-width: 52rem) { .plan-prices { grid-template-columns: repeat(4, 1fr); } }
+.plan-prices li { padding: 1rem 1.1rem 1.05rem; border: 1px solid var(--line-2); border-radius: 0.8rem; background: var(--glass-2); display: grid; gap: 0.4rem; }
+.plan-prices .n { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cyan); }
+.plan-prices .p { font-size: clamp(1.45rem, 3.4vw, 2rem); letter-spacing: -0.04em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.plan-prices .p b { font-weight: 500; }
+.plan-prices .p small { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.04em; color: var(--dim); margin-left: 0.2rem; }
+@media (min-width: 52rem) { .plan-prices.three { grid-template-columns: repeat(3, 1fr); } }
+
+.scroll { border: 1px solid var(--line-2); border-radius: var(--r); background: rgba(8, 14, 26, 0.7); overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+.scroll:focus-visible { outline-offset: 2px; }
+.plan-table { min-width: 44rem; table-layout: fixed; }
+.plan-table thead th:first-child, .plan-table tbody th { width: 9.5rem; }
+.plan-table tbody th { position: sticky; left: 0; z-index: 1; background: #0a1220; border-right: 1px solid var(--line); }
+.plan-table thead th:first-child { position: sticky; left: 0; z-index: 1; background: #0a1220; }
+.plan-table td { font-size: 0.9rem; color: var(--muted); }
+.plan-note { margin-top: 1rem; font-size: 0.9rem; color: var(--muted); }
+
+.foundation { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem 2rem; margin-top: 1.6rem; padding: clamp(1.3rem, 3.5vw, 1.9rem); border: 1px solid var(--line-2); border-radius: var(--r); background: linear-gradient(160deg, rgba(22, 36, 64, 0.62), rgba(8, 14, 26, 0.7)); }
+.foundation > div { max-width: 40rem; }
+.foundation h4 { margin: 0.3rem 0 0.5rem; font-size: 1.35rem; font-weight: 500; letter-spacing: -0.02em; }
+.foundation p { color: var(--muted); font-size: 0.95rem; }
+.foundation .card-tag { margin: 0; }
+.foundation-price { display: grid; gap: 0.2rem; text-align: right; }
+.foundation-price b { font-size: 2.4rem; font-weight: 500; letter-spacing: -0.04em; line-height: 1; color: var(--ink); }
+.foundation-price small { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim); }
+
+/* ---------- Closing call to action ---------- */
+
+.cta-section { padding-top: 0; }
+.cta-band { display: grid; gap: 1.8rem; padding: clamp(1.6rem, 4.5vw, 3rem); border: 1px solid var(--line-2); border-radius: calc(var(--r) + 4px); background: linear-gradient(160deg, rgba(22, 36, 64, 0.62), rgba(8, 14, 26, 0.7)); }
+.cta-band h2 { font-size: clamp(1.9rem, 4.6vw, 3rem); }
+.cta-band .lead { margin-top: 1rem; }
+.cta-band .actions { margin-top: 0; align-content: center; }
+@media (min-width: 62rem) { .cta-band { grid-template-columns: 1.3fr 1fr; align-items: center; gap: 3rem; } .cta-band .actions { justify-content: flex-end; } }
+
+/* ---------- Header layout ---------- */
+/* styles.css has a legal-pages rule that left-aligns every .header-inner; keep the menu on the right here. */
+.site-header .header-inner { justify-content: space-between; }
