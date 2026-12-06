@@ -305,27 +305,41 @@ h1 em, h2 em { font-style: italic; color: var(--champagne); font-weight: 400; }
 @media (min-width: 76rem) { .track-bar { margin: 0 auto; width: calc(min(var(--max), 100vw) - 2 * var(--gutter)); } }
 .track-thumb { position: absolute; left: 0; top: -1px; height: 3px; width: 30%; background: linear-gradient(90deg, var(--gold-deep), var(--champagne)); border-radius: 3px; will-change: transform; }
 
-/* ---------- Price ---------- */
+/* ---------- Packages ---------- */
 
-.price { background: radial-gradient(70% 60% at 50% 50%, rgba(201, 166, 107, 0.07), transparent 70%); }
-.price-card {
-  position: relative; border-radius: 1.8rem; padding: 1px; overflow: hidden;
-  background: conic-gradient(from var(--angle), rgba(201,166,107,0.1), var(--champagne), rgba(201,166,107,0.1) 40%, rgba(201,166,107,0.1) 60%, var(--gold), rgba(201,166,107,0.1));
-  animation: angle 9s linear infinite;
-}
+.packages { background: radial-gradient(70% 55% at 50% 45%, rgba(201, 166, 107, 0.07), transparent 70%); }
+.tiers { display: grid; gap: 1.4rem; align-items: stretch; }
+.tier { position: relative; border-radius: 1.6rem; padding: 1px; background: var(--line); transition: transform 0.8s var(--ease), background 0.6s; }
+.tier:hover { transform: translateY(-0.4rem); background: var(--line-gold); }
+.tier-in { position: relative; height: 100%; display: flex; flex-direction: column; gap: 1.4rem; padding: clamp(1.8rem, 4vw, 2.6rem); border-radius: calc(1.6rem - 1px); background: linear-gradient(170deg, #12100d, #0a0908 75%); overflow: hidden; }
+.tier-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2rem; }
+.tier-name { font-size: 0.75rem; font-family: var(--sans); font-weight: 400; letter-spacing: 0.34em; text-transform: uppercase; color: var(--gold); line-height: 1.4; }
+.tier-badge { font-size: 0.62rem; letter-spacing: 0.24em; text-transform: uppercase; color: #120d05; background: linear-gradient(110deg, var(--gold), var(--champagne)); padding: 0.3rem 0.8rem; border-radius: 999px; font-weight: 500; white-space: nowrap; }
+.tier-price { font-family: var(--serif); font-size: clamp(4.6rem, 14vw, 6.6rem); line-height: 0.85; letter-spacing: -0.03em; display: flex; align-items: flex-start; color: var(--ink); font-variant-numeric: tabular-nums lining-nums; }
+.tier-price sup { font-size: 0.34em; margin: 0.2em 0.08em 0 0; color: var(--gold); }
+.tier-desc { color: var(--muted); font-size: 1rem; min-height: 3.4em; }
+.tier-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.tier-list li { position: relative; padding: 0.8rem 0 0.8rem 1.5rem; border-bottom: 1px solid var(--line); font-size: 0.97rem; color: var(--ink); }
+.tier-list li::before { content: ""; position: absolute; left: 0; top: 1.3rem; width: 0.4rem; height: 0.4rem; background: var(--gold); transform: rotate(45deg); }
+.tier-meta { margin: 0; display: grid; gap: 0.8rem; margin-top: auto; }
+.tier-meta div { display: grid; grid-template-columns: 5.2rem 1fr; gap: 0.8rem; font-size: 0.88rem; align-items: baseline; }
+.tier-meta dt { font-size: 0.64rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold); }
+.tier-meta dd { margin: 0; color: var(--muted); }
+.tier .btn { align-self: stretch; margin-top: 0.4rem; }
+
+.tier-featured { background: conic-gradient(from var(--angle), rgba(201,166,107,0.12), var(--champagne), rgba(201,166,107,0.12) 40%, rgba(201,166,107,0.12) 60%, var(--gold), rgba(201,166,107,0.12)); animation: angle 9s linear infinite; box-shadow: 0 30px 90px rgba(201, 166, 107, 0.1); }
+.tier-featured:hover { background: conic-gradient(from var(--angle), rgba(201,166,107,0.12), var(--champagne), rgba(201,166,107,0.12) 40%, rgba(201,166,107,0.12) 60%, var(--gold), rgba(201,166,107,0.12)); }
 @keyframes angle { to { --angle: 360deg; } }
-.price-in { position: relative; display: grid; gap: 2.5rem; padding: clamp(2.2rem, 6vw, 4.5rem); border-radius: calc(1.8rem - 1px); background: linear-gradient(160deg, #141210, #0a0908 70%); overflow: hidden; }
-.price-in::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; transform: skewX(-18deg); background: linear-gradient(90deg, transparent, rgba(255, 244, 220, 0.07), transparent); animation: sheen 6.5s var(--ease-io) infinite; pointer-events: none; }
+.tier-featured .tier-in::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; transform: skewX(-18deg); background: linear-gradient(90deg, transparent, rgba(255, 244, 220, 0.07), transparent); animation: sheen 6.5s var(--ease-io) infinite; pointer-events: none; }
 @keyframes sheen { 0%, 55% { left: -60%; } 100% { left: 130%; } }
-.price-label { font-size: 0.72rem; letter-spacing: 0.34em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
-.price-amount { font-family: var(--serif); font-size: clamp(5.5rem, 20vw, 11rem); line-height: 0.85; letter-spacing: -0.03em; display: flex; align-items: flex-start; background: linear-gradient(180deg, #fff6e4, var(--champagne) 55%, var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; font-variant-numeric: tabular-nums lining-nums; }
-.price-amount sup { font-size: 0.34em; margin: 0.2em 0.08em 0 0; color: var(--gold); -webkit-text-fill-color: var(--gold); }
-.price-copy { max-width: 33rem; display: grid; gap: 1.2rem; align-content: center; }
-.price-copy p { color: var(--muted); }
-.price-copy .fine { font-size: 0.9rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
-.price-points { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0; padding: 0; }
-.price-points li { list-style: none; border: 1px solid var(--line-2); border-radius: 999px; padding: 0.3rem 1rem; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink); }
-@media (min-width: 62rem) { .price-in { grid-template-columns: auto 1fr; gap: 6rem; align-items: center; } }
+.tier-featured .tier-price { background: linear-gradient(180deg, #fff6e4, var(--champagne) 55%, var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.tier-featured .tier-price sup { -webkit-text-fill-color: var(--gold); }
+.tiers-note { margin-top: 2.4rem; max-width: 46rem; font-size: 0.9rem; color: var(--muted); padding-top: 1.4rem; border-top: 1px solid var(--line); }
+@media (min-width: 62rem) {
+  .tiers { grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+  .tier-featured { transform: translateY(-1.2rem); }
+  .tier-featured:hover { transform: translateY(-1.6rem); }
+}
 
 /* ---------- Process ---------- */
 
@@ -388,6 +402,7 @@ h1 em, h2 em { font-style: italic; color: var(--champagne); font-weight: 400; }
 .site-footer { position: relative; z-index: 2; border-top: 1px solid var(--line); padding: 2rem 0 2.4rem; color: var(--muted); font-size: 0.85rem; letter-spacing: 0.06em; }
 .footer-inner { width: min(var(--max), 100%); margin: 0 auto; padding: 0 var(--gutter); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.8rem 2rem; }
 .site-footer a { text-decoration: none; transition: color 0.3s; }
+.site-footer .sep { color: var(--gold); }
 .site-footer a:hover { color: var(--champagne); }
 
 /* ---------- 404 ---------- */
@@ -400,7 +415,7 @@ h1 em, h2 em { font-style: italic; color: var(--champagne); font-weight: 400; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .grain, .orbit svg, .marquee-track, .price-card, .price-in::after, .scroll-cue i { animation: none !important; }
+  .grain, .orbit svg, .marquee-track, .tier-featured, .tier-featured .tier-in::after, .scroll-cue i { animation: none !important; }
   .loader, .cursor-glow, .cursor-ring { display: none !important; }
   .reveal, .split .w > span { opacity: 1 !important; transform: none !important; transition: none !important; }
   .step::after { transform: none !important; }

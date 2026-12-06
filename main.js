@@ -102,7 +102,7 @@
     }, { passive: true });
     document.addEventListener("mouseleave", function () { root.classList.remove("cursor-on"); cursorOn = false; });
     document.addEventListener("mouseover", function (e) {
-      var hit = e.target.closest && e.target.closest("a, button, .card, .aud, .faq-q");
+      var hit = e.target.closest && e.target.closest("a, button, .card, .aud, .faq-q, .tier");
       ring.classList.toggle("is-active", !!hit);
     });
   }
