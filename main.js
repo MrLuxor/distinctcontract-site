@@ -170,18 +170,23 @@
     body.append("Message", vals.msg);
     body.append("Source", window.location.origin + window.location.pathname);
     body.append("_gotcha", "");
-    fetch(endpoint, { method: "POST", body: body })
+    var controller = new AbortController();
+    var timer = setTimeout(function () { controller.abort(); }, 15000);
+    fetch(endpoint, { method: "POST", body: body, signal: controller.signal })
       .then(function (res) {
-        if (!res.ok) throw new Error("http-" + res.status);
-        return res.json().catch(function () { return { ok: true }; }); /* resolved but unreadable: treat as sent */
+        if (!res.ok || res.type === "opaque" || res.type === "error") throw new Error("http-" + res.status);
+        return res.json(); /* throws if the body is not JSON (HTML error or sign-in page, empty, opaque) */
       })
       .then(function (data) {
-        if (data && data.ok === false) throw new Error("rejected");
+        if (!data || data.ok !== true) throw new Error("rejected");
         showResult("success", "Thanks, your request is in. We'll reply from info@distinctcontract.com.");
         form.reset();
         pkg.selectedIndex = 1; /* Growth default */
       })
       .catch(function () { showSendError(vals); })
-      .then(function () { if (submitBtn) submitBtn.disabled = false; });
+      .then(function () {
+        clearTimeout(timer);
+        if (submitBtn) submitBtn.disabled = false;
+      });
   });
 })();
