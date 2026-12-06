@@ -68,7 +68,6 @@
 
 .tiers-4 { grid-template-columns: 1fr; }
 @media (min-width: 40rem) { .tiers-4 { grid-template-columns: repeat(2, 1fr); } }
-.tier-alias { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); margin-top: -0.6rem; min-height: 1.2em; }
 .tiers-4 .tier-price { font-size: clamp(3rem, 8vw, 4.2rem); align-items: baseline; }
 .tiers-4 .tier-price sup { align-self: flex-start; }
 .tier-price .from { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan); font-weight: 400; margin-right: 0.5rem; align-self: flex-start; padding-top: 0.2rem; }
