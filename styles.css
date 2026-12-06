@@ -190,6 +190,8 @@ h2 { font-size: clamp(2.1rem, 5.4vw, 3.8rem); }
 h3 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.02em; }
 h1 em, h2 em { font-style: normal; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
 .lead { margin-top: 1.5rem; max-width: 36rem; color: var(--muted); font-size: clamp(1.02rem, 1.5vw, 1.15rem); }
+.lead a { color: var(--cyan); text-decoration: underline; text-underline-offset: 0.18em; }
+.lead a:hover, .lead a:focus-visible { color: var(--ink); }
 .section-head { max-width: 46rem; margin-bottom: clamp(2.5rem, 6vw, 4.5rem); }
 
 /* word reveal */
@@ -299,6 +301,7 @@ h1 em, h2 em { font-style: normal; background: var(--grad); -webkit-background-c
 .tier-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2rem; }
 .tier-name { font-family: var(--mono); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--cyan); line-height: 1.4; }
 .tier-price { font-size: clamp(3.8rem, 11vw, 5.4rem); font-weight: 500; line-height: 0.9; letter-spacing: -0.05em; display: flex; align-items: flex-start; font-variant-numeric: tabular-nums; }
+.tier-price .from { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan); font-weight: 400; margin-right: 0.5rem; align-self: flex-start; padding-top: 0.2rem; }
 .tier-price sup { font-size: 0.3em; margin: 0.35em 0.15em 0 0; color: var(--cyan); font-family: var(--mono); font-weight: 400; letter-spacing: 0; }
 .tier-desc { color: var(--muted); font-size: 1rem; min-height: 3.3em; }
 .tier-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }

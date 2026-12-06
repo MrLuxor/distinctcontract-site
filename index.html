@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Distinct Contract — Studio-Grade Marketing Packages</title>
-  <meta name="description" content="Distinct Contract creates studio-grade marketing packages for businesses: Starter $497, Growth $1,250 and Premium $2,500, each a single flat fee.">
+  <meta name="description" content="Distinct Contract creates studio-grade marketing packages for businesses: Starter $497, Growth $1,250 and Premium from $2,500, each a single flat fee.">
   <link rel="canonical" href="https://www.distinctcontract.com/">
   <meta name="theme-color" content="#04070d">
   <meta name="color-scheme" content="dark">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Distinct Contract">
   <meta property="og:title" content="Distinct Contract — Studio-Grade Marketing Packages">
-  <meta property="og:description" content="Studio-grade marketing packages: Starter $497, Growth $1,250, Premium $2,500. Each a single flat fee.">
+  <meta property="og:description" content="Studio-grade marketing packages: Starter $497, Growth $1,250, Premium from $2,500. Each a single flat fee.">
   <meta property="og:url" content="https://www.distinctcontract.com/">
   <meta property="og:image" content="https://www.distinctcontract.com/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Distinct Contract — Studio-Grade Marketing Packages">
-  <meta name="twitter:description" content="Studio-grade marketing packages: Starter $497, Growth $1,250, Premium $2,500. Each a single flat fee.">
+  <meta name="twitter:description" content="Studio-grade marketing packages: Starter $497, Growth $1,250, Premium from $2,500. Each a single flat fee.">
   <meta name="twitter:image" content="https://www.distinctcontract.com/og-image.png">
   <meta name="twitter:image:alt" content="Distinct Contract — Marketing packages from $497">
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
@@ -53,7 +53,7 @@
     "image": "https://www.distinctcontract.com/og-image.png",
     "email": "info@distinctcontract.com",
     "telephone": "+12693547323",
-    "description": "Distinct Contract creates studio-grade marketing packages for businesses: Starter $497, Growth $1,250 and Premium $2,500, each a single flat fee.",
+    "description": "Distinct Contract creates studio-grade marketing packages for businesses: Starter $497, Growth $1,250 and Premium from $2,500, each a single flat fee.",
     "makesOffer": [
       {
         "@type": "Offer",
@@ -76,8 +76,12 @@
         "name": "Premium",
         "description": "A full brand and campaign build, scoped to your business: comprehensive branding strategy, website development within an agreed scope, commercial advertising production, a multi-channel marketing campaign, advanced content strategy, and conversion optimization recommendations.",
         "url": "https://www.distinctcontract.com/#packages",
-        "price": "2500",
-        "priceCurrency": "USD"
+        "priceCurrency": "USD",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "minPrice": "2500",
+          "priceCurrency": "USD"
+        }
       }
     ]
   }
@@ -243,7 +247,7 @@
         <div class="section-head">
           <p class="idx reveal"><b>02</b><span>The packages</span></p>
           <h2 id="packages-title" class="split">Three packages. One <em>standard.</em></h2>
-          <p class="lead reveal">Each package is a single flat fee with a defined scope, in place of retainers and hourly billing. Choose the depth that suits your business.</p>
+          <p class="lead reveal">Each package is a one-time flat fee with a defined scope. Ongoing monthly plans are listed separately on the <a href="/services.html">Services</a> page. Choose the depth that suits your business.</p>
         </div>
         <div class="tiers">
         <article class="tier hud reveal" style="--d:0ms">
@@ -289,7 +293,7 @@
         <article class="tier hud reveal" style="--d:200ms">
           <div class="tier-in">
             <div class="tier-top"><h3 class="tier-name">Premium</h3></div>
-            <p class="tier-price"><sup>$</sup><span>2,500</span></p>
+            <p class="tier-price is-from"><span class="from">From</span><sup>$</sup><span>2,500</span></p>
             <p class="tier-desc">A full brand and campaign build, scoped to your business.</p>
             <ul class="tier-list" aria-label="Included in Premium">
               <li>Comprehensive branding strategy</li>
@@ -333,7 +337,7 @@
               <tr><th scope="col"><span class="sr-only">Feature</span></th>
               <th scope="col" data-col="starter">Starter<small>$497</small></th>
               <th scope="col" data-col="growth">Growth<small>$1,250</small></th>
-              <th scope="col" data-col="premium">Premium<small>$2,500</small></th></tr>
+              <th scope="col" data-col="premium">Premium<small>From $2,500</small></th></tr>
             </thead>
             <tbody>
             <tr><th scope="row">Advertising &amp; video</th><td data-col="starter"><ul><li>Five branded advertisements</li><li>One promotional video</li></ul></td><td data-col="growth"><ul><li>Cinematic commercial advertisement</li><li>10 branded social media advertisements</li><li>Five promotional graphics</li></ul></td><td data-col="premium"><ul><li>Commercial advertising production</li></ul></td></tr>
@@ -452,7 +456,7 @@
             <select id="f-pkg" name="Package">
               <option>Starter ($497)</option>
               <option selected>Growth ($1,250)</option>
-              <option>Premium ($2,500)</option>
+              <option>Premium (from $2,500)</option>
               <option>Not sure yet</option>
             </select>
           </div>
