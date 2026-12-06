@@ -330,7 +330,7 @@
     var subject = "Quote request: " + vals.pkg + (vals.biz ? " - " + vals.biz : "");
     var body = "Hello Distinct Contract,\r\n\r\nI'd like a quote.\r\n\r\n" +
       "Name: " + vals.name + "\r\nBusiness: " + vals.biz + "\r\nEmail: " + vals.email + "\r\nPhone: " + vals.phone + "\r\nPackage: " + vals.pkg + "\r\n\r\nMessage:\r\n" + vals.msg + "\r\n";
-    setStatus("pending", reason || "Opening your email app. If nothing opens, write to info@distinctcontract.com directly.");
+    setStatus("pending", reason || "Opening your email app with a prefilled message to info@distinctcontract.com. Nothing is sent until you press send. If nothing opens, write to that address directly.");
     window.location.href = "mailto:info@distinctcontract.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   }
   var endpoint = ((form.getAttribute("data-endpoint") || "").trim());
@@ -372,7 +372,7 @@
         throw new Error("formspree-" + res.status);
       });
     }).catch(function () {
-      mailtoFallback(vals, "We could not send the form just now. Opening your email app instead. If nothing opens, write to info@distinctcontract.com.");
+      mailtoFallback(vals, "Opening your email app with a prefilled message to info@distinctcontract.com. Nothing is sent until you press send. If nothing opens, write to that address directly.");
     }).then(function () {
       if (submitBtn) submitBtn.disabled = false;
     });
