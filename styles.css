@@ -445,6 +445,35 @@ h1 em, h2 em { font-style: normal; background: var(--grad); -webkit-background-c
 .site-footer a:hover, .site-footer a:focus-visible { color: var(--cyan); }
 .site-footer .sep { color: var(--cyan); }
 
+.linkedin-link svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+.site-footer .linkedin-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--muted);
+  border-radius: 0.5rem;
+  transition: color 0.3s, background 0.3s;
+}
+.site-footer .linkedin-link:hover,
+.site-footer .linkedin-link:focus-visible {
+  color: var(--cyan);
+  background: rgba(56, 225, 255, 0.08);
+}
+.direct .linkedin-link {
+  min-height: 44px;
+}
+.direct .linkedin-link .v {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
 /* ---------- Sticky mobile action bar ---------- */
 
 .mbar { display: none; }
