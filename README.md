@@ -6,13 +6,15 @@ Live: https://www.distinctcontract.com/ (GitHub Pages; keep the `CNAME` file, HT
 
 ## Stack
 
-Plain HTML, CSS and vanilla JavaScript. No build step, no runtime dependencies. Space Grotesk and JetBrains Mono are self-hosted under the SIL Open Font License (see `fonts/`).
+Plain HTML, CSS and vanilla JavaScript. No build step, no runtime dependencies. Inter Tight and Instrument Serif are self-hosted under the SIL Open Font License (see `fonts/`).
 
-- `index.html`: content and structure, including JSON-LD for the studio and three offers
-- `styles.css`: design system (navy / cyan palette, blueprint grid, glass cards, HUD details)
-- `main.js`: hero canvas mesh, word and scroll reveals (armed only after setup so content stays visible without JS), package comparison, FAQ accordion, deliverables showcase, mobile nav focus trap, quote form
+- `index.html`: home page, including JSON-LD for the studio and three offers
+- `services.html` and `services.css`: services, à la carte menu, one-time tiers, package comparison and monthly plans
+- `styles.css`: shared "Clear Studio" design system (warm paper, ink, one blue accent, dark panels) used by every page
+- `main.js`: shared behavior for every page: mobile nav focus trap, mobile action bar, FAQ accordion, quote form
+- `img/`: WebP and AVIF images. Studio samples are labeled on the page as "Studio sample, not client work"
 - `privacy.html` and `terms.html`: short, plain-language legal pages
-- `prefers-reduced-motion` disables animation and shows content statically
+- Motion is CSS only and is switched off by `prefers-reduced-motion`
 
 ## Quote form
 
