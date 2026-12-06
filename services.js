@@ -1,4 +1,4 @@
-/* Distinct Contract — Services page. Vanilla JS: word and scroll reveals, header state, mobile nav focus trap. */
+/* Distinct Contracting — Services page. Vanilla JS: word and scroll reveals, header state, mobile nav focus trap. */
 (function () {
   "use strict";
 

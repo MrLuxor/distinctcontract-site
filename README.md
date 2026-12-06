@@ -1,6 +1,6 @@
-# Distinct Contract
+# Distinct Contracting
 
-Landing page for **Distinct Contract** (Distinct Contracting LLC): Starter $497, Growth $1,250 and Premium from $2,500 flat-fee marketing packages.
+Landing page for **Distinct Contracting** (Distinct Contracting LLC): Starter $497, Growth $1,250 and Premium from $2,500 flat-fee marketing packages.
 
 Live: https://www.distinctcontract.com/ (GitHub Pages; keep the `CNAME` file, HTTPS is enforced).
 

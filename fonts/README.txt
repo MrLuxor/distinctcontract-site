@@ -1,4 +1,4 @@
-Self-hosted fonts for Distinct Contract.
+Self-hosted fonts for Distinct Contracting.
 
 - Space Grotesk (latin, variable weight), SIL Open Font License 1.1
   Project: https://github.com/floriankarsten/space-grotesk
