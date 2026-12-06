@@ -1,17 +1,17 @@
 # Distinct Contract
 
-Landing page for **Distinct Contract**: the $1,250 Business Growth Package, a premium flat-fee marketing suite for small businesses.
+Landing page for **Distinct Contract** (Distinct Contracting LLC): Starter $497, Growth $1,250 and Premium $2,500 flat-fee marketing packages.
 
-Live: https://www.distinctcontract.com/ (GitHub Pages; the `CNAME` file must stay in the repo).
+Live: https://www.distinctcontract.com/ (GitHub Pages; keep the `CNAME` file, HTTPS is enforced).
 
 ## Stack
 
-Plain HTML, CSS and vanilla JavaScript. No build step, no runtime dependencies (fonts load from Google Fonts).
+Plain HTML, CSS and vanilla JavaScript. No build step, no runtime dependencies (Space Grotesk and JetBrains Mono load from Google Fonts).
 
 - `index.html`: content and structure
-- `styles.css`: design system, layout and motion styles
-- `main.js`: preloader, word-split reveals, scroll reveals (IntersectionObserver), hero aurora canvas, parallax, cursor glow, magnetic buttons, price counter, deliverables showcase, FAQ accordion
-- `prefers-reduced-motion` disables all of the above and shows the content statically
+- `styles.css`: design system (navy / cyan palette, blueprint grid, glass cards, HUD details)
+- `main.js`: hero canvas mesh, word and scroll reveals, package comparison, FAQ accordion, deliverables showcase, quote form (opens a prefilled `mailto:`; there is no backend)
+- `prefers-reduced-motion` disables animation and shows content statically
 
 ## Local preview
 

@@ -1,4 +1,4 @@
-/* Distinct Contract — motion & interaction. Vanilla JS, no dependencies. */
+/* Distinct Contract — interaction & motion. Vanilla JS, no dependencies. */
 (function () {
   "use strict";
 
@@ -12,7 +12,7 @@
   /* ---------- Split headings into words ---------- */
   function splitWords(el) {
     var idx = 0;
-    function wrap(node) {
+    (function wrap(node) {
       Array.prototype.slice.call(node.childNodes).forEach(function (child) {
         if (child.nodeType === 3) {
           var frag = document.createDocumentFragment();
@@ -27,47 +27,26 @@
           node.replaceChild(frag, child);
         } else if (child.nodeType === 1) { wrap(child); }
       });
-    }
-    wrap(el);
+    })(el);
   }
   $$(".split").forEach(splitWords);
 
-  /* ---------- Scroll reveals ---------- */
-  var revealTargets = $$(".reveal, .split");
+  /* ---------- Reveals ---------- */
   function startReveals() {
-    if (RM || !("IntersectionObserver" in window)) {
-      revealTargets.forEach(function (el) { el.classList.add("in"); });
-      return;
-    }
+    var targets = $$(".reveal, .split, .step");
+    if (RM || !("IntersectionObserver" in window)) { targets.forEach(function (el) { el.classList.add("in"); }); return; }
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-      });
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
     }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-    revealTargets.forEach(function (el) { io.observe(el); });
+    targets.forEach(function (el) { io.observe(el); });
   }
-
-  /* ---------- Preloader / intro ---------- */
   var started = false;
-  function start() {
-    if (started) return; started = true;
-    root.classList.add("is-loaded");
-    startReveals();
-    var loader = $(".loader");
-    if (loader) setTimeout(function () { loader.style.display = "none"; }, 1300);
-  }
-  if (RM) {
-    start();
-  } else {
-    var t0 = Date.now();
-    var fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
-    Promise.race([fontsReady, new Promise(function (r) { setTimeout(r, 1800); })]).then(function () {
-      setTimeout(start, Math.max(0, 1500 - (Date.now() - t0)));
-    });
-    setTimeout(start, 3200); // hard fallback
-  }
+  function start() { if (started) return; started = true; startReveals(); }
+  var fr = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+  Promise.race([fr, new Promise(function (r) { setTimeout(r, 700); })]).then(start);
+  setTimeout(start, 1200);
 
-  /* ---------- Mobile navigation ---------- */
+  /* ---------- Navigation ---------- */
   var toggle = $(".nav-toggle"), nav = $("#site-nav");
   function setNav(open) {
     document.body.classList.toggle("nav-open", open);
@@ -77,153 +56,160 @@
   toggle.addEventListener("click", function () { setNav(!document.body.classList.contains("nav-open")); });
   $$("a", nav).forEach(function (a) { a.addEventListener("click", function () { setNav(false); }); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") setNav(false); });
-  window.matchMedia("(min-width: 52rem)").addEventListener("change", function (m) { if (m.matches) setNav(false); });
+  window.matchMedia("(min-width: 64rem)").addEventListener("change", function (m) { if (m.matches) setNav(false); });
 
-  /* ---------- Scroll state: header, progress, parallax ---------- */
+  /* ---------- Scroll state ---------- */
   var header = $("#header"), progress = $("#progress");
   var parallax = $$("[data-parallax]").map(function (el) { return { el: el, speed: parseFloat(el.getAttribute("data-parallax")) }; });
   var sy = window.scrollY, sySmooth = sy, maxScroll = 1, vh = window.innerHeight;
   function measure() { maxScroll = Math.max(1, root.scrollHeight - window.innerHeight); vh = window.innerHeight; }
-  function onScroll() { sy = window.scrollY; }
-  measure(); onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", function () { measure(); sizeAurora(); updateTrack(); });
+  measure();
+  window.addEventListener("scroll", function () { sy = window.scrollY; }, { passive: true });
   window.addEventListener("load", measure);
+  window.addEventListener("resize", function () { measure(); sizeMesh(); updateTrack(); });
 
-  /* ---------- Cursor glow ---------- */
-  var glow = $(".cursor-glow"), ring = $(".cursor-ring");
-  var mx = -999, my = -999, gx = mx, gy = my, rx = mx, ry = my, cursorOn = false;
+  /* ---------- Cursor light ---------- */
+  var glow = $(".cursor-glow"), mx = -999, my = -999, gx = 0, gy = 0, cursorOn = false;
   var useCursor = FINE && !RM;
   if (useCursor) {
     window.addEventListener("pointermove", function (e) {
       if (e.pointerType && e.pointerType !== "mouse") return;
       mx = e.clientX; my = e.clientY;
-      if (!cursorOn) { cursorOn = true; gx = rx = mx; gy = ry = my; root.classList.add("cursor-on"); }
+      if (!cursorOn) { cursorOn = true; gx = mx; gy = my; root.classList.add("cursor-on"); }
     }, { passive: true });
     document.addEventListener("mouseleave", function () { root.classList.remove("cursor-on"); cursorOn = false; });
-    document.addEventListener("mouseover", function (e) {
-      var hit = e.target.closest && e.target.closest("a, button, .card, .aud, .faq-q, .tier");
-      ring.classList.toggle("is-active", !!hit);
-    });
   }
 
-  /* ---------- Aurora canvas (hero) ---------- */
-  var canvas = $("#aurora"), ctx = canvas.getContext("2d"), cw = 0, ch = 0, heroVisible = true;
-  var SCALE = 0.5;
-  function sizeAurora() {
+  /* ---------- Hero mesh: perspective grid + linked particles ---------- */
+  var canvas = $("#mesh"), ctx = canvas.getContext("2d"), cw = 0, ch = 0, dpr = 1, heroVisible = true;
+  var parts = [], hero = $("#top"), pm = { x: -9999, y: -9999, on: false };
+  function sizeMesh() {
     var r = canvas.getBoundingClientRect();
-    cw = canvas.width = Math.max(2, Math.round(r.width * SCALE));
-    ch = canvas.height = Math.max(2, Math.round(r.height * SCALE));
-    if (RM) drawAurora(0);
-  }
-  var blobs = [
-    { x: 0.78, y: 0.30, r: 0.55, sx: 0.00021, sy: 0.00017, ax: 0.10, ay: 0.12, c: "201,166,107", a: 0.22, p: 0 },
-    { x: 0.20, y: 0.75, r: 0.50, sx: 0.00015, sy: 0.00023, ax: 0.12, ay: 0.09, c: "150,104,48",  a: 0.18, p: 2 },
-    { x: 0.55, y: 0.95, r: 0.60, sx: 0.00019, sy: 0.00013, ax: 0.14, ay: 0.06, c: "227,204,157", a: 0.10, p: 4 },
-    { x: 0.10, y: 0.15, r: 0.40, sx: 0.00025, sy: 0.00020, ax: 0.08, ay: 0.10, c: "110,80,40",   a: 0.14, p: 1 },
-    { x: 0.92, y: 0.85, r: 0.38, sx: 0.00018, sy: 0.00027, ax: 0.07, ay: 0.08, c: "227,204,157", a: 0.07, p: 3 }
-  ];
-  var px = 0.5, py = 0.5, pxT = 0.5, pyT = 0.5;
-  function drawAurora(t) {
-    ctx.globalCompositeOperation = "source-over";
-    ctx.fillStyle = "#070706"; ctx.fillRect(0, 0, cw, ch);
-    ctx.globalCompositeOperation = "lighter";
-    var m = Math.max(cw, ch);
-    for (var i = 0; i < blobs.length; i++) {
-      var b = blobs[i];
-      var x = (b.x + Math.sin(t * b.sx * 6 + b.p) * b.ax + (i === 0 ? (px - 0.5) * 0.12 : 0)) * cw;
-      var y = (b.y + Math.cos(t * b.sy * 6 + b.p) * b.ay + (i === 0 ? (py - 0.5) * 0.12 : 0)) * ch;
-      var r = b.r * m * (1 + Math.sin(t * 0.0004 + b.p) * 0.08);
-      var g = ctx.createRadialGradient(x, y, 0, x, y, r);
-      g.addColorStop(0, "rgba(" + b.c + "," + b.a + ")");
-      g.addColorStop(0.5, "rgba(" + b.c + "," + (b.a * 0.3) + ")");
-      g.addColorStop(1, "rgba(" + b.c + ",0)");
-      ctx.fillStyle = g; ctx.fillRect(0, 0, cw, ch);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    cw = canvas.width = Math.max(2, Math.round(r.width * dpr));
+    ch = canvas.height = Math.max(2, Math.round(r.height * dpr));
+    var n = Math.max(26, Math.min(80, Math.floor((r.width * r.height) / 20000)));
+    parts = [];
+    for (var i = 0; i < n; i++) {
+      parts.push({ x: Math.random() * cw, y: Math.random() * ch * 0.7, vx: (Math.random() - 0.5) * 0.22 * dpr, vy: (Math.random() - 0.5) * 0.22 * dpr, r: (0.8 + Math.random() * 1.2) * dpr });
     }
-    // slow light leak sweeping across the frame
-    var sweep = ((t * 0.00005) % 1.6) - 0.3;
-    var lg = ctx.createLinearGradient(cw * (sweep - 0.25), 0, cw * (sweep + 0.25), ch);
-    lg.addColorStop(0, "rgba(255,236,200,0)");
-    lg.addColorStop(0.5, "rgba(255,236,200,0.05)");
-    lg.addColorStop(1, "rgba(255,236,200,0)");
-    ctx.fillStyle = lg; ctx.fillRect(0, 0, cw, ch);
+    if (RM) drawMesh(0);
   }
-  sizeAurora();
+  function drawMesh(t) {
+    ctx.clearRect(0, 0, cw, ch);
+    // ambient glows
+    var g1 = ctx.createRadialGradient(cw * 0.82, ch * 0.2, 0, cw * 0.82, ch * 0.2, cw * 0.55);
+    g1.addColorStop(0, "rgba(56,225,255,0.13)"); g1.addColorStop(1, "rgba(56,225,255,0)");
+    ctx.fillStyle = g1; ctx.fillRect(0, 0, cw, ch);
+    var g2 = ctx.createRadialGradient(cw * 0.1, ch * 0.7, 0, cw * 0.1, ch * 0.7, cw * 0.5);
+    g2.addColorStop(0, "rgba(123,108,255,0.12)"); g2.addColorStop(1, "rgba(123,108,255,0)");
+    ctx.fillStyle = g2; ctx.fillRect(0, 0, cw, ch);
+
+    // perspective floor grid
+    var hz = ch * 0.64, vx = cw * 0.5, cols = 22, rows = 12, off = ((t * 0.00018) % 1);
+    ctx.lineWidth = Math.max(1, dpr * 0.8);
+    for (var i = -cols; i <= cols; i++) {
+      var bx = vx + i * cw * 0.09 * 1.4;
+      var grad = ctx.createLinearGradient(0, hz, 0, ch);
+      grad.addColorStop(0, "rgba(56,225,255,0)"); grad.addColorStop(1, "rgba(56,225,255,0.22)");
+      ctx.strokeStyle = grad; ctx.beginPath(); ctx.moveTo(vx + (bx - vx) * 0.04, hz); ctx.lineTo(bx, ch); ctx.stroke();
+    }
+    for (var j = 0; j < rows; j++) {
+      var k = (j + off) / rows, y = hz + (ch - hz) * k * k;
+      ctx.strokeStyle = "rgba(56,225,255," + (0.03 + 0.2 * k * k).toFixed(3) + ")";
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(cw, y); ctx.stroke();
+    }
+    // horizon glow line
+    var hg = ctx.createLinearGradient(0, 0, cw, 0);
+    hg.addColorStop(0, "rgba(56,225,255,0)"); hg.addColorStop(0.5, "rgba(56,225,255,0.35)"); hg.addColorStop(1, "rgba(123,108,255,0)");
+    ctx.strokeStyle = hg; ctx.beginPath(); ctx.moveTo(0, hz); ctx.lineTo(cw, hz); ctx.stroke();
+
+    // particles + links
+    var link = 130 * dpr, i2, j2, p, q, dx, dy, d;
+    for (i2 = 0; i2 < parts.length; i2++) {
+      p = parts[i2];
+      if (!RM) {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > cw) p.vx *= -1;
+        if (p.y < 0 || p.y > hz) p.vy *= -1;
+        if (pm.on) { dx = pm.x - p.x; dy = pm.y - p.y; d = Math.sqrt(dx * dx + dy * dy); if (d < 200 * dpr && d > 1) { p.x += (dx / d) * 0.25 * dpr; p.y += (dy / d) * 0.25 * dpr; } }
+      }
+      for (j2 = i2 + 1; j2 < parts.length; j2++) {
+        q = parts[j2]; dx = p.x - q.x; dy = p.y - q.y; d = dx * dx + dy * dy;
+        if (d < link * link) {
+          ctx.strokeStyle = "rgba(110,200,255," + (0.16 * (1 - Math.sqrt(d) / link)).toFixed(3) + ")";
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+        }
+      }
+      if (pm.on) {
+        dx = pm.x - p.x; dy = pm.y - p.y; d = Math.sqrt(dx * dx + dy * dy);
+        if (d < 170 * dpr) { ctx.strokeStyle = "rgba(56,225,255," + (0.35 * (1 - d / (170 * dpr))).toFixed(3) + ")"; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(pm.x, pm.y); ctx.stroke(); }
+      }
+      ctx.fillStyle = "rgba(160,235,255,0.8)"; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832); ctx.fill();
+    }
+  }
+  sizeMesh();
   if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (e) { heroVisible = e[0].isIntersecting; }, { threshold: 0 }).observe($("#top"));
+    new IntersectionObserver(function (e) { heroVisible = e[0].isIntersecting; }, { threshold: 0 }).observe(hero);
   }
   if (!RM) {
-    $("#top").addEventListener("pointermove", function (e) {
-      var r = e.currentTarget.getBoundingClientRect();
-      pxT = (e.clientX - r.left) / r.width; pyT = (e.clientY - r.top) / r.height;
+    hero.addEventListener("pointermove", function (e) {
+      var r = canvas.getBoundingClientRect(); pm.x = (e.clientX - r.left) * dpr; pm.y = (e.clientY - r.top) * dpr; pm.on = true;
     }, { passive: true });
+    hero.addEventListener("pointerleave", function () { pm.on = false; });
   }
 
-  /* ---------- Main animation loop ---------- */
+  /* ---------- Frame loop ---------- */
   var progVal = 0;
   function frame(t) {
     requestAnimationFrame(frame);
     if (document.hidden) return;
-
     header.classList.toggle("scrolled", sy > 30);
     var p = Math.min(1, sy / maxScroll);
     if (Math.abs(p - progVal) > 0.0005) { progVal = p; progress.style.transform = "scaleX(" + p.toFixed(4) + ")"; }
-
     sySmooth = lerp(sySmooth, sy, 0.1);
     if (sySmooth < vh * 1.3) {
-      for (var i = 0; i < parallax.length; i++) {
-        parallax[i].el.style.translate = "0 " + (sySmooth * parallax[i].speed * -1).toFixed(2) + "px";
-      }
+      for (var i = 0; i < parallax.length; i++) parallax[i].el.style.translate = "0 " + (sySmooth * parallax[i].speed * -1).toFixed(2) + "px";
     }
-
-    if (heroVisible) {
-      px = lerp(px, pxT, 0.04); py = lerp(py, pyT, 0.04);
-      drawAurora(t);
-    }
-
+    if (heroVisible) drawMesh(t);
     if (useCursor && cursorOn) {
-      gx = lerp(gx, mx, 0.09); gy = lerp(gy, my, 0.09);
-      rx = lerp(rx, mx, 0.28); ry = lerp(ry, my, 0.28);
+      gx = lerp(gx, mx, 0.1); gy = lerp(gy, my, 0.1);
       glow.style.transform = "translate3d(" + gx.toFixed(1) + "px," + gy.toFixed(1) + "px,0)";
-      ring.style.transform = "translate3d(" + rx.toFixed(1) + "px," + ry.toFixed(1) + "px,0)";
     }
   }
-  if (RM) { drawAurora(0); } else { requestAnimationFrame(frame); }
   if (RM) {
+    drawMesh(0);
     window.addEventListener("scroll", function () {
       header.classList.toggle("scrolled", window.scrollY > 30);
       progress.style.transform = "scaleX(" + Math.min(1, window.scrollY / maxScroll) + ")";
     }, { passive: true });
-  }
+  } else { requestAnimationFrame(frame); }
 
   /* ---------- Magnetic buttons ---------- */
   if (useCursor) {
     $$(".magnetic").forEach(function (btn) {
       var label = $(".btn-text", btn);
       btn.addEventListener("pointermove", function (e) {
-        var r = btn.getBoundingClientRect();
-        var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-        btn.style.transform = "translate(" + (dx * 0.22).toFixed(1) + "px," + (dy * 0.32).toFixed(1) + "px)";
-        if (label) label.style.transform = "translate(" + (dx * 0.1).toFixed(1) + "px," + (dy * 0.14).toFixed(1) + "px)";
+        var r = btn.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+        btn.style.transform = "translate(" + (dx * 0.16).toFixed(1) + "px," + (dy * 0.26).toFixed(1) + "px)";
+        if (label) label.style.transform = "translate(" + (dx * 0.07).toFixed(1) + "px," + (dy * 0.1).toFixed(1) + "px)";
       });
-      btn.addEventListener("pointerleave", function () {
-        btn.style.transform = ""; if (label) label.style.transform = "";
-      });
+      btn.addEventListener("pointerleave", function () { btn.style.transform = ""; if (label) label.style.transform = ""; });
     });
   }
 
   /* ---------- Price counter ---------- */
   var count = $("#count");
   if (count && !RM && "IntersectionObserver" in window) {
-    var to = parseInt(count.getAttribute("data-to"), 10), fmt = function (n) { return n.toLocaleString("en-US"); };
+    var to = parseInt(count.getAttribute("data-to"), 10);
     count.textContent = "0";
     var cio = new IntersectionObserver(function (e) {
       if (!e[0].isIntersecting) return;
       cio.disconnect();
-      var s = performance.now(), d = 2200;
+      var s = performance.now(), d = 1800;
       (function step(now) {
         var k = Math.min(1, (now - s) / d), eased = k === 1 ? 1 : 1 - Math.pow(2, -10 * k);
-        count.textContent = fmt(Math.round(to * eased));
+        count.textContent = Math.round(to * eased).toLocaleString("en-US");
         if (k < 1) requestAnimationFrame(step);
       })(s);
     }, { threshold: 0.5 });
@@ -233,24 +219,16 @@
   /* ---------- Deliverables showcase ---------- */
   var track = $("#track"), thumb = $("#thumb"), prev = $("#prev"), next = $("#next");
   function updateTrack() {
-    var max = track.scrollWidth - track.clientWidth;
-    var bar = thumb.parentNode.clientWidth;
+    var max = track.scrollWidth - track.clientWidth, bar = thumb.parentNode.clientWidth;
     var w = Math.max(0.12, track.clientWidth / track.scrollWidth) * bar;
-    var pos = max > 0 ? (track.scrollLeft / max) * (bar - w) : 0;
     thumb.style.width = w + "px";
-    thumb.style.transform = "translateX(" + pos.toFixed(1) + "px)";
-    prev.disabled = track.scrollLeft < 4;
-    next.disabled = track.scrollLeft > max - 4;
+    thumb.style.transform = "translateX(" + (max > 0 ? (track.scrollLeft / max) * (bar - w) : 0).toFixed(1) + "px)";
+    prev.disabled = track.scrollLeft < 4; next.disabled = track.scrollLeft > max - 4;
   }
   track.addEventListener("scroll", function () { requestAnimationFrame(updateTrack); }, { passive: true });
-  function step(dir) {
-    var card = $(".card", track);
-    var amount = card.getBoundingClientRect().width + 19;
-    track.scrollBy({ left: dir * amount, behavior: RM ? "auto" : "smooth" });
-  }
+  function step(dir) { track.scrollBy({ left: dir * ($(".card", track).getBoundingClientRect().width + 18), behavior: RM ? "auto" : "smooth" }); }
   prev.addEventListener("click", function () { step(-1); });
   next.addEventListener("click", function () { step(1); });
-
   var drag = null;
   track.addEventListener("pointerdown", function (e) {
     if (e.pointerType !== "mouse" || e.button !== 0) return;
@@ -265,29 +243,55 @@
   function endDrag() { if (!drag) return; drag = null; track.classList.remove("dragging"); }
   window.addEventListener("pointerup", endDrag);
   window.addEventListener("pointercancel", endDrag);
-
   $$(".card").forEach(function (card) {
     card.addEventListener("pointermove", function (e) {
       var r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", (e.clientX - r.left) + "px");
-      card.style.setProperty("--my", (e.clientY - r.top) + "px");
+      card.style.setProperty("--mx", (e.clientX - r.left) + "px"); card.style.setProperty("--my", (e.clientY - r.top) + "px");
     }, { passive: true });
   });
   updateTrack();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(updateTrack);
 
+  /* ---------- Package comparison ---------- */
+  var cmp = $("#cmp"), picks = $$("[data-pick]");
+  function pick(name) {
+    cmp.setAttribute("data-sel", name);
+    picks.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-pick") === name ? "true" : "false"); });
+    $$("[data-col]", cmp).forEach(function (c) { c.classList.toggle("sel", c.getAttribute("data-col") === name); });
+  }
+  picks.forEach(function (b) { b.addEventListener("click", function () { pick(b.getAttribute("data-pick")); }); });
+  pick("growth");
+
   /* ---------- FAQ accordion ---------- */
   var items = $$(".faq-item");
   items.forEach(function (item) {
-    var btn = $(".faq-q", item);
-    btn.addEventListener("click", function () {
+    $(".faq-q", item).addEventListener("click", function () {
       var open = !item.classList.contains("open");
       items.forEach(function (o) {
-        var isThis = o === item;
-        var shouldOpen = isThis ? open : false;
-        o.classList.toggle("open", shouldOpen);
-        $(".faq-q", o).setAttribute("aria-expanded", shouldOpen ? "true" : "false");
+        var on = o === item ? open : false;
+        o.classList.toggle("open", on);
+        $(".faq-q", o).setAttribute("aria-expanded", on ? "true" : "false");
       });
     });
+  });
+
+  /* ---------- Quote form -> prefilled mailto ---------- */
+  var form = $("#quote-form"), pkg = $("#f-pkg"), status = $("#form-status");
+  $$("[data-package]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      var name = a.getAttribute("data-package");
+      for (var i = 0; i < pkg.options.length; i++) if (pkg.options[i].text.indexOf(name) === 0) pkg.selectedIndex = i;
+      pick(name.toLowerCase());
+    });
+  });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = function (id) { return ($("#" + id).value || "").trim(); };
+    var name = v("f-name"), biz = v("f-biz"), email = v("f-email"), phone = v("f-phone"), msg = v("f-msg"), p = pkg.options[pkg.selectedIndex].text;
+    var subject = "Quote request: " + p + (biz ? " - " + biz : "");
+    var body = "Hello Distinct Contract,\r\n\r\nI'd like a quote.\r\n\r\n" +
+      "Name: " + name + "\r\nBusiness: " + biz + "\r\nEmail: " + email + "\r\nPhone: " + phone + "\r\nPackage: " + p + "\r\n\r\nMessage:\r\n" + msg + "\r\n";
+    status.textContent = "Opening your email app. If nothing opens, write to info@distinctcontract.com directly.";
+    window.location.href = "mailto:info@distinctcontract.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   });
 })();
