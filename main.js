@@ -99,8 +99,7 @@
     chips.forEach(function (b) { b.addEventListener("click", function () { applyFilter(b.getAttribute("data-filter"), true); }); });
   }
 
-  /* ---------- Quote form: Formspree when data-endpoint is set, otherwise mailto ---------- */
-  /* Set the Formspree URL on #quote-form[data-endpoint], e.g. https://formspree.io/f/xxxxxxxx */
+  /* ---------- Quote form: posts to the Google Apps Script web app in #quote-form[data-endpoint]; empty endpoint falls back to mailto ---------- */
   var form = $("#quote-form");
   if (!form) return;
   var pkg = $("#f-pkg"), status = $("#form-status"), submitBtn = $("#f-submit");
@@ -134,46 +133,55 @@
   }
   var endpoint = ((form.getAttribute("data-endpoint") || "").trim());
   var btnText = submitBtn ? $(".btn-text", submitBtn) : null;
-  if (endpoint && btnText) btnText.textContent = "Send my brief";
+  if (endpoint && btnText) btnText.textContent = "Send my request";
+  function showResult(kind, text) {
+    setStatus(kind, text);
+    status.setAttribute("tabindex", "-1");
+    status.focus({ preventScroll: false });
+  }
+  function showSendError(vals) {
+    var subject = "Quote request: " + vals.pkg + (vals.biz ? " - " + vals.biz : "");
+    var body = "Name: " + vals.name + "\r\nBusiness: " + vals.biz + "\r\nEmail: " + vals.email + "\r\nPhone: " + vals.phone + "\r\nPackage: " + vals.pkg + "\r\n\r\nMessage:\r\n" + vals.msg + "\r\n";
+    status.className = "form-status is-error";
+    status.textContent = "Sorry, we could not send that. Please check your connection and try again, or ";
+    var a = document.createElement("a");
+    a.href = "mailto:info@distinctcontract.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    a.textContent = "email us at info@distinctcontract.com";
+    status.appendChild(a);
+    status.appendChild(document.createTextNode("."));
+    status.setAttribute("tabindex", "-1");
+    status.focus();
+  }
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var gotcha = $("#f-gotcha");
-    if (gotcha && gotcha.value) { setStatus("success", "Thank you. We will be in touch."); return; }
+    if (gotcha && gotcha.value) { setStatus("success", "Thanks, your request is in. We'll reply from info@distinctcontract.com."); return; }
     var vals = formValues();
-    var subject = "Quote request: " + vals.pkg + (vals.biz ? " - " + vals.biz : "");
-    if ($("#f-subject")) $("#f-subject").value = subject;
     if (!endpoint) { mailtoFallback(vals); return; }
     if (submitBtn) submitBtn.disabled = true;
-    setStatus("pending", "Sending your brief…");
-    var payload = {
-      Name: vals.name,
-      Business: vals.biz,
-      Email: vals.email,
-      Phone: vals.phone,
-      Package: vals.pkg,
-      Message: vals.msg,
-      _subject: subject,
-      _gotcha: ""
-    };
-    fetch(endpoint, {
-      method: "POST",
-      headers: { "Accept": "application/json", "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    }).then(function (res) {
-      if (res.ok) {
-        setStatus("success", "Thank you. We have received your brief and will reply at the email you provided.");
+    setStatus("pending", "Sending your request\u2026");
+    /* Simple request: form-encoded body, no custom headers, so the browser sends no CORS preflight. */
+    var body = new URLSearchParams();
+    body.append("Name", vals.name);
+    body.append("Business", vals.biz);
+    body.append("Email", vals.email);
+    body.append("Phone", vals.phone);
+    body.append("Package", vals.pkg);
+    body.append("Message", vals.msg);
+    body.append("Source", window.location.origin + window.location.pathname);
+    body.append("_gotcha", "");
+    fetch(endpoint, { method: "POST", body: body })
+      .then(function (res) {
+        if (!res.ok) throw new Error("http-" + res.status);
+        return res.json().catch(function () { return { ok: true }; }); /* resolved but unreadable: treat as sent */
+      })
+      .then(function (data) {
+        if (data && data.ok === false) throw new Error("rejected");
+        showResult("success", "Thanks, your request is in. We'll reply from info@distinctcontract.com.");
         form.reset();
         pkg.selectedIndex = 1; /* Growth default */
-        if ($("#f-subject")) $("#f-subject").value = "Quote request";
-        return;
-      }
-      return res.json().catch(function () { return {}; }).then(function () {
-        throw new Error("formspree-" + res.status);
-      });
-    }).catch(function () {
-      mailtoFallback(vals, "Opening your email app with a prefilled message to info@distinctcontract.com. Nothing is sent until you press send. If nothing opens, write to that address directly.");
-    }).then(function () {
-      if (submitBtn) submitBtn.disabled = false;
-    });
+      })
+      .catch(function () { showSendError(vals); })
+      .then(function () { if (submitBtn) submitBtn.disabled = false; });
   });
 })();

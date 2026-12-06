@@ -18,7 +18,7 @@ Plain HTML, CSS and vanilla JavaScript. No build step, no runtime dependencies. 
 
 ## Quote form
 
-The form posts to Formspree when `#quote-form` has a `data-endpoint` attribute set to your form URL, for example `https://formspree.io/f/xxxxxxxx`. Leave `data-endpoint` empty until that form exists; the page then falls back to a prefilled `mailto:info@distinctcontract.com`, and the same mailto path is used if the Formspree request fails.
+The form posts (form-encoded `fetch`, no preflight) to the Google Apps Script web app set in `#quote-form[data-endpoint]`. The script (source and setup steps: `/workspace/quote-form/Code.gs`, owner service@skateid.com, deployed as "DC Quote Form") appends a row to the Sheet "Distinct Contracting - Quote Requests" and emails info@distinctcontract.com. If `data-endpoint` is empty the page falls back to a prefilled `mailto:`; if the request fails the page shows an error with a mailto link.
 
 ## Local preview
 
