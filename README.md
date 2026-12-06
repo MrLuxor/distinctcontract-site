@@ -16,7 +16,7 @@ Plain HTML, CSS and vanilla JavaScript. No build step, no runtime dependencies. 
 
 ## Quote form
 
-The form posts to Formspree when `#quote-form` has a `data-endpoint` attribute set to your form URL, for example `https://formspree.io/f/xxxxxxxx`. Leave `data-endpoint` empty until that form exists; the page then falls back to a prefilled `mailto:sage@distinctcontract.com`, and the same mailto path is used if the Formspree request fails.
+The form posts to Formspree when `#quote-form` has a `data-endpoint` attribute set to your form URL, for example `https://formspree.io/f/xxxxxxxx`. Leave `data-endpoint` empty until that form exists; the page then falls back to a prefilled `mailto:info@distinctcontract.com`, and the same mailto path is used if the Formspree request fails.
 
 ## Local preview
 
