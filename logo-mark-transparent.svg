@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" fill="none" role="img" aria-label="Distinct Contract">
+<defs>
+<radialGradient id="glow" cx="50%" cy="50%" r="60%"><stop offset="0%" stop-color="#0c1424"/><stop offset="100%" stop-color="#04070d"/></radialGradient>
+<radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#38e1ff" stop-opacity="0.10"/><stop offset="100%" stop-color="#38e1ff" stop-opacity="0"/></radialGradient>
+
+</defs>
+<g transform="translate(0.000 0.000) scale(1.00000)">
+<path d="M 668.16 280.16 L 790.86 351.00 L 790.86 673.00 L 512.00 834.00 L 233.14 673.00 L 233.14 351.00 L 512.00 190.00 L 584.50 231.86" stroke="#38e1ff" stroke-width="44.0" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M 197.1 415.4 H 143.1 M 197.1 512.0 H 143.1 M 197.1 608.6 H 143.1 M 826.9 415.4 H 880.9 M 826.9 512.0 H 880.9 M 826.9 608.6 H 880.9" stroke="#9db0cc" stroke-width="12" stroke-linecap="butt"/>
+<path fill="#f5f9ff" d="M362.25 599.5V573.0H385.75V451.0H362.25V424.5H433.5Q468.5 424.5 487.0 442.25Q505.5 460.0 505.5 495.5V528.5Q505.5 564.0 487.0 581.75Q468.5 599.5 433.5 599.5ZM415.75 572.25H433.75Q455.0 572.25 465.25 561.25Q475.5 550.25 475.5 529.5V494.75Q475.5 473.5 465.25 462.625Q455.0 451.75 433.75 451.75H415.75Z M595.0 603.0Q563.0 603.0 544.0 584.875Q525.0 566.75 525.0 532.75V491.25Q525.0 457.25 544.0 439.125Q563.0 421.0 595.0 421.0Q627.0 421.0 644.375 438.5Q661.75 456.0 661.75 486.5V488.0H632.25V485.75Q632.25 469.25 623.125 458.625Q614.0 448.0 595.0 448.0Q576.5 448.0 565.875 459.375Q555.25 470.75 555.25 490.75V533.25Q555.25 553.0 565.875 564.5Q576.5 576.0 595.0 576.0Q614.0 576.0 623.125 565.375Q632.25 554.75 632.25 538.25V534.0H661.75V537.5Q661.75 568.0 644.375 585.5Q627.0 603.0 595.0 603.0Z"/>
+<rect x="612.3" y="242.0" width="28" height="28" fill="#38e1ff" transform="rotate(30 626.3 256.0)"/>
+</g>
+</svg>

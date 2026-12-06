@@ -132,7 +132,7 @@ body::after {
 .progress { position: absolute; left: 0; bottom: -1px; height: 1px; width: 100%; background: var(--grad); transform-origin: 0 50%; transform: scaleX(0); }
 .header-inner { width: min(var(--max), 100%); margin: 0 auto; padding: 0 var(--gutter); display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .logo { display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none; position: relative; z-index: 3; min-height: 44px; }
-.logo-mark { width: 1.9rem; height: 1.9rem; flex: none; }
+.logo-mark { width: 2rem; height: 2rem; flex: none; display: block; }
 .logo-text { font-size: 0.9rem; font-weight: 600; letter-spacing: 0.02em; }
 .logo-text small { font-family: var(--mono); font-weight: 400; font-size: 0.66rem; color: var(--dim); letter-spacing: 0.14em; text-transform: uppercase; margin-left: 0.5rem; }
 
@@ -435,7 +435,9 @@ h1 em, h2 em { font-style: normal; background: var(--grad); -webkit-background-c
 /* ---------- Footer ---------- */
 
 .site-footer { position: relative; z-index: 2; border-top: 1px solid var(--line); padding: 1.8rem 0 2.4rem; color: var(--muted); font-size: 0.85rem; }
-.footer-inner { width: min(var(--max), 100%); margin: 0 auto; padding: 0 var(--gutter); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.8rem 2rem; font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.06em; }
+.footer-inner { width: min(var(--max), 100%); margin: 0 auto; padding: 0 var(--gutter); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.8rem 2rem; font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.06em; }
+.logo-footer { font-family: var(--sans); letter-spacing: 0; }
+.logo-footer .logo-text { font-size: 0.9rem; font-weight: 600; color: var(--ink); }
 .site-footer a { text-decoration: none; transition: color 0.3s; }
 .site-footer a:hover, .site-footer a:focus-visible { color: var(--cyan); }
 .site-footer .sep { color: var(--cyan); }
@@ -470,7 +472,6 @@ h1 em, h2 em { font-style: normal; background: var(--grad); -webkit-background-c
 .prose li { margin: 0.35rem 0; }
 .prose a { color: var(--cyan); text-decoration: underline; text-underline-offset: 0.18em; }
 .prose a:hover, .prose a:focus-visible { color: var(--ink); }
-.site-header .header-inner { justify-content: flex-start; }
 
 
 /* ---------- Reduced motion ---------- */
