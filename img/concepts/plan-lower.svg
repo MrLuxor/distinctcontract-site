@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" fill="none" role="img">
+  <title>Concept plan of the finished lower level</title>
+  <rect width="960" height="520" fill="#f6f5f1"/>
+  <text x="40" y="46" fill="#566074" font-family="Inter Tight, system-ui, sans-serif" font-size="13" font-weight="650" letter-spacing="1.6">FINISHED LOWER LEVEL — CONCEPT</text>
+  <text x="430" y="46" fill="#566074" font-family="Inter Tight, system-ui, sans-serif" font-size="13">Fourth bedroom and a full bath. Not to scale.</text>
+  <g fill="#eaf0ff">
+    <rect x="520" y="88" width="360" height="220"/>
+    <rect x="520" y="308" width="200" height="148"/>
+  </g>
+  <g stroke="#0b1220" stroke-width="1.7" fill="none">
+    <rect x="48" y="88" width="832" height="368"/>
+    <path d="M520 88v368M520 308h360M720 308v148"/>
+  </g>
+  <g font-family="Inter Tight, system-ui, sans-serif" fill="#0b1220" text-anchor="middle">
+    <text x="284" y="250" font-size="18" font-weight="650">Family</text>
+    <text x="284" y="276" font-size="13" fill="#566074">Finished lower level</text>
+    <text x="700" y="190" font-size="18" font-weight="650">Bedroom 4</text>
+    <text x="620" y="378" font-size="16" font-weight="650">Full bath</text>
+    <text x="800" y="372" font-size="14" font-weight="650">Mechanical</text>
+    <text x="230" y="400" font-size="14" font-weight="650">Stairs</text>
+  </g>
+  <g stroke="#0a56e0" stroke-width="1.4">
+    <path d="M80 360h70M80 376h70M80 392h70M80 408h70M80 424h70"/>
+  </g>
+</svg>

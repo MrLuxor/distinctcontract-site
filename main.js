@@ -55,7 +55,7 @@
     window.matchMedia("(min-width: 56.0625rem)").addEventListener("change", function (m) { if (m.matches) setNav(false); });
   }
 
-  /* ---------- Mobile action bar: only once the hero is out of view, hidden over the quote form ---------- */
+  /* ---------- Mobile action bar: only once the hero is out of view ---------- */
   if (mbar) {
     var watch = $$("[data-mbar-hide]");
     if (!watch.length || !("IntersectionObserver" in window)) {
@@ -85,108 +85,195 @@
     });
   });
 
-  /* ---------- Work page: industry filter (without JS every sample shows and the chips stay hidden) ---------- */
-  var filters = $("#work-filters"), grid = $("#work-grid"), count = $("#work-count");
-  if (filters && grid) {
-    var chips = $$(".filter-chip", filters), cards = $$(".work-item", grid);
-    filters.hidden = false;
-    var applyFilter = function (key, announce) {
-      var shown = 0;
-      cards.forEach(function (c) { var on = key === "all" || c.getAttribute("data-cat") === key; c.hidden = !on; if (on) shown++; });
-      chips.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-filter") === key ? "true" : "false"); });
-      if (count && announce) count.textContent = "Showing " + shown + (shown === 1 ? " sample" : " samples") + ".";
-    };
-    chips.forEach(function (b) { b.addEventListener("click", function () { applyFilter(b.getAttribute("data-filter"), true); }); });
-  }
-
-  /* ---------- Quote form: posts to the Google Apps Script web app in #quote-form[data-endpoint]; empty endpoint falls back to mailto ---------- */
-  var form = $("#quote-form");
-  if (!form) return;
-  var pkg = $("#f-pkg"), status = $("#form-status"), submitBtn = $("#f-submit");
-  var wanted = (window.URLSearchParams && new URLSearchParams(window.location.search).get("package")) || "";
-  if (wanted) {
-    for (var w = 0; w < pkg.options.length; w++) if (pkg.options[w].text.indexOf(wanted) === 0) pkg.selectedIndex = w;
-  }
-  $$("[data-package]").forEach(function (a) {
-    a.addEventListener("click", function () {
-      var name = a.getAttribute("data-package");
-      for (var i = 0; i < pkg.options.length; i++) if (pkg.options[i].text.indexOf(name) === 0) pkg.selectedIndex = i;
+  /* ---------- Projects registry: keep every form's community list in sync ---------- */
+  var projects = Array.isArray(window.DC_PROJECTS) ? window.DC_PROJECTS : [];
+  $$("[data-project-choices]").forEach(function (host) {
+    projects.forEach(function (project) {
+      if (!project || !project.id || !project.name) return;
+      if (host.querySelector('input[name="projects"][value="' + project.id + '"]')) return;
+      var label = document.createElement("label");
+      label.className = "choice";
+      var input = document.createElement("input");
+      input.type = "checkbox";
+      input.name = "projects";
+      input.value = project.id;
+      var span = document.createElement("span");
+      span.textContent = project.name;
+      label.appendChild(input);
+      label.appendChild(span);
+      host.appendChild(label);
     });
   });
-  function setStatus(kind, text) {
+
+  var cfg = window.DC_CONFIG || {};
+  var endpoint = String(cfg.endpoint || "").trim();
+
+  function countLabel(n) {
+    n = Number(n) || 0;
+    if (n === 1) return "1 person on the waitlist";
+    return n + " people on the waitlist";
+  }
+  function paintCounts(state, counts) {
+    $$("[data-count-for]").forEach(function (el) {
+      var id = el.getAttribute("data-count-for");
+      if (state === "off") { el.textContent = "Priority list"; return; }
+      if (state === "error") { el.textContent = "The live count isn’t available right now."; return; }
+      var n = counts && Object.prototype.hasOwnProperty.call(counts, id) ? counts[id] : 0;
+      el.textContent = countLabel(n);
+    });
+  }
+  function parseBody(text) {
+    var clean = String(text || "").replace(/^\)\]\}',?\s*/, "");
+    return JSON.parse(clean);
+  }
+  function loadCounts() {
+    if (!$$("[data-count-for]").length) return Promise.resolve();
+    if (!endpoint) { paintCounts("off"); return Promise.resolve(); }
+    var sep = endpoint.indexOf("?") >= 0 ? "&" : "?";
+    var url = endpoint + sep + "action=counts&t=" + Date.now();
+    var controller = new AbortController();
+    var timer = setTimeout(function () { controller.abort(); }, 12000);
+    return fetch(url, { method: "GET", signal: controller.signal, headers: { "Accept": "application/json" } })
+      .then(function (res) {
+        if (!res.ok) throw new Error("http");
+        return res.text();
+      })
+      .then(function (text) {
+        var data = parseBody(text);
+        if (!data || data.ok !== true || !data.counts || typeof data.counts !== "object") throw new Error("bad");
+        paintCounts("ok", data.counts);
+      })
+      .catch(function () { paintCounts("error"); })
+      .then(function () { clearTimeout(timer); });
+  }
+  loadCounts();
+
+  function projectBoxes(form) {
+    return $$('input[name="projects"]', form);
+  }
+  function selectedProjects(form) {
+    return projectBoxes(form).filter(function (box) { return box.checked; }).map(function (box) { return box.value; });
+  }
+  function validateProjects(form) {
+    var boxes = projectBoxes(form);
+    if (!boxes.length) return true;
+    var any = boxes.some(function (box) { return box.checked; });
+    boxes[0].setCustomValidity(any ? "" : "Choose at least one community.");
+    return any;
+  }
+  function selectOnly(form, id) {
+    var boxes = projectBoxes(form);
+    var matched = false;
+    boxes.forEach(function (box) {
+      var on = box.value === id;
+      box.checked = on;
+      if (on) matched = true;
+    });
+    if (!matched && boxes.length === 1) boxes[0].checked = true;
+    validateProjects(form);
+  }
+
+  var wanted = "";
+  try { wanted = new URLSearchParams(window.location.search).get("project") || ""; } catch (err) { wanted = ""; }
+  if (wanted) {
+    $$("form.js-store").forEach(function (form) { selectOnly(form, wanted); });
+  }
+  $$("[data-select-project]").forEach(function (link) {
+    link.addEventListener("click", function () {
+      var id = link.getAttribute("data-select-project");
+      var form = $("#renter-form") || $(".js-store");
+      if (form && id) selectOnly(form, id);
+    });
+  });
+
+  function mailtoHref(kind, fields) {
+    var subject = kind === "employer" ? "Employer housing inquiry" : "Priority list";
+    var lines = [];
+    Object.keys(fields).forEach(function (key) {
+      if (key.charAt(0) === "_") return;
+      lines.push(key + ": " + fields[key]);
+    });
+    var body = "Hello Distinct Contracting,\r\n\r\n" + lines.join("\r\n") + "\r\n";
+    return "mailto:info@distinctcontract.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  }
+  function setStatus(status, kind, text) {
     status.className = "form-status" + (kind ? " is-" + kind : "");
     status.textContent = text;
   }
-  function formValues() {
-    var v = function (id) { return ($("#" + id).value || "").trim(); };
-    return {
-      name: v("f-name"), biz: v("f-biz"), email: v("f-email"),
-      phone: v("f-phone"), msg: v("f-msg"), pkg: pkg.options[pkg.selectedIndex].text
-    };
+  function showThanks(form) {
+    var thanks = form.parentElement && $(".form-thanks", form.parentElement);
+    form.hidden = true;
+    if (!thanks) return;
+    thanks.hidden = false;
+    thanks.setAttribute("tabindex", "-1");
+    thanks.focus();
   }
-  function mailtoFallback(vals, reason) {
-    var subject = "Quote request: " + vals.pkg + (vals.biz ? " - " + vals.biz : "");
-    var body = "Hello Distinct Contracting,\r\n\r\nI'd like a quote.\r\n\r\n" +
-      "Name: " + vals.name + "\r\nBusiness: " + vals.biz + "\r\nEmail: " + vals.email + "\r\nPhone: " + vals.phone + "\r\nPackage: " + vals.pkg + "\r\n\r\nMessage:\r\n" + vals.msg + "\r\n";
-    setStatus("pending", reason || "Opening your email app with a prefilled message to info@distinctcontract.com. Nothing is sent until you press send. If nothing opens, write to that address directly.");
-    window.location.href = "mailto:info@distinctcontract.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-  }
-  var endpoint = ((form.getAttribute("data-endpoint") || "").trim());
-  var btnText = submitBtn ? $(".btn-text", submitBtn) : null;
-  if (endpoint && btnText) btnText.textContent = "Send my request";
-  function showResult(kind, text) {
-    setStatus(kind, text);
-    status.setAttribute("tabindex", "-1");
-    status.focus({ preventScroll: false });
-  }
-  function showSendError(vals) {
-    var subject = "Quote request: " + vals.pkg + (vals.biz ? " - " + vals.biz : "");
-    var body = "Name: " + vals.name + "\r\nBusiness: " + vals.biz + "\r\nEmail: " + vals.email + "\r\nPhone: " + vals.phone + "\r\nPackage: " + vals.pkg + "\r\n\r\nMessage:\r\n" + vals.msg + "\r\n";
-    status.className = "form-status is-error";
-    status.textContent = "Sorry, we could not send that. Please check your connection and try again, or ";
-    var a = document.createElement("a");
-    a.href = "mailto:info@distinctcontract.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-    a.textContent = "email us at info@distinctcontract.com";
-    status.appendChild(a);
-    status.appendChild(document.createTextNode("."));
-    status.setAttribute("tabindex", "-1");
-    status.focus();
-  }
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var gotcha = $("#f-gotcha");
-    if (gotcha && gotcha.value) { setStatus("success", "Thanks, your request is in. We'll reply from info@distinctcontract.com."); return; }
-    var vals = formValues();
-    if (!endpoint) { mailtoFallback(vals); return; }
-    if (submitBtn) submitBtn.disabled = true;
-    setStatus("pending", "Sending your request\u2026");
-    /* Simple request: form-encoded body, no custom headers, so the browser sends no CORS preflight. */
-    var body = new URLSearchParams();
-    body.append("Name", vals.name);
-    body.append("Business", vals.biz);
-    body.append("Email", vals.email);
-    body.append("Phone", vals.phone);
-    body.append("Package", vals.pkg);
-    body.append("Message", vals.msg);
-    body.append("Source", window.location.origin + window.location.pathname);
-    body.append("_gotcha", "");
-    var controller = new AbortController();
-    var timer = setTimeout(function () { controller.abort(); }, 15000);
-    fetch(endpoint, { method: "POST", body: body, signal: controller.signal })
-      .then(function (res) {
-        if (!res.ok || res.type === "opaque" || res.type === "error") throw new Error("http-" + res.status);
-        return res.json(); /* throws if the body is not JSON (HTML error or sign-in page, empty, opaque) */
-      })
-      .then(function (data) {
-        if (!data || data.ok !== true) throw new Error("rejected");
-        showResult("success", "Thanks, your request is in. We'll reply from info@distinctcontract.com.");
-        form.reset();
-        pkg.selectedIndex = 1; /* Growth default */
-      })
-      .catch(function () { showSendError(vals); })
-      .then(function () {
-        clearTimeout(timer);
-        if (submitBtn) submitBtn.disabled = false;
+
+  $$("form.js-store").forEach(function (form) {
+    var status = $(".form-status", form);
+    var submitBtn = $('button[type="submit"]', form);
+    var kind = form.getAttribute("data-kind") || "renter";
+    projectBoxes(form).forEach(function (box) {
+      box.addEventListener("change", function () { validateProjects(form); });
+    });
+    if (!endpoint && submitBtn) {
+      var label = $(".btn-text", submitBtn);
+      if (label) label.textContent = kind === "employer" ? "Email this inquiry" : "Email my details";
+    }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      validateProjects(form);
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      var hp = form.elements._hp;
+      if (hp && String(hp.value || "").trim()) { showThanks(form); return; }
+
+      var fields = { kind: kind, page: window.location.pathname };
+      $$("input, select, textarea", form).forEach(function (el) {
+        if (!el.name || el.name === "_hp" || el.type === "checkbox" || el.type === "submit") return;
+        fields[el.name] = String(el.value || "").trim();
       });
+      fields.projects = selectedProjects(form).join(", ");
+
+      if (!endpoint) {
+        setStatus(status, "pending", "Opening your email app with a message to info@distinctcontract.com. Nothing is sent until you press send.");
+        window.location.href = mailtoHref(kind, fields);
+        return;
+      }
+
+      if (submitBtn) submitBtn.disabled = true;
+      setStatus(status, "pending", "Saving your details…");
+      var body = new URLSearchParams();
+      Object.keys(fields).forEach(function (key) { body.append(key, fields[key]); });
+      body.append("_hp", "");
+      var controller = new AbortController();
+      var timer = setTimeout(function () { controller.abort(); }, 15000);
+      fetch(endpoint, { method: "POST", body: body, signal: controller.signal, headers: { "Accept": "application/json" } })
+        .then(function (res) {
+          if (!res.ok) throw new Error("http");
+          return res.text();
+        })
+        .then(function (text) {
+          var data = parseBody(text);
+          if (!data || data.ok !== true) throw new Error("rejected");
+          if (data.counts) paintCounts("ok", data.counts);
+          else loadCounts();
+          showThanks(form);
+        })
+        .catch(function () {
+          var link = document.createElement("a");
+          link.href = mailtoHref(kind, fields);
+          link.textContent = "email info@distinctcontract.com";
+          status.className = "form-status is-error";
+          status.textContent = "We couldn’t save that. Check your connection and try again, or ";
+          status.appendChild(link);
+          status.appendChild(document.createTextNode("."));
+          status.setAttribute("tabindex", "-1");
+          status.focus();
+        })
+        .then(function () {
+          clearTimeout(timer);
+          if (submitBtn) submitBtn.disabled = false;
+        });
+    });
   });
 })();

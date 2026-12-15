@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 560" fill="none" role="img">
+  <title>Concept plans of the main and upper levels</title>
+  <rect width="1040" height="560" fill="#f6f5f1"/>
+  <text x="40" y="42" fill="#566074" font-family="Inter Tight, system-ui, sans-serif" font-size="13" font-weight="650" letter-spacing="1.6">ABOVE GRADE — CONCEPT</text>
+  <text x="292" y="42" fill="#566074" font-family="Inter Tight, system-ui, sans-serif" font-size="13">Not to scale. Not a final plan.</text>
+  <g font-family="Inter Tight, system-ui, sans-serif" fill="#0b1220">
+    <text x="48" y="78" font-size="15" font-weight="650">Main level</text>
+    <text x="560" y="78" font-size="15" font-weight="650">Upper level</text>
+  </g>
+  <g stroke="#0b1220" stroke-width="1.7">
+    <rect x="48" y="96" width="450" height="420"/>
+    <path d="M48 392h450M292 96v296M200 392v124M330 392v124"/>
+    <rect x="560" y="96" width="440" height="420"/>
+    <path d="M800 96v420M560 250h240M560 400h240M800 230h200M800 360h200"/>
+  </g>
+  <g fill="#eaf0ff" stroke="none">
+    <rect x="801" y="97" width="198" height="132"/>
+    <rect x="801" y="361" width="198" height="154"/>
+  </g>
+  <g stroke="#0b1220" stroke-width="1.7" fill="none">
+    <rect x="560" y="96" width="440" height="420"/>
+    <path d="M800 96v420M560 250h240M560 400h240M800 230h200M800 360h200"/>
+    <path d="M292 96v296" />
+  </g>
+  <g font-family="Inter Tight, system-ui, sans-serif" fill="#0b1220" text-anchor="middle">
+    <text x="170" y="230" font-size="16" font-weight="650">Living</text>
+    <text x="170" y="252" font-size="12" fill="#566074">Open to dining</text>
+    <text x="370" y="175" font-size="16" font-weight="650">Kitchen</text>
+    <text x="370" y="320" font-size="16" font-weight="650">Dining</text>
+    <text x="124" y="450" font-size="14" font-weight="650">Entry</text>
+    <text x="265" y="450" font-size="14" font-weight="650">Powder</text>
+    <text x="390" y="418" font-size="14" font-weight="650">Stairs</text>
+    <text x="680" y="175" font-size="16" font-weight="650">Bedroom 1</text>
+    <text x="680" y="330" font-size="16" font-weight="650">Bedroom 2</text>
+    <text x="680" y="470" font-size="16" font-weight="650">Bedroom 3</text>
+    <text x="900" y="168" font-size="15" font-weight="650">Bath</text>
+    <text x="900" y="300" font-size="16" font-weight="650">Hall</text>
+    <text x="900" y="392" font-size="14" font-weight="650">Stairs</text>
+  </g>
+  <g stroke="#0a56e0" stroke-width="1.4" fill="none">
+    <path d="M348 430h64M348 444h64M348 458h64M348 472h64M348 486h64M348 500h64"/>
+    <path d="M818 408h64M818 424h64M818 440h64M818 456h64M818 472h64M818 488h64"/>
+  </g>
+</svg>
