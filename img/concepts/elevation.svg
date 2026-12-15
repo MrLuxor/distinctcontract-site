@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" fill="none" role="img">
+  <title>Concept elevation of four attached two-story townhomes</title>
+  <rect width="960" height="560" fill="#f6f5f1"/>
+  <rect x="28" y="28" width="904" height="504" rx="18" stroke="#e0ded6"/>
+  <text x="56" y="68" fill="#566074" font-family="Inter Tight, system-ui, sans-serif" font-size="13" font-weight="650" letter-spacing="1.6">CONCEPT ELEVATION</text>
+  <text x="56" y="90" fill="#566074" font-family="Inter Tight, system-ui, sans-serif" font-size="13">Four attached two-story homes. Not a construction drawing.</text>
+  <path d="M78 478h804" stroke="#0b1220" stroke-width="2"/>
+  <path d="M78 488h804" stroke="#c9c6bb" stroke-width="1.5"/>
+  <defs>
+    <g id="unit" stroke="#0b1220" stroke-width="1.7" stroke-linejoin="round" fill="none">
+      <path d="M0 214 95 118 190 214"/>
+      <path d="M8 214h174V478H8z"/>
+      <path d="M8 340h174"/>
+      <rect x="28" y="238" width="46" height="58"/>
+      <path d="M51 238v58M28 267h46"/>
+      <rect x="116" y="238" width="46" height="58"/>
+      <path d="M139 238v58M116 267h46"/>
+      <rect x="28" y="366" width="46" height="64"/>
+      <path d="M51 366v64M28 398h46"/>
+      <rect x="112" y="392" width="36" height="86"/>
+      <circle cx="140" cy="438" r="2" fill="#0a56e0" stroke="none"/>
+    </g>
+  </defs>
+  <use href="#unit" transform="translate(118 0)"/>
+  <use href="#unit" transform="translate(308 0)"/>
+  <use href="#unit" transform="translate(498 0)"/>
+  <use href="#unit" transform="translate(688 0)"/>
+  <path d="M118 214v264M308 214v264M498 214v264M688 214v264M878 214v264" stroke="#0b1220" stroke-width="2.4"/>
+</svg>

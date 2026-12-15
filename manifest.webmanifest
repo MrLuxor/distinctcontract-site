@@ -1,6 +1,7 @@
 {
   "name": "Distinct Contracting",
   "short_name": "Distinct",
+  "description": "Distinct Contracting LLC develops and owns rental housing in West Michigan.",
   "start_url": "/",
   "scope": "/",
   "display": "browser",
