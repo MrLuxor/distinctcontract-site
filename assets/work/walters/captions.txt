@@ -1,0 +1,34 @@
+# Walters Home Repair & Renovations LLC — Facebook photo captions
+# Only one image on the page had a post caption, and it was a promo text graphic that was skipped:
+#   "Like it or not, cold weather is coming! Get those projects done before the snow falls." (Sep 3 2025; not saved)
+# All saved job photos were posted without caption text. Post date and description below.
+walters-01.jpg: (no caption) Aug 10 2026 — "After": house exterior with new deck/yard, added "After" label (fbid 122140831227001168)
+walters-02.jpg: (no caption) Aug 10 2026 — "Before": same house exterior (fbid 122140831185001168)
+walters-03.jpg: (no caption) Jun 30 2026 — horizontal-slat wood privacy fence along paver walk
+walters-04.jpg: (no caption) Jun 30 2026 — horizontal fence beside house, paver patio
+walters-05.jpg: (no caption) Jun 30 2026 — long horizontal fence run
+walters-06.jpg: (no caption) Jun 30 2026 — fence gate with plants
+walters-07.jpg: (no caption) Jun 30 2026 — fence with house behind
+walters-08.jpg: (no caption) Jun 30 2026 — finished deck with railings, house exterior
+walters-09.jpg: (no caption) Jun 30 2026 — deck stairs close-up
+walters-10.jpg: (no caption) Jun 30 2026 — long deck with railing along house
+walters-11.jpg: (no caption) Sep 3 2025 — kitchen with gray upper cabinets
+walters-12.jpg: (no caption) Sep 3 2025 — kitchen/utility room, gray cabinets
+walters-13.jpg: (no caption) Sep 3 2025 — built-in white wall shelving unit
+walters-14.jpg: (no caption) Sep 3 2025 — built-in cabinet with oven/microwave niche
+walters-15.jpg: (no caption) Sep 3 2025 — built-in shelving and base cabinets, finished
+walters-16.jpg: (no caption) Sep 3 2025 — in-progress room, cabinets and ladder
+walters-17.jpg: (no caption) Sep 3 2025 — gray floor-to-ceiling cabinet close-up
+walters-18.jpg: (no caption) Sep 3 2025 — built-in cabinetry with bench/counter
+walters-19.jpg: (no caption) Sep 3 2025 — kitchen with island, pendant light
+walters-20.jpg: (no caption) Sep 3 2025 — navy island with white countertop, wood floor
+walters-21.jpg: (no caption) Sep 3 2025 — new light wood flooring in room
+walters-22.jpg: (no caption) Sep 3 2025 — flooring close-up at doorway
+walters-23.jpg: (no caption) Sep 3 2025 — hallway with new flooring
+walters-24.jpg: (no caption) Sep 3 2025 — house exterior with deck and ramp
+walters-25.jpg: (no caption) Sep 3 2025 — floor trim/baseboard detail
+walters-26.jpg: (no caption) Sep 3 2025 — deck/addition framing during construction
+walters-27.jpg: (no caption) Sep 3 2025 — white interior door
+walters-28.jpg: (no caption) Sep 3 2025 — white barn door on black track
+walters-29.jpg: (no caption) Sep 3 2025 — house exterior, patio with chairs
+walters-30.jpg: (no caption) Sep 3 2025 — brick fireplace surround in progress

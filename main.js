@@ -89,14 +89,13 @@
   var galleryHost = document.getElementById("work-gallery");
   var workItems = Array.isArray(window.DC_WORK) ? window.DC_WORK : [];
   if (galleryHost && workItems.length) {
-    var sizes = "(max-width: 36rem) 92vw, (max-width: 68rem) 46vw, 30vw";
-    workItems.forEach(function (item, index) {
+    function workFigure(item, index, wide) {
       var figure = document.createElement("figure");
       figure.className = "work-item";
       var img = document.createElement("img");
       img.src = item.src;
       if (item.srcset) img.srcset = item.srcset;
-      img.sizes = sizes;
+      img.sizes = wide ? "(max-width: 36rem) 92vw, 46vw" : "(max-width: 36rem) 92vw, (max-width: 68rem) 46vw, 30vw";
       img.width = item.width || 1600;
       img.height = item.height || 1066;
       img.alt = item.alt || "";
@@ -112,29 +111,34 @@
       cap.appendChild(kind);
       figure.appendChild(img);
       figure.appendChild(cap);
-      galleryHost.appendChild(figure);
-    });
+      return figure;
+    }
+    for (var i = 0; i < workItems.length; i++) {
+      var item = workItems[i];
+      var next = workItems[i + 1];
+      if (item.pair && next && next.pair) {
+        var pair = document.createElement("div");
+        pair.className = "work-pair";
+        pair.appendChild(workFigure(item, i, true));
+        pair.appendChild(workFigure(next, i + 1, true));
+        galleryHost.appendChild(pair);
+        i++;
+      } else {
+        galleryHost.appendChild(workFigure(item, i, false));
+      }
+    }
     var credits = document.getElementById("work-credits");
     if (credits) {
       var intro = document.createElement("p");
-      intro.appendChild(document.createTextNode("Photographs are from Pexels under the "));
-      var lic = document.createElement("a");
-      lic.href = "https://www.pexels.com/license/";
-      lic.textContent = "Pexels License";
-      intro.appendChild(lic);
-      intro.appendChild(document.createTextNode(", which allows use without a fee. They are examples of construction and finish, not documentation of a Distinct Contracting or Walters project."));
-      var ul = document.createElement("ul");
-      workItems.forEach(function (item) {
-        var li = document.createElement("li");
-        li.appendChild(document.createTextNode((item.title || "Photograph") + " — "));
-        var a = document.createElement("a");
-        a.href = item.creditUrl || "https://www.pexels.com/license/";
-        a.textContent = item.credit || "Pexels";
-        li.appendChild(a);
-        ul.appendChild(li);
-      });
+      intro.appendChild(document.createTextNode("These photographs are jobs by Walters Home Repair & Renovations, used with their approval from the "));
+      var fb = document.createElement("a");
+      fb.href = "https://www.facebook.com/people/Walters-Home-Repair-Renovations-LLC/61580035062346/";
+      fb.target = "_blank";
+      fb.rel = "noopener";
+      fb.textContent = "Walters Facebook page";
+      intro.appendChild(fb);
+      intro.appendChild(document.createTextNode(". They are not photographs of the proposed Holland townhomes."));
       credits.appendChild(intro);
-      credits.appendChild(ul);
     }
   }
 

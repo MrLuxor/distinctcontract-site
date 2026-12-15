@@ -6,17 +6,17 @@ Live: https://www.distinctcontract.com/ (GitHub Pages; keep the `CNAME` file).
 
 ## Stack
 
-Plain HTML, CSS, and vanilla JavaScript in the repository root. No build step. Inter Tight and Instrument Serif are self-hosted under the SIL Open Font License (see `fonts/`).
+Plain HTML, CSS, and vanilla JavaScript in the repository root. No build step. Cormorant Garamond and Manrope are self-hosted under the SIL Open Font License (see `fonts/`).
 
 - `index.html` — home, including Organization JSON-LD
-- `work.html` — representative construction and finish photographs
+- `work.html` — Walters Home Repair & Renovations job photographs (`assets/work/list.js`)
 - `projects.html` — proposed communities and the renter priority list
 - `about.html` — Sage Lewis and Walters
 - `contact.html` — employer inquiries and an investor-inquiries line
-- `styles.css` — the Clear Studio system (warm paper, ink, one blue accent, dark panels)
+- `styles.css` — white, near-black, and brass
 - `main.js` — mobile nav, FAQ, live waitlist counts, and both forms
 - `data/projects.js` — the list of communities the forms offer
-- `config.js` — the Google Apps Script web app URL (empty until setup)
+- `config.js` — the Google Apps Script web app URL
 - `waitlist/Code.gs` — the private sheet writer. Setup is in `SETUP.md`
 
 Old marketing URLs (`packages.html`, `services.html`, `how-it-works.html`, `gallery.html`) redirect to the new site so existing links do not 404. GitHub Pages with `.nojekyll` cannot send an HTTP redirect, so those files use a meta refresh and `location.replace`.
