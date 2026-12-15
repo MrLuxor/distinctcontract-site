@@ -1,11 +1,20 @@
 # Work photographs
 
-The gallery on `work.html` reads `list.js`. Every photograph there is a Walters Home Repair & Renovations job. Originals are in `walters/walters-01.jpg` through `walters-30.jpg`. The site serves the matching `-800.webp` and `-1600.webp` files.
+The gallery on `work.html` reads `list.js`. Every photograph there is finished work by Walters Home Repair & Renovations. Only finished work is shown: no tools, trash bags, covered furniture, cones, ladders, or construction mess.
+
+The approved set is 15 photos in `walters/`. Each has a `-1600.jpg` (max 1800 px on the long edge) and an `-800.jpg` for the srcset:
+
+- `kitchen` (cleaned kitchen-52)
+- `deck-brick-front` (raw 47), `deck-brick-corner` (raw 46), `deck-boards-slider` (raw 48), `deck-stair-side` (raw 49)
+- `deck-backyard` (cleaned 08), `deck-stairs` (cleaned 09)
+- `fence-paver-walk` (cleaned 03), `fence-beside-house` (cleaned 04), `fence-long-run` (05), `fence-gate` (06)
+- `shaker-door` (cleaned 26), `barn-door` (27), `door-trim-floor` (21), `baseboard-trim` (24)
 
 To add or replace a photo:
 
-1. Export a WebP about 1600 pixels wide and another about 800 pixels wide. Do not enlarge a smaller original.
-2. Put them in `walters/` and add or edit one object in `list.js`.
-3. Set `title`, `caption`, and `alt`. Use `pair: "before"` and `pair: "after"` on two neighbors to show them side by side.
+1. Check it shows only finished work.
+2. Export a JPEG with the long edge at most 1800 px and another about 800 px. Do not enlarge a smaller original.
+3. Put them in `walters/` and add or edit one object in `list.js`.
+4. Set `title`, `caption`, and `alt` to describe what the photo actually shows.
 
-The home page features `walters-01` (exterior after) and `walters-19` (kitchen). The Holland project page features `walters-10` (deck) and `walters-20` (navy island). Those are Walters’ finished work, not photographs of the proposed townhomes. Concept drawings stay in `img/concepts/`.
+The home page Holland card features `kitchen`. The Holland project page features `deck-brick-front` and `kitchen`. Those are Walters' finished work, not photographs of the proposed townhomes. Concept drawings stay in `img/concepts/`.
