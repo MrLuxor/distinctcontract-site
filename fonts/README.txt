@@ -1,14 +1,13 @@
-Self-hosted fonts for Distinct Contracting.
+Self-hosted fonts for Distinct Contracting. SIL Open Font License 1.1.
 
-- Inter Tight (latin subset, variable weight 100-900), SIL Open Font License 1.1
-  Project: https://github.com/rsms/inter-tight (via github.com/google/fonts, ofl/intertight)
-  File: inter-tight-latin-wght.woff2
-  License: OFL-InterTight.txt
+- Manrope (latin, variable weight), body text
+  File: manrope-latin-wght.woff2
+  License: OFL-Manrope.txt
+  https://github.com/sharanda/manrope
 
-- Instrument Serif (latin subset, regular and italic), SIL Open Font License 1.1
-  Project: https://github.com/Instrument/instrument-serif (via github.com/google/fonts, ofl/instrumentserif)
-  Files: instrument-serif-400.woff2, instrument-serif-400-italic.woff2
-  License: OFL-InstrumentSerif.txt
+- Cormorant Garamond (latin, variable weight, roman and italic), headings
+  Files: cormorant-garamond-latin-wght.woff2, cormorant-garamond-latin-wght-italic.woff2
+  License: OFL-CormorantGaramond.txt
+  https://github.com/CatharsisFonts/Cormorant
 
-Both files were subset to Latin with fontTools and saved as WOFF2. Neither family declares a
-Reserved Font Name, so the subset files keep their original names under the OFL.
+The pages load only Manrope and Cormorant Garamond.

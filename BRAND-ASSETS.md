@@ -8,6 +8,6 @@ Inter Tight and Instrument Serif, in `fonts/`, are licensed under the SIL Open F
 
 `img/sage-lewis-*` is Sage Lewis's own photo, used with his approval. All rights reserved.
 
-Photographs in `img/work/` are representative stock images from Pexels, used under the [Pexels License](https://www.pexels.com/license/). They are not photographs of Distinct Contracting or Walters projects. Credits and the swap-in steps are in `img/work/README.md`.
+Photographs in `assets/work/` are representative stock images from Pexels, used under the [Pexels License](https://www.pexels.com/license/). They are not photographs of Distinct Contracting or Walters projects. The gallery list and swap-in steps are in `assets/work/list.js` and `assets/work/README.md`.
 
 Drawings in `img/concepts/` are original concept illustrations for this site (elevation and floor plans). They are not construction documents.

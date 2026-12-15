@@ -31,7 +31,7 @@ The Apps Script answers with counts only. It never returns names or emails. Empl
 
 1. Add `{ id, name }` to `data/projects.js`. The id is lowercase letters, numbers, and hyphens.
 2. Copy the `<article class="project">` block in `projects.html`.
-3. Put photographs in `img/work/` and follow `img/work/README.md`.
+3. Put photographs in `assets/work/` and edit `assets/work/list.js`.
 
 The script does not need a new deploy for a new id. The sheet stores the id, and the page counts rows for that id.
 

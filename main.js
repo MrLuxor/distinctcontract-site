@@ -85,6 +85,59 @@
     });
   });
 
+  /* ---------- Work gallery: one list in /assets/work/list.js ---------- */
+  var galleryHost = document.getElementById("work-gallery");
+  var workItems = Array.isArray(window.DC_WORK) ? window.DC_WORK : [];
+  if (galleryHost && workItems.length) {
+    var sizes = "(max-width: 36rem) 92vw, (max-width: 68rem) 46vw, 30vw";
+    workItems.forEach(function (item, index) {
+      var figure = document.createElement("figure");
+      figure.className = "work-item";
+      var img = document.createElement("img");
+      img.src = item.src;
+      if (item.srcset) img.srcset = item.srcset;
+      img.sizes = sizes;
+      img.width = item.width || 1600;
+      img.height = item.height || 1066;
+      img.alt = item.alt || "";
+      if (index > 0) { img.loading = "lazy"; img.decoding = "async"; }
+      var cap = document.createElement("figcaption");
+      var name = document.createElement("span");
+      name.className = "work-name";
+      name.textContent = item.title || "";
+      var kind = document.createElement("span");
+      kind.className = "sample-kind";
+      kind.textContent = item.caption || "";
+      cap.appendChild(name);
+      cap.appendChild(kind);
+      figure.appendChild(img);
+      figure.appendChild(cap);
+      galleryHost.appendChild(figure);
+    });
+    var credits = document.getElementById("work-credits");
+    if (credits) {
+      var intro = document.createElement("p");
+      intro.appendChild(document.createTextNode("Photographs are from Pexels under the "));
+      var lic = document.createElement("a");
+      lic.href = "https://www.pexels.com/license/";
+      lic.textContent = "Pexels License";
+      intro.appendChild(lic);
+      intro.appendChild(document.createTextNode(", which allows use without a fee. They are examples of construction and finish, not documentation of a Distinct Contracting or Walters project."));
+      var ul = document.createElement("ul");
+      workItems.forEach(function (item) {
+        var li = document.createElement("li");
+        li.appendChild(document.createTextNode((item.title || "Photograph") + " — "));
+        var a = document.createElement("a");
+        a.href = item.creditUrl || "https://www.pexels.com/license/";
+        a.textContent = item.credit || "Pexels";
+        li.appendChild(a);
+        ul.appendChild(li);
+      });
+      credits.appendChild(intro);
+      credits.appendChild(ul);
+    }
+  }
+
   /* ---------- Projects registry: keep every form's community list in sync ---------- */
   var projects = Array.isArray(window.DC_PROJECTS) ? window.DC_PROJECTS : [];
   $$("[data-project-choices]").forEach(function (host) {
