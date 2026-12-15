@@ -1,7 +1,6 @@
 /* Public waitlist endpoint.
-   Paste the Google Apps Script web app URL here after the steps in SETUP.md.
-   The URL is not a secret: the script accepts new signups and returns counts only.
-   It never returns names, emails, or other fields. Leave this empty until setup. */
+   The Google Apps Script web app URL. It accepts new signups and returns counts only.
+   It never returns names, emails, or other fields. */
 window.DC_CONFIG = {
-  endpoint: ""
+  endpoint: "https://script.google.com/macros/s/AKfycbxlTz0QLJSOJMbuc6AICxByRhicLIY4-ORXe8fjBscOiXbaf1ALR15sWakJxF6FV5J29w/exec"
 };
