@@ -756,3 +756,24 @@ body.mbar-on .mbar { display: block; }
 @media (min-width: 900px) { .crew { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.05fr); align-items: end; } }
 .plan-frame { background: var(--white); border: 1px solid var(--hairline); }
 .project-card .plan-frame img, .plan-frame img { width: 100%; height: auto; object-fit: contain; }
+
+/* ---------- Developer homepage ---------- */
+.hero-plain { min-height: 100svh; display: flex; align-items: flex-end; }
+.hero-plain .hero-copy { padding-top: calc(var(--header-h) + 4rem); padding-bottom: clamp(3rem, 7vw, 6rem); }
+.hero-plain h1 { max-width: 14ch; margin-top: 1.25rem; }
+.hero-plain-foot { display: grid; gap: 1.5rem 4rem; margin-top: clamp(2.5rem, 6vw, 5rem); align-items: end; }
+.hero-plain-foot .lead { color: var(--frost); max-width: 38ch; font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem); }
+@media (min-width: 900px) { .hero-plain-foot { grid-template-columns: minmax(0, 1fr) auto; } }
+.dev-types .dev-head { margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+.dev-types .dev-head h2 { margin-top: 0.5rem; }
+.dev-list { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--hairline); }
+.dev-list li { display: grid; grid-template-columns: 3.5rem 1fr; align-items: baseline; gap: 1rem; padding: clamp(1.25rem, 2.5vw, 2.25rem) 0; border-bottom: 1px solid var(--hairline); }
+.dev-num { font-family: var(--font-mono); font-size: var(--t-label); letter-spacing: 0.14em; color: var(--steel); }
+.dev-name { font-family: var(--font-display); font-weight: 300; font-size: clamp(1.75rem, 1.2rem + 2.4vw, 3.5rem); line-height: 1.05; letter-spacing: -0.02em; color: var(--ink); }
+@media (min-width: 900px) { .dev-list { grid-template-columns: 1fr 1fr; column-gap: clamp(2rem, 5vw, 5rem); } }
+.featured-project { border-top: 1px solid var(--hairline); }
+.featured-project .plan-frame { max-width: 620px; }
+.featured-project .lead { margin: 1.25rem 0 1.5rem; }
+.home-cta .cta { align-items: center; }
+.eyebrow a { color: inherit; text-decoration: none; }
+.eyebrow a:hover { text-decoration: underline; }
