@@ -2,7 +2,7 @@
 
 The gallery on `work.html` reads `list.js`. Every photograph there is finished work by Walters Home Repair & Renovations. Only finished work is shown: no tools, trash bags, covered furniture, cones, ladders, or construction mess.
 
-The approved set is 28 photos in `walters/` (the original 15, 7 finished flooring photos, and 6 photos added in batch 3). Each photo carries a `trades` list used by the trade filter on `work.html`; the trade names and ids are in `window.DC_TRADES`. Each has a `-1600.jpg` (max 1800 px on the long edge) and an `-800.jpg` for the srcset:
+The approved set is 28 photos in `assets/v2/gallery/` (the original 15, 7 finished flooring photos, and 6 photos added in batch 3), retouched. Each photo carries a `trades` list used by the trade filter on `work.html`; the trade names and ids are in `window.DC_TRADES`. Each has a `-1600.jpg` and a `-600.jpg` for the srcset. `deck-cottage-wrap-1600.jpg` stays 1080×900 and is not enlarged:
 
 - `kitchen` (cleaned kitchen-52)
 - `deck-brick-front` (raw 47), `deck-brick-corner` (raw 46), `deck-boards-slider` (raw 48), `deck-stair-side` (raw 49)
@@ -15,8 +15,8 @@ The approved set is 28 photos in `walters/` (the original 15, 7 finished floorin
 To add or replace a photo:
 
 1. Check it shows only finished work.
-2. Export a JPEG with the long edge at most 1800 px and another about 800 px. Do not enlarge a smaller original.
-3. Put them in `walters/` and add or edit one object in `list.js`.
+2. Export a JPEG at the size you have, and a smaller `-600` file. Do not enlarge a smaller original.
+3. Put them in `assets/v2/gallery/` and add or edit one object in `list.js`.
 4. Set `title`, `caption`, and `alt` to describe what the photo actually shows.
 
 The home page Holland card features `kitchen`. The Holland project page features `deck-brick-front` and `kitchen`. Those are Walters' finished work, not photographs of the proposed townhomes. Concept drawings stay in `img/concepts/`.

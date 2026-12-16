@@ -1,6 +1,6 @@
 # Distinct Contracting
 
-Website for **Distinct Contracting LLC**, a West Michigan residential developer. The company develops rental housing, holds an ownership interest in each property, and hires Walters Home Repair & Renovation of Holland as general contractor.
+Website for **Distinct Contracting LLC**, a West Michigan residential developer. The company develops rental housing, holds an ownership interest in each property, and hires Walters Home Repair & Renovations of Holland as general contractor.
 
 Live: https://www.distinctcontract.com/ (GitHub Pages; keep the `CNAME` file).
 
