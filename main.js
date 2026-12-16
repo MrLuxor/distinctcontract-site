@@ -1,4 +1,4 @@
-/* Distinct Contracting — shared page behavior. Vanilla JS, no dependencies. Motion lives in CSS only. */
+/* Distinct Contracting — shared page behavior. Vanilla JS, no dependencies. */
 (function () {
   "use strict";
 
@@ -52,7 +52,7 @@
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     });
-    window.matchMedia("(min-width: 56.0625rem)").addEventListener("change", function (m) { if (m.matches) setNav(false); });
+    window.matchMedia("(min-width: 64rem)").addEventListener("change", function (m) { if (m.matches) setNav(false); });
   }
 
   /* ---------- Mobile action bar: only once the hero is out of view ---------- */
@@ -89,44 +89,49 @@
   var galleryHost = document.getElementById("work-gallery");
   var workItems = Array.isArray(window.DC_WORK) ? window.DC_WORK : [];
   if (galleryHost && workItems.length) {
-    function workFigure(item, index, wide) {
+    var tradeNames = {};
+    (Array.isArray(window.DC_TRADES) ? window.DC_TRADES : []).forEach(function (t) { tradeNames[t.id] = t.label; });
+    function workFigure(item, index) {
+      var land = (item.width || 1) >= (item.height || 1);
       var figure = document.createElement("figure");
-      figure.className = "work-item";
+      figure.className = "work-item " + (land ? "is-land" : "is-port");
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "work-open";
+      btn.setAttribute("data-index", String(index));
+      var picture = document.createElement("picture");
+      var source = document.createElement("source");
+      source.type = "image/webp";
+      source.srcset = item.webpset || "";
+      var sizes = land ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 34vw, (min-width: 768px) 50vw, 100vw";
+      source.sizes = sizes;
       var img = document.createElement("img");
       img.src = item.src;
       if (item.srcset) img.srcset = item.srcset;
-      img.sizes = wide ? "(max-width: 36rem) 92vw, 46vw" : "(max-width: 36rem) 92vw, (max-width: 68rem) 46vw, 30vw";
+      img.sizes = sizes;
       img.width = item.width || 1600;
       img.height = item.height || 1066;
       img.alt = item.alt || "";
-      if (index > 0) { img.loading = "lazy"; img.decoding = "async"; }
+      img.decoding = "async";
+      if (index > 0) img.loading = "lazy";
+      picture.appendChild(source);
+      picture.appendChild(img);
+      btn.appendChild(picture);
       var cap = document.createElement("figcaption");
+      var kicker = document.createElement("span");
+      kicker.className = "work-kicker";
+      var tid = (item.trades || [])[0];
+      kicker.textContent = tradeNames[tid] || "";
       var name = document.createElement("span");
       name.className = "work-name";
-      name.textContent = item.title || "";
-      var kind = document.createElement("span");
-      kind.className = "sample-kind";
-      kind.textContent = item.caption || "";
+      name.textContent = item.caption || item.title || "";
+      cap.appendChild(kicker);
       cap.appendChild(name);
-      cap.appendChild(kind);
-      figure.appendChild(img);
+      figure.appendChild(btn);
       figure.appendChild(cap);
       return figure;
     }
-    for (var i = 0; i < workItems.length; i++) {
-      var item = workItems[i];
-      var next = workItems[i + 1];
-      if (item.pair && next && next.pair) {
-        var pair = document.createElement("div");
-        pair.className = "work-pair";
-        pair.appendChild(workFigure(item, i, true));
-        pair.appendChild(workFigure(next, i + 1, true));
-        galleryHost.appendChild(pair);
-        i++;
-      } else {
-        galleryHost.appendChild(workFigure(item, i, false));
-      }
-    }
+    for (var i = 0; i < workItems.length; i++) galleryHost.appendChild(workFigure(workItems[i], i));
     var credits = document.getElementById("work-credits");
     if (credits) {
       var intro = document.createElement("p");
@@ -225,6 +230,65 @@
       }
       fromHash();
       window.addEventListener("hashchange", fromHash);
+
+      var dialog = document.getElementById("lightbox");
+      if (dialog && typeof dialog.showModal === "function") {
+        var lbImg = dialog.querySelector("img");
+        var lbCap = dialog.querySelector("figcaption");
+        var lbCount = dialog.querySelector(".lb-count");
+        var opener = null;
+        var current = 0;
+        function visibleItems() {
+          var list = [];
+          figures.forEach(function (fig, idx) { if (!fig.hidden) list.push(idx); });
+          return list;
+        }
+        function pad(n) { return (n < 10 ? "0" : "") + n; }
+        function showAt(listIndex) {
+          var list = visibleItems();
+          if (!list.length) return;
+          current = (listIndex + list.length) % list.length;
+          var item = workItems[list[current]];
+          var src = (item.webpset || item.srcset || item.src).split(",").pop().trim().split(" ")[0];
+          lbImg.src = src;
+          lbImg.width = item.width || 1600;
+          lbImg.height = item.height || 1066;
+          lbImg.alt = item.alt || "";
+          lbCap.textContent = item.caption || item.title || "";
+          lbCount.textContent = pad(current + 1) + " / " + pad(list.length);
+          var neighbor = workItems[list[(current + 1) % list.length]];
+          if (neighbor) { var pre = new Image(); pre.src = (neighbor.webpset || neighbor.src || "").split(",").pop().trim().split(" ")[0]; }
+        }
+        function openAt(index) {
+          var list = visibleItems();
+          var at = list.indexOf(index);
+          if (at < 0) at = 0;
+          showAt(at);
+          opener = document.activeElement;
+          dialog.showModal();
+        }
+        figures.forEach(function (fig, idx) {
+          var b = $(".work-open", fig);
+          if (b) b.addEventListener("click", function () { openAt(idx); });
+        });
+        $(".lb-prev", dialog).addEventListener("click", function () { showAt(current - 1); });
+        $(".lb-next", dialog).addEventListener("click", function () { showAt(current + 1); });
+        $(".lb-close", dialog).addEventListener("click", function () { dialog.close(); });
+        dialog.addEventListener("close", function () {
+          if (opener && opener.focus) opener.focus();
+        });
+        dialog.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowRight") { e.preventDefault(); showAt(current + 1); }
+          else if (e.key === "ArrowLeft") { e.preventDefault(); showAt(current - 1); }
+        });
+        var touchX = 0;
+        dialog.addEventListener("touchstart", function (e) { touchX = e.changedTouches[0].clientX; }, { passive: true });
+        dialog.addEventListener("touchend", function (e) {
+          var dx = e.changedTouches[0].clientX - touchX;
+          if (Math.abs(dx) < 40) return;
+          showAt(dx < 0 ? current + 1 : current - 1);
+        }, { passive: true });
+      }
     }
   }
 
@@ -439,4 +503,77 @@
         });
     });
   });
+
+  /* ---------- Header surface, scroll reveal, trades preview ---------- */
+  var header = document.getElementById("header");
+  if (header) {
+    var onScroll = function () { header.classList.toggle("is-scrolled", window.scrollY > 80); };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+  var motionOK = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (motionOK && "IntersectionObserver" in window) {
+    var seen = new Map();
+    var revealIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add("is-in");
+        revealIO.unobserve(en.target);
+      });
+    }, { threshold: 0.15 });
+    $$("[data-reveal]").forEach(function (el) {
+      var parent = el.parentElement;
+      var n = seen.get(parent) || 0;
+      if (n < 6) el.style.transitionDelay = (n * 60) + "ms";
+      seen.set(parent, n + 1);
+      revealIO.observe(el);
+    });
+  } else {
+    $$("[data-reveal]").forEach(function (el) { el.classList.add("is-in"); });
+  }
+  var floater = document.querySelector(".trade-float");
+  var finePointer = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 64rem)");
+  if (floater && finePointer.matches) {
+    var floatImg = $("img", floater);
+    var tx = 0, ty = 0, cx = 0, cy = 0, rafId = 0, following = false;
+    function place(x, y) {
+      var w = 360, h = 450;
+      tx = Math.max(8, Math.min(window.innerWidth - w - 8, x));
+      ty = Math.max(8, Math.min(window.innerHeight - h - 8, y));
+      floater.style.transform = "translate3d(" + tx + "px," + ty + "px,0)";
+    }
+    function tick() {
+      if (!following) { rafId = 0; return; }
+      place(tx + (cx - tx) * 0.18, ty + (cy - ty) * 0.18);
+      rafId = requestAnimationFrame(tick);
+    }
+    $$(".trade-row[data-preview]").forEach(function (row) {
+      row.addEventListener("pointerenter", function (e) {
+        if (!finePointer.matches) return;
+        floatImg.src = row.getAttribute("data-preview");
+        floatImg.alt = "";
+        floater.classList.add("is-on");
+        following = true;
+        cx = e.clientX + 28; cy = e.clientY - 40;
+        place(cx, cy);
+        if (!rafId && motionOK) rafId = requestAnimationFrame(tick);
+      });
+      row.addEventListener("pointermove", function (e) {
+        cx = e.clientX + 28; cy = e.clientY - 60;
+        if (!motionOK) place(cx, cy);
+      });
+      row.addEventListener("pointerleave", function () {
+        following = false;
+        floater.classList.remove("is-on");
+      });
+      row.addEventListener("focus", function () {
+        floatImg.src = row.getAttribute("data-preview");
+        var box = row.getBoundingClientRect();
+        following = false;
+        floater.classList.add("is-on");
+        place(box.right - 380, box.top);
+      });
+      row.addEventListener("blur", function () { floater.classList.remove("is-on"); });
+    });
+  }
 })();
