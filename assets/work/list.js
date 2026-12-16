@@ -151,9 +151,9 @@ window.DC_WORK = [
   },
   {
     src: "/assets/work/walters/deck-cottage-wrap-1600.jpg",
-    srcset: "/assets/work/walters/deck-cottage-wrap-800.jpg 600w, /assets/work/walters/deck-cottage-wrap-1600.jpg 1350w",
-    width: 1350,
-    height: 1800,
+    srcset: "/assets/work/walters/deck-cottage-wrap-800.jpg 600w, /assets/work/walters/deck-cottage-wrap-1600.jpg 1080w",
+    width: 1080,
+    height: 900,
     alt: 'New raised wood deck with wood posts and black balusters wrapping a blue cottage with large windows, surrounded by trees. Walters Home Repair & Renovations.',
     title: 'Cottage deck',
     caption: 'New deck with black balusters wrapping a cottage.',
