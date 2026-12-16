@@ -140,6 +140,92 @@
       intro.appendChild(document.createTextNode(". They are not photographs of the proposed Holland townhomes."));
       credits.appendChild(intro);
     }
+
+    /* ---------- Trade filter ---------- */
+    var filterHost = document.getElementById("work-filters");
+    var emptyHost = document.getElementById("work-empty");
+    var trades = Array.isArray(window.DC_TRADES) ? window.DC_TRADES : [];
+    if (filterHost && trades.length) {
+      var figures = $$(".work-item", galleryHost);
+      var buttons = [];
+      function countFor(id) {
+        return workItems.filter(function (it) { return (it.trades || []).indexOf(id) !== -1; }).length;
+      }
+      function makeButton(id, label, count) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "trade-filter";
+        b.setAttribute("data-trade", id);
+        b.setAttribute("aria-pressed", "false");
+        b.appendChild(document.createTextNode(label));
+        var c = document.createElement("span");
+        c.className = "trade-count";
+        c.textContent = String(count);
+        c.setAttribute("aria-hidden", "true");
+        b.appendChild(c);
+        b.addEventListener("click", function () { apply(id, true); });
+        filterHost.appendChild(b);
+        buttons.push(b);
+      }
+      makeButton("all", "All work", workItems.length);
+      trades.forEach(function (t) { makeButton(t.id, t.label, countFor(t.id)); });
+
+      function apply(id, updateHash) {
+        var trade = null;
+        trades.forEach(function (t) { if (t.id === id) trade = t; });
+        if (id !== "all" && !trade) id = "all";
+        buttons.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-trade") === id ? "true" : "false"); });
+        var shown = 0;
+        figures.forEach(function (fig, i) {
+          var it = workItems[i];
+          var on = id === "all" || (it.trades || []).indexOf(id) !== -1;
+          fig.hidden = !on;
+          if (on) shown++;
+        });
+        if (emptyHost) {
+          emptyHost.textContent = "";
+          if (shown === 0 && trade) {
+            emptyHost.hidden = false;
+            var p = document.createElement("p");
+            p.className = "work-empty-title";
+            p.textContent = trade.label + ": photographs coming soon.";
+            emptyHost.appendChild(p);
+            var p2 = document.createElement("p");
+            if (trade.holland) {
+              p2.appendChild(document.createTextNode("No finished " + trade.label.toLowerCase() + " photographs are published yet. See the "));
+              var a = document.createElement("a");
+              a.href = "/projects.html#holland-townhomes";
+              a.textContent = "proposed Holland townhomes";
+              p2.appendChild(a);
+              p2.appendChild(document.createTextNode(", a project that is still a proposal."));
+            } else {
+              p2.appendChild(document.createTextNode("No finished " + trade.label.toLowerCase() + " photographs are published yet. Ask about " + trade.label.toLowerCase() + " work at "));
+              var m = document.createElement("a");
+              m.href = "mailto:info@distinctcontract.com?subject=Walters%20quote%20request";
+              m.textContent = "info@distinctcontract.com";
+              p2.appendChild(m);
+              p2.appendChild(document.createTextNode("."));
+            }
+            emptyHost.appendChild(p2);
+          } else {
+            emptyHost.hidden = true;
+          }
+        }
+        galleryHost.hidden = shown === 0;
+        var status = document.getElementById("work-filter-status");
+        if (status) status.textContent = shown === 0 ? "" : (shown + (shown === 1 ? " photograph" : " photographs") + (trade ? " for " + trade.label.toLowerCase() : "") + ".");
+        if (updateHash) {
+          var url = location.pathname + location.search + (id === "all" ? "" : "#trade-" + id);
+          if (history.replaceState) history.replaceState(null, "", url);
+        }
+      }
+      function fromHash() {
+        var h = location.hash.replace(/^#/, "");
+        apply(h.indexOf("trade-") === 0 ? h.slice(6) : "all", false);
+      }
+      fromHash();
+      window.addEventListener("hashchange", fromHash);
+    }
   }
 
   /* ---------- Projects registry: keep every form's community list in sync ---------- */
