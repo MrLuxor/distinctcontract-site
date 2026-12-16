@@ -13,6 +13,24 @@ window.DC_WORK = [
     caption: 'White shaker cabinets, brass hardware, and an island with seating.'
   },
   {
+    src: "/assets/work/walters/bedroom-plank-floor-1600.jpg",
+    srcset: "/assets/work/walters/bedroom-plank-floor-800.jpg 800w, /assets/work/walters/bedroom-plank-floor-1600.jpg 1800w",
+    width: 1800,
+    height: 1350,
+    alt: 'Staged bedroom with a new wide plank floor, a gray upholstered headboard, nightstands, and a bay window. Walters Home Repair & Renovations.',
+    title: 'Bedroom flooring',
+    caption: 'Wide plank floor in a staged bedroom with a bay window.'
+  },
+  {
+    src: "/assets/work/walters/entry-console-1600.jpg",
+    srcset: "/assets/work/walters/entry-console-800.jpg 800w, /assets/work/walters/entry-console-1600.jpg 1800w",
+    width: 1800,
+    height: 1350,
+    alt: 'Entry with a new plank floor, a wood console table, a cowhide rug, and a sliding glass door to the deck. Walters Home Repair & Renovations.',
+    title: 'Entry flooring',
+    caption: 'Plank floor by the entry, with a wood console and sliding door.'
+  },
+  {
     src: "/assets/work/walters/deck-brick-front-1600.jpg",
     srcset: "/assets/work/walters/deck-brick-front-800.jpg 800w, /assets/work/walters/deck-brick-front-1600.jpg 1800w",
     width: 1800,
@@ -137,5 +155,50 @@ window.DC_WORK = [
     alt: 'New white baseboard and door casing on light wood-look plank flooring, beside a tiled shower curb. Walters Home Repair & Renovations.',
     title: 'Baseboard and trim',
     caption: 'New baseboard, door casing, and plank flooring.'
+  },
+  {
+    src: "/assets/work/walters/hallway-plank-floor-1600.jpg",
+    srcset: "/assets/work/walters/hallway-plank-floor-800.jpg 800w, /assets/work/walters/hallway-plank-floor-1600.jpg 1800w",
+    width: 1800,
+    height: 1350,
+    alt: 'Hallway with a new gray-brown plank floor, white baseboards, and white paneled doors. Walters Home Repair & Renovations.',
+    title: 'Hallway flooring',
+    caption: 'New plank floor running down a hallway with white trim.'
+  },
+  {
+    src: "/assets/work/walters/living-barn-doors-1600.jpg",
+    srcset: "/assets/work/walters/living-barn-doors-800.jpg 600w, /assets/work/walters/living-barn-doors-1600.jpg 864w",
+    width: 864,
+    height: 1152,
+    alt: 'Open living room with a new plank floor, sliding barn doors with glass panels, ceiling fans, and a glass door to the outside. Walters Home Repair & Renovations.',
+    title: 'Living room flooring',
+    caption: 'Open living room with plank flooring, barn doors, and ceiling fans.'
+  },
+  {
+    src: "/assets/work/walters/stair-landing-1600.jpg",
+    srcset: "/assets/work/walters/stair-landing-800.jpg 600w, /assets/work/walters/stair-landing-1600.jpg 1350w",
+    width: 1350,
+    height: 1800,
+    alt: 'Step-up landing with a new plank floor, a stair nosing, white baseboards, and a white door. Walters Home Repair & Renovations.',
+    title: 'Landing and stair',
+    caption: 'Plank floor on a step-up landing with stair nosing and baseboard.'
+  },
+  {
+    src: "/assets/work/walters/sage-room-opening-1600.jpg",
+    srcset: "/assets/work/walters/sage-room-opening-800.jpg 600w, /assets/work/walters/sage-room-opening-1600.jpg 1350w",
+    width: 1350,
+    height: 1800,
+    alt: 'Sage-green room with a new plank floor and white baseboards, opening through a wide doorway into the living room. Walters Home Repair & Renovations.',
+    title: 'Sage-green room',
+    caption: 'New plank floor in a sage-green room opening into the living room.'
+  },
+  {
+    src: "/assets/work/walters/sage-room-1600.jpg",
+    srcset: "/assets/work/walters/sage-room-800.jpg 600w, /assets/work/walters/sage-room-1600.jpg 1350w",
+    width: 1350,
+    height: 1800,
+    alt: 'Small sage-green room with a new plank floor and white baseboards, seen from the doorway. Walters Home Repair & Renovations.',
+    title: 'Small sage-green room',
+    caption: 'Small sage-green room finished with new plank flooring.'
   }
 ];
