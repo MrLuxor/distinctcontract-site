@@ -259,6 +259,26 @@
   function paintCounts(state, counts) {
     $$("[data-count-for]").forEach(function (el) {
       var id = el.getAttribute("data-count-for");
+      if (el.classList.contains("neon")) {
+        el.textContent = "";
+        if (state === "off" || state === "error") {
+          var off = document.createElement("span");
+          off.className = "neon-label";
+          off.textContent = state === "off" ? "Priority list" : "Live count unavailable right now";
+          el.appendChild(off);
+          return;
+        }
+        var c = counts && Object.prototype.hasOwnProperty.call(counts, id) ? Number(counts[id]) || 0 : 0;
+        var num = document.createElement("span");
+        num.className = "neon-num";
+        num.textContent = String(c);
+        var lab = document.createElement("span");
+        lab.className = "neon-label";
+        lab.textContent = c === 1 ? "person on the priority list" : "people on the priority list";
+        el.appendChild(num);
+        el.appendChild(lab);
+        return;
+      }
       if (state === "off") { el.textContent = "Priority list"; return; }
       if (state === "error") { el.textContent = "The live count isn’t available right now."; return; }
       var n = counts && Object.prototype.hasOwnProperty.call(counts, id) ? counts[id] : 0;
