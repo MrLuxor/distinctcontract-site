@@ -199,8 +199,8 @@
             if (trade.holland) {
               p2.appendChild(document.createTextNode("No finished " + trade.label.toLowerCase() + " photographs are published yet. See the "));
               var a = document.createElement("a");
-              a.href = "/projects.html#e16th";
-              a.textContent = "941 E 16th St concept";
+              a.href = "/projects.html#townhouse-horseshoe";
+              a.textContent = "Townhouse horseshoe concept";
               p2.appendChild(a);
               p2.appendChild(document.createTextNode(", a project that is still a proposal."));
             } else {

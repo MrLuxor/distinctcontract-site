@@ -8,6 +8,6 @@
 window.DC_PROJECTS = [
   {
     id: "holland-townhomes",
-    name: "941 E 16th St townhouses"
+    name: "Townhouse horseshoe"
   }
 ];
