@@ -8,6 +8,6 @@ Inter Tight and Instrument Serif, in `fonts/`, are licensed under the SIL Open F
 
 `img/sage-lewis-*` is Sage Lewis's own photo, used with his approval. All rights reserved.
 
-Photographs in `assets/v3/gallery/` are jobs by Walters Home Repair & Renovations, used with their approval from their Facebook page. They are not photographs of the proposed Holland townhomes. The gallery list is `assets/work/list.js`. Concept drawings in `img/concepts/` are illustrations, not photographs of a finished community.
+Photographs in `assets/v3/gallery/` are jobs by Walters Home Repair & Renovations, used with their approval from their Facebook page. They are not photographs of the proposed townhomes. The gallery list is `assets/work/list.js`. Concept drawings in `img/concepts/` are illustrations, not photographs of a finished community.
 
 Drawings in `img/concepts/` are original concept illustrations for this site (elevation and floor plans). They are not construction documents.

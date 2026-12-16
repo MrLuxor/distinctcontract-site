@@ -138,7 +138,7 @@ Replaces the equal tiles. It sits on basalt directly under the hero.
 - Lightbox: a native `<dialog>` on basalt at 96% opacity. The image is contain-fit at up to 92vh and the caption sits below in mist. Prev/next buttons are 48px circles with graphite borders. Keyboard: ← → Esc. Swipe on touch. Focus returns to the trigger on close. A counter `07 / 28` in mono. Preload the neighbour images.
 
 ### 3.5 Project card (projects.html and home "A townhome community")
-- On white: a 3:2 image (spans 7 columns) and, next to it, a details column (5 columns) that works like a spec sheet: a mono label list (`LOCATION` Holland, MI east side · `TYPE` Townhomes for rent · `STATUS` Proposed / priority list open · `UNITS` as stated in data/projects.js; do not invent numbers). Under it, the H3 project name, a 2-sentence description, a primary CTA **Join this list**, and the neon counter.
+- On white: a 3:2 image (spans 7 columns) and, next to it, a details column (5 columns) that works like a spec sheet: a mono label list (`TYPE` Townhomes for rent · `STATUS` Proposed / priority list open · `UNITS` as stated in data/projects.js; do not invent numbers). Under it, the H3 project name, a 2-sentence description, a primary CTA **Join this list**, and the neon counter.
 - **Neon waitlist counter** (keep `[data-count-for]`, `.waitlist-count.neon`, `.neon-num`, `.neon-label` and the fetch in main.js): it sits on a small carbon panel (radius 2px, 24px padding) as the "only light in the room". The number is Bricolage 600 at 2.75rem in --neon with the existing glow. The label is mono mist. Respect reduced motion: no flicker animation.
 
 ### 3.6 Trust / proof band
@@ -179,7 +179,7 @@ Every page: header, `<main id="main">`, footer, skip link, a unique title and me
 1. **Hero** (3.2): "Development, construction, and ownership." CTAs View projects / Investor & partner inquiries.
 2. **Trades index** (3.3) on basalt with the eyebrow `A-01 / THE WORK` and H2 "Six trades, one crew." Link: "See all work →".
 3. **Process** on white: `A-02 / PROCESS`, H2 "From a proposal to a home." 4 numbered steps (keep the existing step content) as columns with copper rules on top.
-4. **Featured project** (3.5) on white with the neon counter: "A townhome community in Holland." Join the priority list / Read the proposal.
+4. **Featured project** (3.5) on white with the neon counter: "A townhome community." Join the priority list / Read the proposal.
 5. **Built by Walters**: a full-bleed split on basalt with the trade-decks-hero or kitchen image left and copy right: "Built by Walters Home Repair & Renovations." Copy: "Walters is our general contractor, licensed and insured. Its crews self-perform the work from framing to finish; licensed partners handle plumbing and electrical." CTAs Meet Walters / See the work.
 6. **Employer housing** on white: "Housing for the people you're hiring." CTA "Write from HR" (mailto info@distinctcontract.com, unchanged).
 7. **Trust band** (3.6).

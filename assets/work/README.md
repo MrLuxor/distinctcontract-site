@@ -19,4 +19,4 @@ To add or replace a photo:
 3. Put them in `assets/v3/gallery/` and add or edit one object in `list.js`.
 4. Set `title`, `caption`, and `alt` to describe what the photo actually shows.
 
-The home page and the Holland project page feature the pool-deck hero and a finished kitchen. Those are Walters' finished work, not photographs of the proposed townhomes. Concept drawings stay in `img/concepts/`. Add gallery photos by dropping files in `assets/v3/gallery/` and adding one object to `list.js`.
+The home page and the project page feature the pool-deck hero and a finished kitchen. Those are Walters' finished work, not photographs of the proposed townhomes. Concept drawings stay in `img/concepts/`. Add gallery photos by dropping files in `assets/v3/gallery/` and adding one object to `list.js`.
