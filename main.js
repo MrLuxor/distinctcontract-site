@@ -142,7 +142,7 @@
       fb.rel = "noopener";
       fb.textContent = "Walters Facebook page";
       intro.appendChild(fb);
-      intro.appendChild(document.createTextNode(". They are not photographs of the proposed Holland townhomes."));
+      intro.appendChild(document.createTextNode("."));
       credits.appendChild(intro);
     }
 
@@ -199,8 +199,8 @@
             if (trade.holland) {
               p2.appendChild(document.createTextNode("No finished " + trade.label.toLowerCase() + " photographs are published yet. See the "));
               var a = document.createElement("a");
-              a.href = "/projects.html#holland-townhomes";
-              a.textContent = "proposed Holland townhomes";
+              a.href = "/projects.html#e16th";
+              a.textContent = "941 E 16th St concept";
               p2.appendChild(a);
               p2.appendChild(document.createTextNode(", a project that is still a proposal."));
             } else {

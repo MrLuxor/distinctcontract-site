@@ -720,3 +720,39 @@ body.mbar-on .mbar { display: block; }
   .blueprint i { transform: none; border-left-color: rgba(244,246,247,.04); }
   .neon-num { text-shadow: none; }
 }
+
+/* ---------- Service sections (work.html) ---------- */
+.band-soft { background: var(--white); border-top: 1px solid var(--hairline); }
+.svc-jump { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 1.75rem; font-family: var(--font-mono); font-size: var(--t-label, 0.8rem); letter-spacing: 0.12em; text-transform: uppercase; }
+.svc-jump a { text-decoration: none; border-bottom: 1px solid var(--hairline); padding-bottom: 2px; }
+.svc-jump a:hover { border-bottom-color: var(--copper); }
+.svc-head { display: grid; gap: 0.75rem 3rem; align-items: end; margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+.svc-head h2 { margin: 0.25rem 0 0; }
+.svc-media { display: grid; gap: clamp(0.75rem, 1.5vw, 1.25rem); }
+.svc-media figure { margin: 0; overflow: hidden; background: var(--carbon); }
+.svc-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.svc-3 figure, .svc-2 figure { aspect-ratio: 4 / 5; }
+.svc-1 figure { aspect-ratio: 3 / 2; }
+@media (min-width: 900px) {
+  .svc-head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .svc-3 { grid-template-columns: 2fr 1fr 1fr; }
+  .svc-3 figure { aspect-ratio: auto; height: clamp(420px, 44vw, 640px); }
+  .svc-2 { grid-template-columns: 1fr 1fr; }
+  .svc-2.wide-first { grid-template-columns: 1.6fr 1fr; }
+  .svc-2 figure { aspect-ratio: 4 / 5; }
+  .svc-2.wide-first figure:first-child { aspect-ratio: auto; }
+}
+
+/* ---------- Concept site plan (projects.html) ---------- */
+.plan-figure { margin: 0; }
+.plan-figure img { width: 100%; height: auto; display: block; background: var(--white); border: 1px solid var(--hairline); }
+.plan-figure figcaption { margin-top: 0.6rem; font-family: var(--font-mono); font-size: var(--t-label, 0.8rem); letter-spacing: 0.12em; text-transform: uppercase; color: var(--steel); }
+.plan-wrap { max-width: 760px; margin-inline: auto; }
+.crew { display: grid; gap: var(--s-5); margin-top: var(--s-7); }
+.crew figure { margin: 0; }
+.crew img { width: 100%; height: 100%; object-fit: cover; display: block; background: var(--basalt); }
+.crew .crew-tall img { aspect-ratio: 3 / 4; }
+.crew .crew-wide img { aspect-ratio: 4 / 3; }
+@media (min-width: 900px) { .crew { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.05fr); align-items: end; } }
+.plan-frame { background: var(--white); border: 1px solid var(--hairline); }
+.project-card .plan-frame img, .plan-frame img { width: 100%; height: auto; object-fit: contain; }
