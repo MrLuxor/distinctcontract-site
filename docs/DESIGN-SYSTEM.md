@@ -2,7 +2,7 @@
 
 For the coding agent rebuilding www.distinctcontract.com. Follow it exactly. Where it is silent, choose restraint.
 
-**Direction in one line:** an architectural monograph for a Holland, MI developer and its builder. Basalt-dark and pure-white sections, one copper accent, a contemporary grotesk at display size, drawing-sheet mono labels, and photography carrying the luxury.
+**Direction in one line:** an architectural monograph for a developer and its builder. Basalt-dark and pure-white sections, one copper accent, a contemporary grotesk at display size, drawing-sheet mono labels, and photography carrying the luxury.
 
 **Hard rules (from the owner):**
 - Luxurious yet minimal.
@@ -97,7 +97,7 @@ Download from fonts.google.com (latin subset), put the files in /fonts/ with the
 - Below md: 4 columns. md to lg: 8 columns. lg and up: 12 columns.
 - Default text placement on lg+ is asymmetric: heading spans columns 1 to 7, body spans 2 to 7 or 8 to 12. Avoid centered paragraphs except in the CTA band.
 - Section rhythm: padding-block var(--section-y). Sections alternate white and basalt; never two dark sections in a row except hero then trades.
-- **Dimension rule** (signature divider, replaces plain <hr>): a 1px line with 7px end ticks and a centered mono label (e.g. `34'-0"` or `HOLLAND, MI · 42.79° N 86.11° W`). Build it with a pseudo-element only. Copper on white, graphite on dark.
+- **Dimension rule** (signature divider, replaces plain <hr>): a 1px line with 7px end ticks and a centered mono label (e.g. `34'-0"`). Build it with a pseudo-element only. Copper on white, graphite on dark.
 
 ## 3. Components
 
@@ -109,7 +109,7 @@ Download from fonts.google.com (latin subset), put the files in /fonts/ with the
 
 ### 3.2 Hero (home)
 - Full viewport height (min 640, max 980), full-bleed photo (`assets/v3/gallery/kitchen-1600` or the trade-kitchens-hero) with a gradient scrim `linear-gradient(180deg, rgba(13,14,14,.55) 0%, rgba(13,14,14,.15) 40%, rgba(13,14,14,.75) 100%)`.
-- Bottom-left: eyebrow `DISTINCT CONTRACTING · HOLLAND, MI`, then the mega H1 on two lines: "Development, construction," / "and ownership." Frost, Bricolage 300.
+- Bottom-left: eyebrow `DISTINCT CONTRACTING ·`, then the mega H1 on two lines: "Development, construction," / "and ownership." Frost, Bricolage 300.
 - Bottom-right (lg+): a 2-line lead (max 30ch) plus two CTAs: primary **View projects** (solid frost button, basalt text) and secondary **Investor & partner inquiries** (text link with arrow).
 - **Signature: blueprint grid reveal.** On load, a 12-column grid of 1px frost lines at 8% opacity draws in top to bottom (scaleY 0 to 1, 1100ms, 30ms stagger), then fades to 4%. Decorative only: aria-hidden, CSS only, disabled under reduced motion.
 - Image: `<picture>` WebP + JPG, `fetchpriority="high"`, no lazy loading, preloaded in <head>, width/height set.
@@ -142,7 +142,7 @@ Replaces the equal tiles. It sits on basalt directly under the hero.
 - **Neon waitlist counter** (keep `[data-count-for]`, `.waitlist-count.neon`, `.neon-num`, `.neon-label` and the fetch in main.js): it sits on a small carbon panel (radius 2px, 24px padding) as the "only light in the room". The number is Bricolage 600 at 2.75rem in --neon with the existing glow. The label is mono mist. Respect reduced motion: no flicker animation.
 
 ### 3.6 Trust / proof band
-- No fake testimonials, ratings or numbers. Use only verifiable statements: "Licensed and insured" · "Crews self-perform framing through finish" · "Plumbing and electrical by licensed partners" · "Based in Holland, MI" · "Built by Walters, owned long-term by Distinct".
+- No fake testimonials, ratings or numbers. Use only verifiable statements: "Licensed and insured" · "Crews self-perform framing through finish" · "Plumbing and electrical by licensed partners" · "Based " · "Built by Walters, owned long-term by Distinct".
 - Layout: on white, 4 columns with a top copper 1px rule and short mono heading per column, plus one sentence. Add real client quotes later in the same component (blockquote in Bricolage --t-h3, cite in mono) only when Sage supplies them.
 
 ### 3.7 CTA band
@@ -159,8 +159,8 @@ Replaces the equal tiles. It sits on basalt directly under the hero.
 - Forms sit in a white section with a sticky left column (lg+) explaining what happens next in 3 numbered mono steps.
 
 ### 3.9 Footer
-- Carbon background. Top row: the wordmark plus a large Bricolage --t-h2 line "Built in Holland. Kept for the long term." Then 4 columns: **Distinct** (Projects, About, Contact) · **Walters** (Walters, Work, Book an estimate, Subcontractors) · **Contact** (info@distinctcontract.com only, no phone) · **Legal** (Privacy, Terms).
-- Bottom row: a dimension rule labelled `HOLLAND, MI · 42.79° N 86.11° W` and "© 2026 Distinct Contracting LLC" in mono 12px mist.
+- Carbon background. Top row: the wordmark plus a large Bricolage --t-h2 line "Built. Kept for the long term." Then 4 columns: **Distinct** (Projects, About, Contact) · **Walters** (Walters, Work, Book an estimate, Subcontractors) · **Contact** (info@distinctcontract.com only, no phone) · **Legal** (Privacy, Terms).
+- Bottom row: a dimension rule with "© 2026 Distinct Contracting LLC" in mono 12px mist.
 - Keep `.site-footer`, `.footer-nav`, and the mobile action bar `#mbar` / `[data-mbar-hide]` / `mbar-on` (restyle as a carbon pill floating 16px from the bottom with --shadow-float, holding one primary button).
 
 ## 4. Motion rules
@@ -194,7 +194,7 @@ Every page: header, `<main id="main">`, footer, skip link, a unique title and me
 6. CTA band.
 
 ### walters.html
-1. Page hero (dark, image trade-kitchens-hero, NOT gray-kitchen-wide): eyebrow `GENERAL CONTRACTOR · HOLLAND, MI`, H1 "The builder behind Distinct." CTAs Book an estimate (anchor to #estimate) / See the work.
+1. Page hero (dark, image trade-kitchens-hero, NOT gray-kitchen-wide): eyebrow `GENERAL CONTRACTOR ·`, H1 "The builder behind Distinct." CTAs Book an estimate (anchor to #estimate) / See the work.
 2. Truck band: the full-bleed truck-variant-1 at 21:9 crop via object-fit, with a caption in mono.
 3. Services: "Renovation and new construction." The trades index (light variant on white) plus the scope note: self-performs everything except plumbing and electrical (licensed partners).
 4. Finished work: a 6-image curated grid from v3 gallery (kitchen, bedroom-plank-floor, tile-backsplash-corner, deck hero, fence hero, barn-door), then "See all work →".
@@ -203,7 +203,7 @@ Every page: header, `<main id="main">`, footer, skip link, a unique title and me
 7. **Estimate form** (#estimate-form, js-intake, multipart) in the forms layout (3.8), with the H2 "Book an estimate."
 
 ### work.html
-1. White page hero: H1 "Finished work, by craft." Lead: "Kitchens, floors, trim, tile, decks and fences, built by Walters in and around Holland."
+1. White page hero: H1 "Finished work, by craft." Lead: "Kitchens, floors, trim, tile, decks and fences, built by Walters."
 2. Filters plus gallery plus lightbox (3.4), with all 28 v3 gallery images. Order: kitchens, flooring, millwork, tile, decks, fences. deck-brick-front goes last in decks (or is hidden behind filter only).
 3. CTA band: "Have a project in mind?" Book an estimate (walters.html#estimate).
 
@@ -214,7 +214,7 @@ Every page: header, `<main id="main">`, footer, skip link, a unique title and me
 4. FAQ (keep `.faq-item` accordion behaviour): retitle "Plain answers." to "Questions, answered." Add FAQPage JSON-LD from the existing Q&As.
 
 ### subcontractors.html
-1. White page hero: H1 "Work with Walters." Lead: "Licensed, insured trades for framing-to-finish and partner plumbing and electrical work in the Holland area."
+1. White page hero: H1 "Work with Walters." Lead: "Licensed, insured trades for framing-to-finish and partner plumbing and electrical work in the."
 2. "What to upload" as a 2-column checklist with mono numbering.
 3. The application form (#sub-form, js-intake, multipart, all names unchanged).
 
@@ -236,11 +236,11 @@ Leave as-is (meta refresh plus canonical).
 - Remove every "co-owner", phone number and license number if present (grep for `co-own`, `tel:`, `License #`, `\(616\)`).
 - Walters scope sentence, use verbatim: "Licensed and insured. Our crews self-perform everything from framing to finish; plumbing and electrical go to licensed partners."
 - Prefer short declarative headings (5 words or fewer). Cut filler adverbs. Don't use the words "luxury", "premier", "best", "#1", "trusted" or invented stats.
-- Image alt text: craft + material + place, e.g. "White shaker kitchen with brass pulls and quartz island, Holland, MI. Walters Home Repair & Renovations."
+- Image alt text: craft + material + place, e.g. "White shaker kitchen with brass pulls and quartz island. Walters Home Repair & Renovations."
 
 ## 7. SEO and performance checklist
-- Titles: "Distinct Contracting | Rental Housing Developer in Holland, MI" (home); "Walters Home Repair & Renovations | General Contractor, Holland MI"; "Our Work | Kitchens, Floors, Decks & Fences in Holland, MI"; and so on, each under 60 characters where possible.
-- JSON-LD: keep and extend the existing @graph. Organization (Distinct Contracting LLC, url, email, address locality Holland, region MI, areaServed Ottawa County). HomeAndConstructionBusiness (Walters Home Repair & Renovations LLC, areaServed Holland MI, knowsAbout the trades, image the truck, sameAs the Facebook page already referenced). No telephone property.
+- Titles: "Distinct Contracting | Rental Housing Developer " (home); "Walters Home Repair & Renovations | General Contractor"; "Our Work | Kitchens, Floors, Decks & Fences "; and so on, each under 60 characters where possible.
+- JSON-LD: keep and extend the existing @graph. Organization (Distinct Contracting LLC, url, email, region MI, areaServed). HomeAndConstructionBusiness (Walters Home Repair & Renovations LLC, areaServed, knowsAbout the trades, image the truck, sameAs the Facebook page already referenced). No telephone property.
 - Images: `<picture>` WebP then JPG, srcset 600w/1600w, width/height set, lazy below the fold. Hero preloaded. Total home page weight under 1.6 MB on mobile.
 - Fonts: 3 families, at most 5 files, about 150 KB total, preloaded.
 - Targets (Lighthouse mobile): Performance 90 or higher, Accessibility 95 or higher, Best Practices 95 or higher, SEO 100. LCP under 2.5s, CLS under 0.05, INP under 200ms.

@@ -196,11 +196,11 @@
             p.textContent = trade.label + ": photographs coming soon.";
             emptyHost.appendChild(p);
             var p2 = document.createElement("p");
-            if (trade.holland) {
+            if (trade.proposal) {
               p2.appendChild(document.createTextNode("No finished " + trade.label.toLowerCase() + " photographs are published yet. See the "));
               var a = document.createElement("a");
               a.href = "/projects.html#townhouse-horseshoe";
-              a.textContent = "Townhouse horseshoe concept";
+              a.textContent = "Townhouse development concept";
               p2.appendChild(a);
               p2.appendChild(document.createTextNode(", a project that is still a proposal."));
             } else {
@@ -535,43 +535,75 @@
   var finePointer = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 64rem)");
   if (floater && finePointer.matches) {
     var floatImg = $("img", floater);
-    var tx = 0, ty = 0, cx = 0, cy = 0, rafId = 0, following = false;
-    function place(x, y) {
-      var w = 360, h = 450;
-      tx = Math.max(8, Math.min(window.innerWidth - w - 8, x));
-      ty = Math.max(8, Math.min(window.innerHeight - h - 8, y));
+    var tx = 0, ty = 0, cy = 0, rafId = 0, following = false;
+    var fw = 360, fh = 450, dockX = 0;
+    floater.classList.add("docked");
+    // Size the preview box to the photo's own proportions so the whole photo shows without bars or cropping,
+    // and keep the preview to the right of every description in the list.
+    function fitBox() {
+      var ratio = (floatImg.naturalWidth && floatImg.naturalHeight) ? floatImg.naturalWidth / floatImg.naturalHeight : 0.8;
+      var maxW = 360, maxH = Math.min(450, window.innerHeight - 16);
+      var right = 0;
+      $$(".trade-index .trade-scope").forEach(function (el) {
+        var rg = document.createRange();
+        rg.selectNodeContents(el);
+        var rects = rg.getClientRects();
+        for (var i = 0; i < rects.length; i++) right = Math.max(right, rects[i].right);
+      });
+      var avail = window.innerWidth - 16 - (right + 16);
+      if (avail > 80) maxW = Math.min(maxW, avail);
+      fw = maxW; fh = fw / ratio;
+      if (fh > maxH) { fh = maxH; fw = fh * ratio; }
+      fw = Math.round(fw); fh = Math.round(fh);
+      floater.style.width = fw + "px";
+      floater.style.height = fh + "px";
+      dockX = window.innerWidth - fw - 16;
+    }
+    function place(y) {
+      tx = dockX;
+      ty = Math.max(8, Math.min(window.innerHeight - fh - 8, y));
       floater.style.transform = "translate3d(" + tx + "px," + ty + "px,0)";
     }
     function tick() {
       if (!following) { rafId = 0; return; }
-      place(tx + (cx - tx) * 0.18, ty + (cy - ty) * 0.18);
+      place(ty + (cy - ty) * 0.18);
       rafId = requestAnimationFrame(tick);
     }
+    function show(row) {
+      floatImg.src = row.getAttribute("data-preview");
+      floatImg.alt = "";
+      floater.classList.toggle("fit-contain", row.getAttribute("data-preview-fit") === "contain");
+      if (floatImg.complete && floatImg.naturalWidth) fitBox();
+    }
+    floatImg.addEventListener("load", function () {
+      fitBox();
+      place(ty);
+    });
+    window.addEventListener("resize", function () { fitBox(); place(ty); });
     $$(".trade-row[data-preview]").forEach(function (row) {
       row.addEventListener("pointerenter", function (e) {
         if (!finePointer.matches) return;
-        floatImg.src = row.getAttribute("data-preview");
-        floatImg.alt = "";
+        show(row);
         floater.classList.add("is-on");
         following = true;
-        cx = e.clientX + 28; cy = e.clientY - 40;
-        place(cx, cy);
+        cy = e.clientY - 40;
+        place(cy);
         if (!rafId && motionOK) rafId = requestAnimationFrame(tick);
       });
       row.addEventListener("pointermove", function (e) {
-        cx = e.clientX + 28; cy = e.clientY - 60;
-        if (!motionOK) place(cx, cy);
+        cy = e.clientY - 60;
+        if (!motionOK) place(cy);
       });
       row.addEventListener("pointerleave", function () {
         following = false;
         floater.classList.remove("is-on");
       });
       row.addEventListener("focus", function () {
-        floatImg.src = row.getAttribute("data-preview");
+        show(row);
         var box = row.getBoundingClientRect();
         following = false;
         floater.classList.add("is-on");
-        place(box.right - 380, box.top);
+        place(box.top + box.height / 2 - fh / 2);
       });
       row.addEventListener("blur", function () { floater.classList.remove("is-on"); });
     });

@@ -779,3 +779,172 @@ body.mbar-on .mbar { display: block; }
 .eyebrow a:hover { text-decoration: underline; }
 .featured-project .text-link { color: var(--ink); }
 .featured-project .text-link:hover { color: var(--copper-text); }
+
+/* wd12 review: Sage's remodel photos shown uncropped */
+.svc-media figure.photo-full { aspect-ratio: auto; align-self: start; background: transparent; }
+.svc-media figure.photo-full img { height: auto; object-fit: contain; }
+@media (min-width: 900px) {
+  .svc-2 figure.photo-wide { grid-column: 1 / -1; max-width: 62%; }
+}
+.trio img.photo-full-img { aspect-ratio: 3 / 2; object-fit: contain; background: transparent; }
+.trade-float.fit-contain img { object-fit: contain; }
+.remodel-grid { display: grid; gap: clamp(0.75rem, 1.5vw, 1.25rem); grid-template-columns: 1fr; }
+.remodel-grid figure { margin: 0; }
+.remodel-grid img { width: 100%; height: auto; display: block; }
+@media (min-width: 36rem) { .remodel-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 64rem) { .remodel-grid { grid-template-columns: repeat(4, 1fr); } }
+/* wd12 review: in-flow header "Book an estimate" replaces the floating bar on Walters pages */
+.header-estimate {
+  margin-left: auto; min-height: 2.75rem; padding: .5rem .95rem; white-space: nowrap;
+  background: var(--ink); color: var(--white); border-color: var(--ink);
+}
+.site-header:not(.on-light) .header-estimate { background: var(--frost); color: var(--basalt); border-color: var(--frost); }
+.nav-open .site-header .header-estimate { visibility: hidden; }
+@media (max-width: 22.5rem) { .header-estimate { font-size: .85rem; padding-inline: .7rem; } }
+.trade-thumb.thumb-contain { object-fit: contain; background: transparent; }
+
+/* wd12 QA fixes: dock the desktop services preview to the right of the descriptions, sized to each photo */
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+  .trade-index .trade-row {
+    grid-template-columns: 3.5rem minmax(17rem, 18rem) minmax(26.5rem, 27.5rem) minmax(0, 1fr) auto;
+    grid-template-areas: "num name scope . arrow";
+  }
+}
+.trade-float.docked { aspect-ratio: auto; }
+.trade-float.docked img { object-fit: contain; }
+
+/* about pages: actual construction photos shown in full, uncropped */
+.trio figure.construction-full { align-self: start; }
+.trio figure.construction-full img { aspect-ratio: auto; height: auto; object-fit: contain; background: transparent; }
+
+/* about pages: mobile "Join the list" moves from the floating bar into the header so it never covers photos */
+.header-join { display: none; }
+@media (max-width: 47.99rem) {
+  .about-page .mbar { display: none !important; }
+  .about-page .header-join {
+    display: inline-flex; align-items: center; margin-left: auto; min-height: 2.75rem;
+    padding: .5rem .95rem; white-space: nowrap;
+    background: var(--frost); color: var(--basalt); border-color: var(--frost);
+  }
+  .about-page .header-join:hover { color: var(--basalt); }
+  .about-page.nav-open .site-header .header-join { visibility: hidden; }
+}
+@media (max-width: 22.5rem) { .about-page .header-join { font-size: .85rem; padding-inline: .7rem; } }
+
+/* combined preview: Sage's construction photos on the About page, shown in full */
+.trio.build-photos { grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 36rem) { .trio.build-photos { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 64rem) { .trio.build-photos { grid-template-columns: repeat(4, 1fr); } }
+.build-photos figure, .crew-photos figure { margin: 0; }
+.build-photos figure.construction-full img, .crew-photos figure.construction-full img { width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; background: transparent; display: block; }
+.crew-photos { display: grid; gap: var(--s-5); margin-top: var(--s-6); grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 48rem) { .crew-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.crew-photos figure.construction-full img { max-width: 30rem; }
+.crew-photos img[width="360"] { max-width: 360px; }
+.crew-photos figcaption, .build-photos figcaption { font-family: var(--font-mono); font-size: var(--t-label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--steel); }
+
+/* combined preview: Walters hero shows the kitchen photo in full, uncropped */
+.page-hero-media img.hero-full { object-fit: contain; object-position: center; }
+@media (max-width: 47.99rem) { .page-hero-media img.hero-full { object-position: center 18%; } }
+
+/* combined preview: mobile "Join the list" / "Get in touch" in the header instead of the floating bar */
+@media (max-width: 47.99rem) {
+  body.has-header-join .mbar { display: none !important; }
+  body.has-header-join .header-join {
+    display: inline-flex; align-items: center; margin-left: auto; min-height: 2.75rem;
+    padding: .5rem .95rem; white-space: nowrap;
+    background: var(--frost); color: var(--basalt); border-color: var(--frost);
+  }
+  body.has-header-join .site-header.on-light .header-join { background: var(--ink); color: var(--white); border-color: var(--ink); }
+  body.has-header-join.nav-open .site-header .header-join { visibility: hidden; }
+}
+@media (max-width: 22.5rem) { body.has-header-join .header-join { font-size: .85rem; padding-inline: .7rem; } }
+
+/* Three-choice structure (local preview, Dec 20, 2026) */
+.hero-choices .lead p + p { margin-top: 1rem; }
+.hero-choices .lead b { color: var(--white); }
+.choices h2 { margin-top: .75rem; }
+.choice-cards { list-style: none; margin: clamp(1.5rem, 4vw, 2.5rem) 0 0; padding: 0; display: grid; gap: 1rem; }
+.choice-card { display: grid; gap: .75rem; height: 100%; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: 1rem; text-decoration: none; color: var(--ink); background: var(--white); transition: border-color .2s, transform .2s; }
+.choice-card:hover { border-color: var(--ink); }
+.choice-card:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.choice-num { font-family: var(--font-mono); font-size: var(--t-label); color: var(--copper-text); }
+.choice-q { font-family: var(--font-display); font-size: clamp(1.35rem, 1.1rem + 1vw, 1.9rem); line-height: 1.15; }
+.choice-go { font-weight: 600; }
+.choices-about { margin-top: 2rem; }
+@media (min-width: 56rem) { .choice-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.local-error { margin: .25rem 0 0; }
+.choice-ack { align-items: flex-start; }
+[aria-invalid="true"] { border-color: var(--error) !important; }
+
+/* QA W7: About dark hero lead and label were dark text on the dark photo */
+.page-hero.dark .lead { color: var(--frost); }
+.page-hero.dark .eyebrow { color: var(--frost); }
+/* QA W7: no fixed bottom bar on any page on mobile or tablet */
+@media (max-width: 63.99rem) { .mbar, body.mbar-on .mbar { display: none !important; } }
+/* QA W7: darker backing behind About hero text (overlay only; photo unchanged) */
+.about-page .page-hero.dark .page-hero-media::after { background: linear-gradient(180deg, rgba(13,14,14,.6) 0%, rgba(13,14,14,.45) 35%, rgba(13,14,14,.82) 100%); }
+.choices-about .text-link { color: var(--ink); }
+
+/* combined preview: hide floating bottom bar at all widths so it cannot cover photos */
+.mbar, body.mbar-on .mbar { display: none !important; }
+
+/* listings: project anchors clear the fixed header */
+.project, #waitlist, #investor-inquiry, #investor-notice { scroll-margin-top: calc(var(--header-h) + 1rem); }
+.investor-note { padding-block: clamp(2rem, 5vw, 3.5rem); }
+.investor-note-title { font-size: clamp(1.3rem, 1.1rem + .8vw, 1.8rem); }
+.investor-note .text-link { color: var(--ink); }
+.investor-only-notice { margin-top: 1.25rem; font-size: var(--t-lead); }
+
+/* listings: Invest button note */
+.invest-note { flex-basis: 100%; margin: .25rem 0 0; font-size: var(--t-small); color: var(--text); max-width: 44rem; }
+/* investor disclaimer dialog */
+.inv-dialog { width: min(40rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); padding: 0; border: 1px solid var(--line); border-radius: 1rem; color: var(--ink); background: var(--white); }
+.inv-dialog::backdrop { background: rgba(13,14,14,.7); }
+.inv-dialog-inner { padding: clamp(1.25rem, 4vw, 2rem); display: grid; gap: 1rem; }
+.inv-dialog h2 { font-size: clamp(1.3rem, 1.1rem + .8vw, 1.7rem); margin: 0; }
+.inv-dialog p { margin: 0; }
+.inv-dialog .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.inv-gate-locked { opacity: .55; }
+.basis-grid { display: grid; gap: .5rem; }
+.choice-basis { display: flex; align-items: flex-start; width: 100%; }
+.choice-basis input { flex: none; margin-top: .25rem; }
+#investor-not-qualified .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+/* Header logo "Distinct Contracting": keep clear of the header button and menu on small screens. */
+@media (max-width: 47.99rem) {
+  .site-header .logo { flex: 0 1 auto; min-width: 0; gap: .5rem; }
+  .site-header .logo-type { font-size: 1.1rem; line-height: 1.05; }
+  .site-header .header-inner > .btn { flex: none; }
+}
+@media (max-width: 22.5rem) {
+  .site-header .logo { gap: .4rem; }
+  .site-header .logo-mark { width: 1.4rem; height: 1.4rem; }
+  .site-header .logo-type { font-size: .95rem; }
+  .site-header .header-inner { gap: .5rem; }
+}
+@media (max-width: 22.5rem) {
+  .site-header .logo-type { font-size: .875rem; }
+  .site-header .logo-mark { width: 1.25rem; height: 1.25rem; }
+  .site-header .header-inner:has(> .header-cta-sm) { gap: .45rem; }
+}
+@media (max-width: 22.5rem) {
+  .site-header .header-cta-sm { padding-inline: .5rem; font-size: .78rem; }
+}
+
+/* Hidden fieldsets must stay hidden even when display is set (QA W10). */
+.choice-set[hidden], .basis-set[hidden], [hidden].choice-set { display: none !important; }
+
+/* Interior concept renders on the development listings (local preview). */
+.interior-concepts { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+.interior-title { font-family: var(--font-mono); font-size: var(--t-label, .8rem); letter-spacing: .14em; text-transform: uppercase; color: var(--steel); font-weight: 500; margin: 0 0 1rem; }
+.interior-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-5, 1.5rem); }
+@media (min-width: 48rem) { .interior-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.interior-figure { margin: 0; background: var(--white); border: 1px solid var(--hairline); }
+.interior-figure img { width: 100%; height: auto; object-fit: contain; display: block; }
+.interior-figure figcaption { margin-top: 0; padding: .6rem .85rem .75rem; background: var(--white); font-size: var(--t-small); color: var(--steel); }
+.interior-single .interior-figure { max-width: 960px; }
+.interior-group { margin-top: var(--s-5, 1.5rem); }
+.interior-group:first-of-type { margin-top: 0; }
+.interior-subtitle { font-size: 1.05rem; font-weight: 600; margin: 0 0 .75rem; padding-bottom: .4rem; border-bottom: 1px solid var(--hairline); }
+.profile-spec dd { overflow-wrap: anywhere; }
+.profile-plan img { width: 100%; height: auto; }

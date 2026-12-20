@@ -1,0 +1,78 @@
+/* Development page additions: storage listings, tabs, proposed sites (local preview) */
+.storage-project { margin-top: clamp(3rem, 6vw, 6rem); padding-top: clamp(3rem, 6vw, 6rem); border-top: 1px solid var(--hairline); }
+.storage-media { display: grid; gap: var(--s-5); align-content: start; }
+.storage-media figure { margin: 0; }
+.storage-media .frame img { width: 100%; height: auto; object-fit: contain; display: block; }
+.storage-media figcaption { padding: .5rem .75rem .65rem; background: var(--white); }
+.storage-media .frame:not(.plan-frame) { background: var(--white); border: 1px solid var(--hairline); }
+.visually-hidden-heading { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.dev-tabs-section { border-top: 1px solid var(--hairline); }
+.dev-tabs { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; border-bottom: 1px solid var(--hairline); margin-top: var(--s-4); }
+.dev-tab { appearance: none; background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; padding: .9rem .25rem; min-height: 3rem; font-family: var(--font-mono); font-size: .8125rem; letter-spacing: .12em; text-transform: uppercase; color: var(--steel); cursor: pointer; }
+.dev-tab:hover { color: var(--ink); }
+.dev-tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--copper); }
+.dev-tab:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.dev-panel { padding-top: var(--s-6); }
+.dev-panel:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+.dev-panel[hidden] { display: none; }
+.dev-panel-title { margin: 0 0 var(--s-3); }
+.dev-panel .lead { max-width: 48rem; }
+.site-grid { list-style: none; margin: var(--s-6) 0 0; padding: 0; display: grid; gap: var(--s-4); grid-template-columns: 1fr; }
+.site-card { border: 1px solid var(--hairline); background: var(--white); padding: var(--s-5); display: grid; gap: .4rem; align-content: start; }
+.site-num { margin: 0; font-family: var(--font-mono); font-size: var(--t-label); letter-spacing: .14em; text-transform: uppercase; color: var(--copper-text); }
+.site-acres { margin: 0; font-family: var(--font-display); font-size: var(--t-h4); color: var(--ink); }
+.site-status, .site-note { margin: 0; font-size: var(--t-small); color: var(--steel); }
+.site-note { color: var(--ink); }
+@media (min-width: 40rem) { .site-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 64rem) { .site-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .storage-project .project-card { align-items: start; } }
+.calc { display: grid; gap: var(--s-6); margin-top: var(--s-6); }
+.calc-form { display: grid; gap: var(--s-5); align-content: start; }
+.calc-form .actions { display: flex; }
+.calc-result { border: 1px solid var(--hairline); background: var(--white); padding: var(--s-5); align-self: start; }
+.calc-result .calc-label { margin: 0; font-family: var(--font-mono); font-size: var(--t-label); letter-spacing: .14em; text-transform: uppercase; color: var(--copper-text); }
+.calc-result .calc-amount { margin: .5rem 0 0; font-family: var(--font-display); font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem); line-height: 1.05; color: var(--ink); }
+.calc-result .calc-sub { margin: .35rem 0 0; color: var(--steel); }
+.calc-result .calc-work { margin: var(--s-4) 0 0; padding-top: var(--s-4); border-top: 1px solid var(--hairline); font-size: var(--t-small); }
+.calc-result p { max-width: 40rem; }
+.calc-notes { margin-top: var(--s-6); display: grid; gap: var(--s-3); font-size: var(--t-small); color: var(--steel); max-width: 52rem; }
+.calc-notes p { margin: 0; }
+#calc-error[hidden] { display: none; }
+@media (min-width: 64rem) { .calc { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-8); } }
+@media (max-width: 30rem) { .dev-tab { flex: 1 1 auto; text-align: center; letter-spacing: .08em; } }
+
+/* WD-13 v4 (QA W9): compact "Join the list" button in the mobile header, next to the menu button,
+   so a CTA is visible above the fold below 48rem. Normal flow inside the fixed header row; it
+   covers nothing. Hidden at 48rem and wider, where the header nav already shows "Join the list". */
+.header-cta-sm { display: none; }
+@media (max-width: 47.99rem) {
+  .header-cta-sm {
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-left: auto; min-height: 2.75rem; padding: 0 .85rem;
+    font-size: .875rem; white-space: nowrap;
+    background: var(--ink); color: var(--white); border: 1px solid var(--ink); border-radius: var(--r-1);
+  }
+  .header-inner:has(> .header-cta-sm) { gap: .6rem; }
+  .header-inner:has(> .header-cta-sm) .nav-toggle { flex: none; }
+  /* Menu open: header turns dark, so the button switches to the light outline used in the menu. */
+  .nav-open .header-cta-sm { background: transparent; color: var(--frost); border-color: var(--frost); }
+}
+@media (max-width: 22.5rem) {
+  .header-cta-sm { padding: 0 .65rem; font-size: .8125rem; }
+}
+
+/* WD-13 v4 (QA advisory): keep focused fields and links below the fixed header when the browser
+   scrolls them into view (empty-form validation focuses Name; Shift+Tab). Scoped to this page
+   because development-tabs.css is loaded only by projects.html. */
+html { scroll-padding-top: calc(var(--header-h) + .75rem); }
+main a, main button, main input, main select, main textarea, main summary, main [tabindex],
+footer a, footer button, .skip-link { scroll-margin-top: calc(var(--header-h) + .75rem); }
+/* QA W9: show the header CTA on desktop too (projects.html, invest.html). */
+@media (min-width: 48rem) {
+  .header-cta-sm {
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-left: auto; min-height: 2.75rem; padding: 0 1rem;
+    font-size: .875rem; white-space: nowrap;
+    background: var(--ink); color: var(--white); border: 1px solid var(--ink); border-radius: var(--r-1);
+  }
+  .site-header:not(.on-light) .header-cta-sm { background: var(--frost); color: var(--basalt); border-color: var(--frost); }
+}

@@ -7,7 +7,7 @@
    The Apps Script does not need a new deploy when you add a project. */
 window.DC_PROJECTS = [
   {
-    id: "holland-townhomes",
-    name: "Townhouse horseshoe"
+    id: "townhouse-horseshoe",
+    name: "Townhouse development"
   }
 ];
