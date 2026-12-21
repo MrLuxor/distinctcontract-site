@@ -448,13 +448,14 @@ function projectKey_(raw) {
   var s = String(raw || "").trim().toLowerCase();
   if (!s) return "";
   if (s === "townhomes" || s.indexOf("townhouse") !== -1 || s.indexOf("townhome") !== -1) return "townhomes";
+  if (s === "self-storage-72" || s.indexOf("self-storage-72") !== -1 || s.indexOf("72-unit") !== -1) return "self-storage-72";
   if (s === "storage" || s.indexOf("storage") !== -1) return "storage";
   return s;
 }
 
 /** Unique email addresses per canonical proposal listing across Waitlist + legacy Renters tabs (counts only, zero PII). */
 function countWaitlist_() {
-  var seen = { townhomes: {}, storage: {} };
+  var seen = { townhomes: {}, storage: {}, "self-storage-72": {} };
   function addRow_(projectsCell, emailCell) {
     var email = String(emailCell || "").trim().toLowerCase();
     if (!email) return;
