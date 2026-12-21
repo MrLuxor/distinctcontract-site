@@ -135,7 +135,7 @@
     var credits = document.getElementById("work-credits");
     if (credits) {
       var intro = document.createElement("p");
-      intro.appendChild(document.createTextNode("These photographs are jobs by Walters Home Repair & Renovations, used with their approval from the "));
+      intro.appendChild(document.createTextNode("These photographs are jobs by Walters Home Repair & Renovations LLC, used with their approval from the "));
       var fb = document.createElement("a");
       fb.href = "https://www.facebook.com/people/Walters-Home-Repair-Renovations-LLC/61580035062346/";
       fb.target = "_blank";
@@ -199,7 +199,7 @@
             if (trade.proposal) {
               p2.appendChild(document.createTextNode("No finished " + trade.label.toLowerCase() + " photographs are published yet. See the "));
               var a = document.createElement("a");
-              a.href = "/projects.html#townhouse-horseshoe";
+              a.href = "/project-townhomes.html";
               a.textContent = "Townhouse development concept";
               p2.appendChild(a);
               p2.appendChild(document.createTextNode(", a project that is still a proposal."));

@@ -241,6 +241,9 @@
       if (status) { status.classList.remove("is-error"); status.classList.add("is-pending"); status.textContent = "Sending\u2026"; }
       buildPayload(form)
         .then(post)
+        .then(function (res) {
+          if ((form.getAttribute("data-kind") || "") === "rent-lease-buy") refreshCounts(res);
+        })
         .then(function () {
           if (status) { status.textContent = ""; status.classList.remove("is-pending"); }
           if (form.id !== "investor-form") { form.reset(); setupConditional(form); }
@@ -265,6 +268,33 @@
         .then(function () { if (button) button.disabled = false; });
     });
   });
+
+  // Live waitlist counts: repaint every [data-count-for] after a successful waiting-list
+  // submission, using the counts Code.gs returns, or GET ?action=counts if none came back.
+  function countLabel(n) {
+    n = Number(n) || 0;
+    return n === 1 ? "1 person on the waitlist" : n + " people on the waitlist";
+  }
+  function paintCounts(counts) {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-count-for]"), function (el) {
+      var id = el.getAttribute("data-count-for");
+      var n = counts && Object.prototype.hasOwnProperty.call(counts, id) ? counts[id] : 0;
+      el.textContent = countLabel(n);
+    });
+  }
+  function refreshCounts(res) {
+    if (!document.querySelector("[data-count-for]")) return;
+    if (res && res.counts && typeof res.counts === "object") { paintCounts(res.counts); return; }
+    if (!endpoint) return;
+    var sep = endpoint.indexOf("?") >= 0 ? "&" : "?";
+    fetch(endpoint + sep + "action=counts&t=" + Date.now(), { method: "GET", headers: { "Accept": "application/json" } })
+      .then(function (r) { return r.text(); })
+      .then(function (t) {
+        var data = JSON.parse(String(t).replace(/^\)\]\}',?\s*/, ""));
+        if (data && data.ok === true && data.counts && typeof data.counts === "object") paintCounts(data.counts);
+      })
+      .catch(function () { /* keep the count already shown */ });
+  }
 
   // Waiting list: /projects.html?project=<id>#waitlist preselects that project.
   (function () {

@@ -17,7 +17,7 @@ function doGet(e) {
   try {
     var extra = handleExtra_(params_(e));
     if (extra) return json_(extra);
-    return json_({ ok: true, counts: countRenters_() });
+    return json_({ ok: true, counts: countWaitlist_() });
   } catch (err) {
     return json_({ ok: false, error: "server" });
   }
@@ -247,12 +247,17 @@ var MAX_FILE_BYTES = 8 * 1024 * 1024;
 var MAX_FILES = 12;
 var ALLOWED_TYPES = ["application/pdf", "image/jpeg", "image/png", "image/heic", "image/heif", "image/webp"];
 
+var WAITLIST_HEADERS = ["Timestamp", "Interest", "Projects", "Name", "Email", "Phone", "Address", "Move-in", "Budget", "Household", "Bedrooms", "Timeline", "Use", "Note", "Page"];
+var INVESTOR_HEADERS = ["Timestamp", "Name", "Email", "Phone", "Investor type", "Accredited basis", "Projects", "Indicative amount", "Note", "Statements acknowledged", "Page"];
+
 function handleExtra_(data) {
   var kind = String(data.kind || "").trim().toLowerCase();
   if (kind === "status") {
-    return { ok: true, estimates: true, subcontractors: true };
+    return { ok: true, estimates: true, subcontractors: true, waitlist: true, investors: true };
   }
   if (String(data._hp || "").trim()) return { ok: true };
+  if (kind === "rent-lease-buy") return saveWaitlist_(data);
+  if (kind === "investor") return saveInvestor_(data);
   if (kind === "estimate") return saveEstimate_(data);
   if (kind === "subcontractor") return saveSubcontractor_(data);
   return null;
@@ -347,4 +352,141 @@ function saveSubcontractor_(data) {
   } finally {
     lock.releaseLock();
   }
+}
+
+function list_(value) {
+  if (value == null) return [];
+  var arr = Array.isArray(value) ? value : String(value).split(/\s*\|\s*|\n/);
+  return arr.map(function (v) { return clip_(v, 400); }).filter(function (v) { return v; });
+}
+
+function saveWaitlist_(data) {
+  var name = clip_(data.name, 120);
+  var email = email_(data.email);
+  var interest = clip_(data.interest, 40);
+  var phone = clip_(data.phone, 40);
+  var address = clip_(data.address, 240);
+  if (!name || !email || !interest) return { ok: false, error: "fields" };
+  if (interest.toLowerCase() === "lease" && (!phone || !address)) return { ok: false, error: "fields" };
+  var projects = clip_(Array.isArray(data.projects) ? data.projects.join(", ") : data.projects, 300);
+  var lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    var row = [
+      new Date(),
+      cell_(interest),
+      cell_(projects),
+      cell_(name),
+      email,
+      cell_(phone),
+      cell_(address),
+      cell_(clip_(data.movein, 80)),
+      cell_(clip_(data.budget, 80)),
+      cell_(clip_(data.household, 40)),
+      cell_(clip_(data.bedrooms, 40)),
+      cell_(clip_(data.timeline, 120)),
+      cell_(clip_(data.use, 240)),
+      cell_(clip_(data.note, 2000)),
+      cell_(clip_(data.page, 180))
+    ];
+    sheet_("Waitlist", WAITLIST_HEADERS).appendRow(row);
+    var body = rowText_(WAITLIST_HEADERS, row);
+    notify_("Waitlist inquiry (" + interest + "): " + (projects || "General") + " - " + name, body, email);
+    return { ok: true, counts: countWaitlist_() };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function saveInvestor_(data) {
+  var name = clip_(data.name, 120);
+  var email = email_(data.email);
+  var type = clip_(data.investor_type, 20);
+  if (!name || !email) return { ok: false, error: "fields" };
+  if (type !== "Individual" && type !== "Entity") return { ok: false, error: "investor_type" };
+  var basis = list_(type === "Entity" ? data.basis_entity : data.basis_individual);
+  if (!basis.length) return { ok: false, error: "basis" };
+  for (var i = 0; i < basis.length; i++) {
+    if (/^none(?:\s+of\s+these\s+apply)?\b/i.test(basis[i])) {
+      return { ok: false, error: "not_accredited" };
+    }
+  }
+  if (String(data.statements_ack || "") !== "yes" && data.statements_ack !== true) {
+    return { ok: false, error: "statements_ack" };
+  }
+  var projects = clip_(Array.isArray(data.projects) ? data.projects.join(", ") : data.projects, 300);
+  var lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    var row = [
+      new Date(),
+      cell_(name),
+      email,
+      cell_(clip_(data.phone, 40)),
+      cell_(type),
+      cell_(basis.join(" | ")),
+      cell_(projects),
+      cell_(clip_(data.amount, 80)),
+      cell_(clip_(data.note, 2000)),
+      "yes",
+      cell_(clip_(data.page, 180))
+    ];
+    sheet_("Investors", INVESTOR_HEADERS).appendRow(row);
+    var body = rowText_(INVESTOR_HEADERS, row).replace(
+      "The website shows only the count.",
+      "Investor inquiries are kept separately from the waiting list."
+    );
+    notify_("[INVESTOR INQUIRY] " + type + " - " + name, body, email);
+    return { ok: true };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/** Map waitlist checkbox labels or legacy ids to canonical listing keys. */
+function projectKey_(raw) {
+  var s = String(raw || "").trim().toLowerCase();
+  if (!s) return "";
+  if (s === "townhomes" || s.indexOf("townhouse") !== -1 || s.indexOf("townhome") !== -1) return "townhomes";
+  if (s === "storage" || s.indexOf("storage") !== -1) return "storage";
+  return s;
+}
+
+/** Unique email addresses per canonical proposal listing across Waitlist + legacy Renters tabs (counts only, zero PII). */
+function countWaitlist_() {
+  var seen = { townhomes: {}, storage: {} };
+  function addRow_(projectsCell, emailCell) {
+    var email = String(emailCell || "").trim().toLowerCase();
+    if (!email) return;
+    var parts = String(projectsCell || "").split(",");
+    for (var i = 0; i < parts.length; i++) {
+      var raw = parts[i].trim().toLowerCase();
+      if (!raw) continue;
+      var key = projectKey_(raw);
+      if (key) {
+        if (!seen[key]) seen[key] = {};
+        seen[key][email] = true;
+      }
+      if (raw !== key && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(raw)) {
+        if (!seen[raw]) seen[raw] = {};
+        seen[raw][email] = true;
+      }
+    }
+  }
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var wsh = ss.getSheetByName("Waitlist");
+  if (wsh && wsh.getLastRow() >= 2) {
+    var wvals = wsh.getRange("C2:E" + wsh.getLastRow()).getValues();
+    wvals.forEach(function (r) { addRow_(r[0], r[2]); });
+  }
+  var rsh = ss.getSheetByName("Renters");
+  if (rsh && rsh.getLastRow() >= 2) {
+    var rvals = rsh.getRange("B2:D" + rsh.getLastRow()).getValues();
+    rvals.forEach(function (r) { addRow_(r[0], r[2]); });
+  }
+  var counts = {};
+  Object.keys(seen).forEach(function (k) {
+    counts[k] = Object.keys(seen[k]).length;
+  });
+  return counts;
 }
