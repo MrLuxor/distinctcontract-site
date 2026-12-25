@@ -32,6 +32,34 @@
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/development-tabs.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.distinctcontract.com/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://www.distinctcontract.com/projects.html"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this built?", "acceptedAnswer": {"@type": "Answer", "text": "No. The townhouse development is a concept in design and pre-development. The drawing on this page is a concept site plan, not a finished design."}}, {"@type": "Question", "name": "Is this a rental application?", "acceptedAnswer": {"@type": "Answer", "text": "No. There is no application, no fee, and no deposit. The list is free and non-binding. It does not hold a home for you."}}, {"@type": "Question", "name": "Where is the project?", "acceptedAnswer": {"@type": "Answer", "text": "The location is shared privately when you get in touch, before any payment."}}, {"@type": "Question", "name": "Will my name be on the website?", "acceptedAnswer": {"@type": "Answer", "text": "No. The page does not show a count of people on the list. Your name, email, and the rest of the form stay in a private list used by Distinct Contracting."}}]}</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-K9Q3S7DKFB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-K9Q3S7DKFB');
+    document.addEventListener('click', function (e) {
+      var link = e.target && e.target.closest ? e.target.closest('a[href^="mailto:"]') : null;
+      if (link) {
+        gtag('event', 'mailto_click', {
+          link_url: link.getAttribute('href'),
+          page_path: window.location.pathname
+        });
+      }
+    });
+    document.addEventListener('submit', function (e) {
+      var form = e.target;
+      if (form && form.tagName === 'FORM') {
+        var fid = form.getAttribute('id') || form.getAttribute('data-form') || form.getAttribute('name') || 'site_form';
+        var isWaitlist = /waitlist/i.test(fid + ' ' + (form.className || ''));
+        gtag('event', isWaitlist ? 'waitlist_submit' : 'form_submit', {
+          form_id: fid,
+          page_path: window.location.pathname
+        });
+      }
+    }, true);
+  </script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>

@@ -32,6 +32,34 @@
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/development-tabs.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.distinctcontract.com/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://www.distinctcontract.com/projects.html"}, {"@type": "ListItem", "position": 3, "name": "72-Unit Automated Self-Storage Facility", "item": "https://www.distinctcontract.com/project-self-storage-72.html"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this facility built?", "acceptedAnswer": {"@type": "Answer", "text": "No. The 72-unit automated self-storage facility is a proposed concept in pre-development. Nothing has been built yet, and the plans, unit counts, and preliminary planning estimates are subject to change pending final land closing, survey, PE-stamped drawings, municipal approvals, and subcontractor bids."}}, {"@type": "Question", "name": "Where is the project located?", "acceptedAnswer": {"@type": "Answer", "text": "The location is shared privately when you get in touch, before any payment or commitment."}}, {"@type": "Question", "name": "Are the budget figures final quotes or financial projections?", "acceptedAnswer": {"@type": "Answer", "text": "No. All figures on this page are preliminary planning estimates (including a $50,000 land acquisition allowance; excluding a deferred 5% GC fee; subject to final land closing, survey, PE-stamped drawings, municipal approvals, and subcontractor bids). Distinct Contracting LLC does not project or guarantee rental rates, occupancy, or investment returns."}}, {"@type": "Question", "name": "Is joining the waiting list a lease or rental application?", "acceptedAnswer": {"@type": "Answer", "text": "No. There is no application, no fee, and no deposit. Joining the waiting list is free and non-binding, and it does not hold a unit or constitute a lease or an offer to rent."}}, {"@type": "Question", "name": "Who can inquire about investing?", "acceptedAnswer": {"@type": "Answer", "text": "Investment opportunities are for verified accredited investors only under Rule 506(c) of Regulation D, as defined in Rule 501(a) under the Securities Act of 1933. Accredited status is independently verified before any investment is accepted. This website is not an offer to sell a security."}}, {"@type": "Question", "name": "Will my name be shown on the website?", "acceptedAnswer": {"@type": "Answer", "text": "No. The page displays only the total number of people on the waiting list, never names or personal details. Your contact information stays in a private list used by Distinct Contracting LLC."}}]}</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-K9Q3S7DKFB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-K9Q3S7DKFB');
+    document.addEventListener('click', function (e) {
+      var link = e.target && e.target.closest ? e.target.closest('a[href^="mailto:"]') : null;
+      if (link) {
+        gtag('event', 'mailto_click', {
+          link_url: link.getAttribute('href'),
+          page_path: window.location.pathname
+        });
+      }
+    });
+    document.addEventListener('submit', function (e) {
+      var form = e.target;
+      if (form && form.tagName === 'FORM') {
+        var fid = form.getAttribute('id') || form.getAttribute('data-form') || form.getAttribute('name') || 'site_form';
+        var isWaitlist = /waitlist/i.test(fid + ' ' + (form.className || ''));
+        gtag('event', isWaitlist ? 'waitlist_submit' : 'form_submit', {
+          form_id: fid,
+          page_path: window.location.pathname
+        });
+      }
+    }, true);
+  </script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>

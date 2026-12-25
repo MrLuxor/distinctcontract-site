@@ -43,6 +43,34 @@
     {"@type":"HomeAndConstructionBusiness","@id":"https://www.distinctcontract.com/walters.html#walters","name":"Walters Home Repair & Renovations LLC","url":"https://www.distinctcontract.com/walters.html","email":"info@distinctcontract.com","image":"https://www.distinctcontract.com/assets/v3/truck/walters-truck-variant-1-1600.jpg","description":"Commercial and residential contractor. Licensed and insured. Crews self-perform everything from framing to finish; plumbing and electrical go to licensed partners.","address":{"@type":"PostalAddress","addressRegion":"MI","addressCountry":"US"},"sameAs":["https://www.facebook.com/people/Walters-Home-Repair-Renovations-LLC/61580035062346/"],"knowsAbout":["Kitchens","Bathrooms","Flooring","Millwork and trim","Tile","Decks and rails","Fences","Framing"]}
   ]}
   </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-K9Q3S7DKFB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-K9Q3S7DKFB');
+    document.addEventListener('click', function (e) {
+      var link = e.target && e.target.closest ? e.target.closest('a[href^="mailto:"]') : null;
+      if (link) {
+        gtag('event', 'mailto_click', {
+          link_url: link.getAttribute('href'),
+          page_path: window.location.pathname
+        });
+      }
+    });
+    document.addEventListener('submit', function (e) {
+      var form = e.target;
+      if (form && form.tagName === 'FORM') {
+        var fid = form.getAttribute('id') || form.getAttribute('data-form') || form.getAttribute('name') || 'site_form';
+        var isWaitlist = /waitlist/i.test(fid + ' ' + (form.className || ''));
+        gtag('event', isWaitlist ? 'waitlist_submit' : 'form_submit', {
+          form_id: fid,
+          page_path: window.location.pathname
+        });
+      }
+    }, true);
+  </script>
 </head>
 <body><a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header on-light" id="header">
